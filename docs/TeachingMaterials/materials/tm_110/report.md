@@ -13,8 +13,8 @@ generator after any Repository change and this file regenerates with it.
 ## Package Status
 - Manifest status：complete
 - Lifecycle Stage：IMPORTED
-- Validation：355 PASS / 0 FAIL
+- Validation：390 PASS / 0 FAIL
 
 ## Content Summary
 - 核心概念：15 項
-- 題目數：69 題
+- 題目數：76 題
