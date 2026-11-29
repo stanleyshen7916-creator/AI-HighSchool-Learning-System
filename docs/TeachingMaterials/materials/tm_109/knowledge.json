@@ -14,7 +14,7 @@
     {
       "name": "供需同時變動",
       "source": "both",
-      "refCount": 7
+      "refCount": 8
     },
     {
       "name": "供需變動",
@@ -34,7 +34,7 @@
     {
       "name": "效率與公平",
       "source": "question",
-      "refCount": 3
+      "refCount": 4
     },
     {
       "name": "海耶克",
@@ -49,7 +49,7 @@
     {
       "name": "無謂損失",
       "source": "both",
-      "refCount": 1
+      "refCount": 2
     },
     {
       "name": "生產者剩餘",
@@ -69,7 +69,7 @@
     {
       "name": "社會福利",
       "source": "both",
-      "refCount": 2
+      "refCount": 4
     },
     {
       "name": "經濟效率",
@@ -84,12 +84,12 @@
     {
       "name": "超額需求",
       "source": "both",
-      "refCount": 4
+      "refCount": 5
     },
     {
       "name": "需求增加",
       "source": "both",
-      "refCount": 3
+      "refCount": 4
     },
     {
       "name": "需求減少",
@@ -97,5 +97,5 @@
       "refCount": 1
     }
   ],
-  "generatedAt": "2026-11-06T04:58:15.547Z"
+  "generatedAt": "2026-11-29T03:10:03.689Z"
 }
