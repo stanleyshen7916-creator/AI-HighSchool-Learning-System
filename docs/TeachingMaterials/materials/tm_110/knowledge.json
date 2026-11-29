@@ -14,12 +14,12 @@
     {
       "name": "例外許可",
       "source": "both",
-      "refCount": 2
+      "refCount": 3
     },
     {
       "name": "價格上限",
       "source": "both",
-      "refCount": 13
+      "refCount": 15
     },
     {
       "name": "價格下限",
@@ -54,12 +54,12 @@
     {
       "name": "外部效益",
       "source": "both",
-      "refCount": 4
+      "refCount": 5
     },
     {
       "name": "寇斯",
       "source": "both",
-      "refCount": 3
+      "refCount": 4
     },
     {
       "name": "建立制度",
@@ -79,7 +79,7 @@
     {
       "name": "最低工資",
       "source": "both",
-      "refCount": 9
+      "refCount": 10
     },
     {
       "name": "汙染者付費",
@@ -99,7 +99,7 @@
     {
       "name": "社會成本",
       "source": "both",
-      "refCount": 1
+      "refCount": 2
     },
     {
       "name": "結合",
@@ -127,5 +127,5 @@
       "refCount": 1
     }
   ],
-  "generatedAt": "2026-11-06T04:58:15.626Z"
+  "generatedAt": "2026-11-29T03:10:03.692Z"
 }
