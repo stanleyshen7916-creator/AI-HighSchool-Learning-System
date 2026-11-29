@@ -60,8 +60,40 @@ describe('localWriter：兩個不同的本機模型各寫一份初稿', () => {
   test('context 依 Prompt 長度調整；超過本機模型上限就拒絕', async () => {
     fakeOllama('ok');
     await localWriter.writeDraft('短', 'A');
-    expect(calls[0].body.options.num_ctx).toBe(10240);
+    expect(calls[0].body.options.num_predict).toBe(localWriter.DRAFT_OUTPUT);
+    expect(calls[0].body.options.num_ctx).toBe(18432);
     await expect(localWriter.writeDraft('字'.repeat(localWriter.MAX_CTX), 'A')).rejects.toThrow('教材本文太長');
+  });
+
+  /* 2026-11-28：1-1 空間概念實跑 Prompt 實際 14,675 tokens、舊估算約 11,700，num_ctx 只給 20,480，
+     初稿寫到一半超過 context、開頭的寫作指示被丟掉。 */
+  test('Prompt＋輸出一定放得進 num_ctx，不讓 Ollama 中途丟掉開頭', async () => {
+    fakeOllama('ok');
+    const prompt = '說明文字'.repeat(1000) + '$\overline{AB} \perp L_1$ '.repeat(300);
+    await localWriter.writeDraft(prompt, 'B');
+    const { num_ctx: ctx, num_predict: out } = calls[0].body.options;
+    expect(localWriter.estimateTokens(prompt) + out).toBeLessThanOrEqual(ctx);
+    expect(ctx).toBeLessThanOrEqual(localWriter.MAX_CTX);
+    expect(out).toBeGreaterThanOrEqual(8192);
+  });
+
+  test('放不下完整輸出時縮小輸出量；連 8,192 都放不下才拒絕', () => {
+    const big = '字'.repeat(18000);
+    expect(localWriter.outputBudget(big, 16384)).toBeLessThan(16384);
+    expect(localWriter.outputBudget(big, 16384)).toBeGreaterThanOrEqual(8192);
+    expect(() => localWriter.outputBudget('字'.repeat(24000), 16384)).toThrow('教材本文太長');
+  });
+
+  test('估算不低估：圖片雜湊與 LaTeX 以 1.5 字／token 計', () => {
+    const hash = '![](images/' + 'f'.repeat(64) + '.jpg)';
+    expect(localWriter.estimateTokens(hash)).toBe(Math.ceil(hash.length / 1.5));
+    expect(localWriter.estimateTokens('空間概念')).toBe(4);
+  });
+
+  test('寫到輸出上限被切斷時回報 truncated', async () => {
+    global.fetch = async () => ({ ok: true, json: async () => ({ response: '①核心概念', done_reason: 'length' }) });
+    const r = await localWriter.writeDraft('寫初稿', 'A');
+    expect(r.truncated).toBe(true);
   });
 
   test('轉錄：每頁「=== 檔名 ===」分段，單頁失敗不中斷', async () => {
@@ -123,14 +155,34 @@ describe('draftReview：程式逐句對照 SOURCE＋Claude 最後檢核', () => 
 });
 
 describe('POST /api/local-ai/jobs', () => {
-  test('drafts：本機模型 A、B 依序各寫一份，回傳兩份與模型名稱', async () => {
-    fakeOllama((body) => `①核心概念\n${body.model} 的初稿`);
+  test('drafts：本機模型 A、B 依序各寫一份；格式不全時各補寫一次，仍不全的列在 formatIssues（11/28 B1）', async () => {
+    fakeOllama((body) => (/【補寫】/.test(body.prompt) ? `${body.model} 的補寫` : `①核心概念\n${body.model} 的初稿`));
     const res = await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' });
     expect(res.status).toBe(202);
     const job = await waitJob(res.body.jobId);
     expect(job.status).toBe('completed');
-    expect(job.result).toEqual({ localA: '①核心概念\nqwen3:8b 的初稿', localB: '①核心概念\ngpt-oss:20b 的初稿', models: { localA: 'qwen3:8b', localB: 'gpt-oss:20b' } });
-    expect(calls.map((c) => c.url)).toEqual(['http://ollama.test:11434/api/generate', 'http://ollama.test:11434/api/generate']);
+    expect(job.result.localA).toBe('①核心概念\nqwen3:8b 的初稿\n\nqwen3:8b 的補寫\n');
+    expect(job.result.localB).toBe('①核心概念\ngpt-oss:20b 的初稿\n\ngpt-oss:20b 的補寫\n');
+    expect(job.result.models).toEqual({ localA: 'qwen3:8b', localB: 'gpt-oss:20b' });
+    expect(job.result.repaired).toEqual({ localA: true, localB: true });
+    expect(job.result.formatIssues.localA.join()).toMatch(/缺少章節：②章節摘要/);
+    expect(job.result.formatIssues.localA.join()).toMatch(/缺少練習題：Q1/);
+    // 初稿 A、補寫 A、初稿 B、補寫 B；補寫只要求缺漏的部分
+    expect(calls.map((c) => c.url)).toEqual(Array(4).fill('http://ollama.test:11434/api/generate'));
+    expect(calls[1].body.prompt).toMatch(/這次只輸出缺漏的部分/);
+  });
+
+  test('drafts：格式完整的初稿不補寫', async () => {
+    const C = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮';
+    const T = ['核心概念', '章節摘要', '重點詞彙', '文意理解', '修辭手法', '文化脈絡', '作者背景', '段落結構', '延伸思考', '易混淆概念', '常考題型', '易錯陷阱', '跨課連結', 'Cross Review', 'Final Score'];
+    const item = (k, n) => `**${k}${n}.** 題幹\n(A) 甲　(B) 乙　(C) 丙　(D) 丁\n答案：B\n詳解：因為乙。`;
+    const full = T.map((t, i) => `## ${C[i]}${t}\n${i === 10 ? Array.from({ length: 30 }, (_, j) => item('Q', j + 1)).join('\n\n') : '內容'}`).join('\n\n') +
+      `\n\n## 變式題\n${Array.from({ length: 30 }, (_, j) => item('V', j + 1)).join('\n\n')}`;
+    fakeOllama(() => full);
+    const job = await waitJob((await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' })).body.jobId);
+    expect(job.result.formatIssues).toEqual({ localA: [], localB: [] });
+    expect(job.result.repaired).toEqual({ localA: false, localB: false });
+    expect(calls).toHaveLength(2);
   });
 
   test('參數檢查：缺 Prompt、未知 kind、轉錄找不到上傳檔或不是照片', async () => {

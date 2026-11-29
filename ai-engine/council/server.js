@@ -21,10 +21,12 @@ const { createWrongBookNotesJob } = require('./platform/WrongBookNotesJob');
 const practiceAdjudicator = require('./services/practiceAdjudicator');
 const ocrHelp = require('./services/ocrHelp');
 const localWriter = require('./services/localWriter');
+const draftFormat = require('./services/draftFormat');
 const draftReview = require('./services/draftReview');
 const figureCards = require('./services/figureCards');
 const figureRecheck = require('./services/figureRecheck');
 const pdfTextQuality = require('./services/pdfTextQuality');
+const heicImage = require('./services/heicImage');
 const mineruContentList = require('./services/mineruContentList');
 const pageQuality = require('./services/pageQuality');
 const goldSet = require('./services/goldSet');
@@ -92,7 +94,8 @@ app.use(express.json({ limit: '5mb' }));
 // 供前端讀取 MinerU 解析後的教材圖片（縮圖預覽用），唯讀靜態掛載
 app.use('/mineru_outputs', express.static(MINERU_OUTPUTS_DIR));
 
-const ALLOWED_UPLOAD_EXTENSIONS = new Set(['.txt', '.md', '.pdf', '.png', '.jpg', '.jpeg']);
+// 2026-11-28：.heic／.heif（iPhone 照片）上傳後先轉成 JPEG（services/heicImage.js）。
+const ALLOWED_UPLOAD_EXTENSIONS = new Set(['.txt', '.md', '.pdf', '.png', '.jpg', '.jpeg', '.heic', '.heif']);
 
 const uploadStorage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOADS_DIR),
@@ -1095,6 +1098,7 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
 
   try {
     files.forEach((file) => { file.originalname = decodeOriginalName(file.originalname); });
+    await heicImage.normalizeUploadedFiles(files);
     const minerImages = [];
     const minerBlocks = [];
     setUploadProgress(progressId, { stage: 'start', fileCount: files.length });
@@ -1195,13 +1199,33 @@ function transcribePagesFor(sessionId, files) {
   });
 }
 
+/* 2026-11-28 AHS-B1：初稿寫完先做格式檢查（services/draftFormat.js）；有缺節、缺題或題目欄位不全時，
+   只請同一個模型補寫缺漏部分一次並接在原稿後面，仍有缺漏就列在 formatIssues 給上傳頁顯示。 */
+async function writeCheckedDraft(job, prompt, which) {
+  job.step = which;
+  const first = await localWriter.writeDraft(prompt, which);
+  let text = first.text;
+  let report = draftFormat.checkDraft(text);
+  const repair = draftFormat.repairPrompt(prompt, report);
+  let repaired = false;
+  if (repair) {
+    job.step = `${which}（補寫）`;
+    const extra = await localWriter.writeDraft(repair, which);
+    text = draftFormat.appendRepair(text, extra.text);
+    report = draftFormat.checkDraft(text);
+    repaired = true;
+  }
+  return { text, model: first.model, repaired, issues: draftFormat.summary(report) };
+}
+
 async function runLocalJob(job, body) {
   if (body.kind === 'drafts') {
-    job.step = 'A';
-    const a = await localWriter.writeDraft(body.prompt, 'A');
-    job.step = 'B';
-    const b = await localWriter.writeDraft(body.prompt, 'B');
-    return { localA: a.text, localB: b.text, models: { localA: a.model, localB: b.model } };
+    const a = await writeCheckedDraft(job, body.prompt, 'A');
+    const b = await writeCheckedDraft(job, body.prompt, 'B');
+    return {
+      localA: a.text, localB: b.text, models: { localA: a.model, localB: b.model },
+      formatIssues: { localA: a.issues, localB: b.issues }, repaired: { localA: a.repaired, localB: b.repaired },
+    };
   }
   if (body.kind === 'author') return localWriter.writeDraft(body.prompt, 'A');
   if (body.kind === 'solve') return localWriter.writeDraft(body.prompt, 'B');

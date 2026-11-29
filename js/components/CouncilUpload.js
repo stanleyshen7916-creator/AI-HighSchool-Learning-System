@@ -48,6 +48,12 @@ AHS.CouncilUpload = (function () {
   function sectionsFor(subject) {
     return STEM_SUBJECTS.indexOf(subject) !== -1 ? STEM_SECTIONS : COUNCIL_SECTIONS;
   }
+  /* 2026-11-28：送給本機模型的教材本文拿掉 MinerU 的圖片連結 ![](images/<64 位雜湊>.jpg)。本機文字模型看不到圖，
+     出題引用圖用的是【圖：檔名】，這些連結只占長度：1-1 空間概念 61 個連結約 4,300 字，
+     讓 Prompt 超過本機模型的 context，寫到一半把開頭的指示擠掉。教材本文欄位本身不動（最後檢核仍對照完整本文）。 */
+  function promptSourceText(text) {
+    return String(text || "").replace(/!\[[^\]\n]*\]\(images\/[^)\s]+\)[ \t]*\n?/g, "").replace(/\n{3,}/g, "\n\n").trim();
+  }
   var STEM_RULES = [
     "【數理科規則】",
     /* 2026-11-18（Stanley 決定走 Unicode 路線）：學習平台前端目前沒有 LaTeX 渲染（沒有 KaTeX／MathJax），
@@ -112,6 +118,11 @@ AHS.CouncilUpload = (function () {
     });
     return node;
   }
+
+  /* 引擎接受的上傳格式（ai-engine/council/server.js ALLOWED_UPLOAD_EXTENSIONS）；
+     .heic／.heif（iPhone 照片）由引擎轉成 JPEG（2026-11-28）。 */
+  var UPLOAD_EXTENSIONS = [".pdf", ".png", ".jpg", ".jpeg", ".heic", ".heif", ".md", ".txt"];
+  var UPLOAD_ACCEPT = UPLOAD_EXTENSIONS.join(",");
 
   function button(text, variant, onClick) {
     var node = el("button", { type: "button", class: "upl-btn" + (variant ? " upl-btn--" + variant : ""), text: text });
@@ -431,7 +442,11 @@ AHS.CouncilUpload = (function () {
       ? [el("p", { class: "upl-hint", text: "本頁由教材上傳引擎直接提供（" + client.displayUrl() + "）。" })]
       : [
         field("引擎網址", engineUrl),
-        el("p", { class: "upl-hint", text: "建議改從 http://localhost:3000/upload.html 開啟本頁（由引擎直接提供，不受瀏覽器跨網域限制）。" })
+        el("p", { class: "upl-hint", text: "建議改從 http://localhost:3000/upload.html 開啟本頁（由引擎直接提供，不受瀏覽器跨網域限制）。" }),
+        /* 2026-11-28：線上版（https）常被 Chrome「本機網路存取」擋下，一鍵改開本機版。 */
+        el("div", { class: "upl-actions" }, [
+          el("a", { class: "upl-btn upl-btn--primary", href: "http://localhost:3000/upload.html", text: "改開本機版上傳頁（http://localhost:3000）" })
+        ])
       ];
     var engineCard = card("教材上傳引擎", "教材的 OCR 與 AI 交叉審議在這台電腦的 Docker 內執行（原 AI-Study-Council）。尚未啟動請先執行 ai-engine\\council\\啟動教材上傳引擎.bat。",
       engineControls.concat([
@@ -480,7 +495,7 @@ AHS.CouncilUpload = (function () {
     ]);
 
     /* ---- 2. 上傳原始檔 --------------------------------------------------- */
-    var fileInput = el("input", { class: "upl-input", type: "file", multiple: "multiple", accept: ".pdf,.png,.jpg,.jpeg,.md,.txt" });
+    var fileInput = el("input", { class: "upl-input", type: "file", multiple: "multiple", accept: UPLOAD_ACCEPT });
     var uploadStatus = el("p", { class: "upl-status" });
     var sourceText = el("textarea", { class: "upl-textarea", rows: "10", placeholder: "上傳後會出現解析出的教材本文，可直接修正 OCR 錯字；也可以直接貼上 MinerU 解析好的 Markdown。" });
     var imagesSlot = el("div", { class: "upl-images" });
@@ -507,6 +522,16 @@ AHS.CouncilUpload = (function () {
     }
     var uploadBtn = button("上傳並解析", "primary", function () {
       if (!fileInput.files || !fileInput.files.length) { status(uploadStatus, "請先選擇檔案。", "error"); return; }
+      /* 2026-11-28：不支援的格式先在這裡擋下。送到引擎才被拒絕時，瀏覽器還在送其他檔案，
+         Chrome 只看到連線被切斷，會誤顯示「無法連線到教材上傳引擎」。 */
+      var unsupported = Array.prototype.filter.call(fileInput.files, function (f) {
+        var m = /\.[^.]+$/.exec(f.name);
+        return !m || UPLOAD_EXTENSIONS.indexOf(m[0].toLowerCase()) === -1;
+      }).map(function (f) { return f.name; });
+      if (unsupported.length) {
+        status(uploadStatus, "不支援這些檔案的格式：" + unsupported.join("、") + "。可上傳 " + UPLOAD_EXTENSIONS.join(" ") + "。", "error");
+        return;
+      }
       uploadBtn.disabled = true;
       var progressId = "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
       status(uploadStatus, "解析中…掃描檔會交給 MinerU OCR，每頁可能需要一分鐘以上。");
@@ -655,6 +680,9 @@ AHS.CouncilUpload = (function () {
         "",
         "【15 大章節架構】（請依序完整輸出，標題請完全比照下列格式，含圈號數字）"
       ].concat(sectionsFor(m.subject)).concat([
+        /* 2026-11-28 AHS-B1：11/26 實跑本機模型 B 只寫 12/15 節、標題「# ①」與「①」混用。 */
+        "- 15 節都必須輸出，不可省略任何一節；沒有內容的節寫「SOURCE 未提供」。",
+        "- 每一節標題一律寫成「## ①核心概念」這種格式（兩個井號＋圈號數字＋章節名稱），不要用其他層級、粗體或省略井號。",
         ""
       ]).concat(STEM_SUBJECTS.indexOf(m.subject) !== -1 ? STEM_RULES : []).concat([
         "【練習題格式】（學習平台會自動匯入題庫，格式請務必一致）",
@@ -677,7 +705,7 @@ AHS.CouncilUpload = (function () {
         "【變式題】",
         "- 在全部 30 題之後，另起一個標題為「## 變式題」的章節，替每一題各出 1 題變式題（V1～V30，V5 代表 Q5 的變式題）。",
         "- 變式題與原題考同一個知識點與題型，但要換情境、數值或選項，題幹不可與原題相同；仍是單選、只有一個正解。",
-        "- 變式題格式與一般題相同，答案與詳解必須寫在該題下方：",
+        "- 變式題格式與一般題相同，每一題都必須有 (A)(B)(C)(D) 選項、答案與詳解，寫在該題下方；只有題幹的變式題無法收錄：",
         "**V1.** 題幹",
         "(A) 選項　(B) 選項　(C) 選項　(D) 選項",
         "答案：B",
@@ -694,7 +722,7 @@ AHS.CouncilUpload = (function () {
         "",
         "【教材本文（SOURCE）】",
         "<<<",
-        sourceText.value.trim() || "（尚未提供教材本文）",
+        promptSourceText(sourceText.value) || "（尚未提供教材本文）",
         ">>>",
         "",
         "【多模態圖片對齊指引】",
@@ -776,7 +804,7 @@ AHS.CouncilUpload = (function () {
       el("div", { class: "upl-actions" }, [ocrMergeBtn]),
       ocrConflicts
     ]);
-    var uploadCard = card("2　上傳原始檔", "支援 PDF、圖片（掃描或拍照的課本頁）與 MinerU 解析好的 .md／.txt；多個檔案依檔名順序合併。", [
+    var uploadCard = card("2　上傳原始檔", "支援 PDF、圖片（掃描或拍照的課本頁，含 iPhone 的 HEIC 照片）與 MinerU 解析好的 .md／.txt；多個檔案依檔名順序合併。", [
       field("選擇檔案", fileInput),
       el("div", { class: "upl-actions" }, [uploadBtn]),
       uploadStatus,
@@ -804,7 +832,13 @@ AHS.CouncilUpload = (function () {
         writeBtn.disabled = false;
         drafts.localA.value = result.localA;
         drafts.localB.value = result.localB;
-        status(promptStatus, "初稿完成（A：" + result.models.localA + "、B：" + result.models.localB + "）。可先檢視，再執行步驟 4 的交叉審議。", "ok");
+        /* 2026-11-28 AHS-B1：引擎檢查初稿格式，缺漏時已請模型補寫一次；仍有缺漏就列出來。 */
+        var issues = result.formatIssues || {};
+        var lines = [["A", issues.localA], ["B", issues.localB]].filter(function (p) { return p[1] && p[1].length; })
+          .map(function (p) { return "初稿 " + p[0] + "：" + p[1].join("；"); });
+        status(promptStatus, "初稿完成（A：" + result.models.localA + "、B：" + result.models.localB + "）。" +
+          (lines.length ? "格式仍有缺漏（已自動補寫一次）——" + lines.join("。") + "。可手動補齊後再執行步驟 4。" : "可先檢視，再執行步驟 4 的交叉審議。"),
+          lines.length ? "error" : "ok");
       }, function (e) { writeBtn.disabled = false; status(promptStatus, "本機模型撰寫初稿失敗：" + e.message, "error"); });
     });
     var draftsCard = card("3　本機初稿", "兩個不同的本機模型（A、B）依同一份 Prompt 各寫一份初稿，全部在這台電腦產生；Claude 不寫初稿，只做最後檢核。", [
@@ -1391,5 +1425,5 @@ AHS.CouncilUpload = (function () {
     return root;
   }
 
-  return { create: create, sectionsFor: sectionsFor };
+  return { create: create, sectionsFor: sectionsFor, promptSourceText: promptSourceText };
 })();

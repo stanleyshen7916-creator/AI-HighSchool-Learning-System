@@ -55,7 +55,7 @@ function loadPage(htmlFile, { seedSession, url } = {}) {
   scripts.forEach((src) => {
     var p = path.join(REPO, src);
     if (!fs.existsSync(p)) { return; } /* optional, git-ignored local-only script (e.g. SupabaseConfig.local.js) */
-    window.eval(fs.readFileSync(p, "utf8"));
+    window.eval(fs.readFileSync(p, "utf8")); require("./SplitDataHarness.js")(window, p);
   });
   window.document.dispatchEvent(new window.Event("DOMContentLoaded", { bubbles: true }));
   return { window, consoleErrors };
@@ -115,7 +115,7 @@ console.log("\n[2a] Student A／長榮中學／高二上學期 — 真實看到�
     seedSession: { "ahs:workspace": { studentId: "student_a", schoolId: "cjsh", semesterIds: ["g2s1"] } }
   });
   const materials = window.AHS.MaterialRuntime.list();
-  check("高二上真實看到 45 筆教材（AI-120-01：不得混入高一下教材；近體詩選三課已合併為一；含 tm_5、第1章生物課本、第1章生物講義、tm_14/tm_15/tm_16 世界史（原 tm_6 拆分＋新增第2章）、tm_7 三角函數、tm_8/tm_9 公民與社會、tm_10/tm_11 物理、tm_12／tm_28 化學、tm_17 地球科學、tm_54／tm_56 生物第1、2章講義題庫、tm_61 英文第一課單選／多選補充練習、tm_62 國文第一～三課單選／多選補充練習、tm_72 英文單字練習題、tm_83 國文第一課平時考、tm_84 地球科學單元3 地質、tm_85 歷史第3章 伊斯蘭與世界、tm_86 歷史第4章 西方與世界、tm_94～tm_97 國文第五、六、七、八課（原 tm_91 依課別拆分）、tm_92 數學第3章 平面向量、tm_98～tm_100 英文 Lessons 4、5、6（原 tm_93 依課別拆分）、tm_101／tm_102 物理第3、4章、tm_103～tm_105 英文 L4～L6 單字克漏字、tm_106／tm_107 生物第3章～4-1、tm_108 化學第2章氣體考前總複習、tm_109／tm_110 公民與社會第3、4章）", materials.length === 45);
+  check("高二上真實看到 46 筆教材（AI-120-01：不得混入高一下教材；近體詩選三課已合併為一；含 tm_5、第1章生物課本、第1章生物講義、tm_14/tm_15/tm_16 世界史（原 tm_6 拆分＋新增第2章）、tm_7 三角函數、tm_8/tm_9 公民與社會、tm_10/tm_11 物理、tm_12／tm_28 化學、tm_17 地球科學、tm_54／tm_56 生物第1、2章講義題庫、tm_61 英文第一課單選／多選補充練習、tm_62 國文第一～三課單選／多選補充練習、tm_72 英文單字練習題、tm_83 國文第一課平時考、tm_84 地球科學單元3 地質、tm_85 歷史第3章 伊斯蘭與世界、tm_86 歷史第4章 西方與世界、tm_94～tm_97 國文第五、六、七、八課（原 tm_91 依課別拆分）、tm_92 數學第3章 平面向量、tm_98～tm_100 英文 Lessons 4、5、6（原 tm_93 依課別拆分）、tm_101／tm_102 物理第3、4章、tm_103～tm_105 英文 L4～L6 單字克漏字、tm_106／tm_107 生物第3章～4-1、tm_108 化學第2章氣體考前總複習、tm_109／tm_110 公民與社會第3、4章、tm_116 數學第1章 1-1 空間概念）", materials.length === 46);
   check("皆為國文科、英文科、生物科、歷史科、數學科、公民科、物理科、化學科或地球科學科（無高一下的 geography 教材混入）",
     materials.every((m) => m.subject === "chinese" || m.subject === "english" || m.subject === "biology" || m.subject === "history" || m.subject === "math" || m.subject === "civics" || m.subject === "physics" || m.subject === "chemistry" || m.subject === "earthscience"));
   check("包含國文第一課教材（勞山道士）", materials.some((m) => (m.title || "").indexOf("勞山道士") !== -1));
@@ -174,7 +174,7 @@ console.log("\n[3] Student B／竹圍高中／高二上學期 — 讀到自己�
   });
   /* 2026-10-05: 上傳頁發布後會自動推送，竹圍高中的教材數會隨上架增減，
      改由實際資料算出應看到的筆數（至少含 tm_13、tm_29），不再寫死。 */
-  const zwshIds = window.AHS.TeachingMaterialData
+  const zwshIds = window.AHS.TeachingMaterialSource.entries()
     .filter(e => e.material && e.material.school === "zwsh" && e.material.semester === "g2s1")
     .map(e => e.materialId);
   check("Student B（竹圍高中）看到自己學校全部的 Repository 教材（" + zwshIds.join("、") + "）",
