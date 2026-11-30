@@ -29,6 +29,11 @@ services:
       # 2026-11-21：逾時＝max(基礎, 頁數×每頁)，毫秒
       - MINERU_POLL_TIMEOUT_MS=${MINERU_POLL_TIMEOUT_MS:-3600000}
       - MINERU_PER_PAGE_TIMEOUT_MS=${MINERU_PER_PAGE_TIMEOUT_MS:-60000}
+      # 2026-11-30 PLAT-M3-02：上傳解析寫入營運紀錄 job_runs（桌機本機 Supabase）。
+      # token 檔放在 COUNCIL_DATA_DIR\secrets\job-writer.jwt（data 已列入 .gitignore）；
+      # 沒有這個檔案時不寫紀錄，上傳照常。
+      - JOB_RUNS_URL=${JOB_RUNS_URL:-http://host.docker.internal:54321}
+      - JOB_RUNS_TOKEN_FILE=/data/secrets/job-writer.jwt
     # 只綁本機：引擎沒有登入機制，不能開放給區網其他裝置
     ports:
       - "127.0.0.1:3000:3000"
