@@ -34,6 +34,8 @@ services:
       # 沒有這個檔案時不寫紀錄，上傳照常。
       - JOB_RUNS_URL=${JOB_RUNS_URL:-http://host.docker.internal:54321}
       - JOB_RUNS_TOKEN_FILE=/data/secrets/job-writer.jwt
+      # host 欄位：容器內 os.hostname() 是容器 ID，改傳主機電腦名稱（Windows 的 COMPUTERNAME）
+      - JOB_RUNS_HOST=${JOB_RUNS_HOST:-${COMPUTERNAME:-unknown-host}}
     # 只綁本機：引擎沒有登入機制，不能開放給區網其他裝置
     ports:
       - "127.0.0.1:3000:3000"
