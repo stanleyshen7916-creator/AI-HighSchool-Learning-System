@@ -18,6 +18,24 @@ AHS.MonthExam = (function () {
     return node;
   }
 
+  /* 2026-11-30：開始作答／交卷的確認改在頁面內顯示，不用 window.confirm。
+     PO 回報「按開始作答沒反應」：瀏覽器封鎖這頁的對話框時（例如勾過「不要再讓這個
+     網頁顯示對話方塊」），confirm 直接回傳 false，按鈕看起來完全沒反應。 */
+  function askInline(slot, message, okText, onOk) {
+    slot.textContent = "";
+    var ok = button(okText, "primary", function () { slot.textContent = ""; slot.setAttribute("hidden", "hidden"); onOk(); });
+    var cancel = button("取消", "ghost", function () { slot.textContent = ""; slot.setAttribute("hidden", "hidden"); });
+    slot.appendChild(el("p", { class: "mx-confirm__text", text: message }));
+    slot.appendChild(el("div", { class: "mx-actions" }, [ok, cancel]));
+    slot.removeAttribute("hidden");
+    if (typeof slot.scrollIntoView === "function") { slot.scrollIntoView({ block: "center" }); }
+    ok.focus();
+  }
+
+  function confirmSlot() {
+    return el("div", { class: "mx-confirm", role: "alertdialog", "aria-live": "assertive", hidden: "hidden" });
+  }
+
   function isAdmin() {
     var ws = AHS.WorkspaceRuntime && AHS.WorkspaceRuntime.getCurrent && AHS.WorkspaceRuntime.getCurrent();
     var st = ws && AHS.WorkspaceRuntime.findStudent ? AHS.WorkspaceRuntime.findStudent(ws.studentId) : null;
@@ -120,15 +138,16 @@ AHS.MonthExam = (function () {
       if (tr) { srcText.textContent += "；只出" + (tr.label || ("主題 " + tr.from + "–" + tr.to)) + "的題目"; }
 
       var startBtn = button("開始作答", "primary", function () {
-        var ids = selected();
-        if (!window.confirm(s.subject + " 模擬月考：作答時間 60 分鐘，按下確定後立即開始計時，中途不能暫停。確定開始？")) { return; }
-        try {
-          RT().start(s.subject, ids);
-        } catch (e) {
-          status.textContent = e.message; status.removeAttribute("hidden"); return;
-        }
-        renderExam();
+        askInline(startAsk, s.subject + " 模擬月考：作答時間 60 分鐘，按下「確定開始」後立即開始計時，中途不能暫停。", "確定開始", function () {
+          try {
+            RT().start(s.subject, selected());
+          } catch (e) {
+            status.textContent = e.message; status.removeAttribute("hidden"); return;
+          }
+          renderExam();
+        });
       });
+      var startAsk = confirmSlot();
 
       var actions = [startBtn];
       if (isAdmin()) {
@@ -151,7 +170,7 @@ AHS.MonthExam = (function () {
       return el("article", { class: "card mx-card" }, [
         el("div", { class: "mx-card__head" }, [el("h2", { class: "mx-card__title", text: s.subject }), poolText]),
         bp ? el("p", { class: "mx-range-src", text: "試卷結構：" + bp.source + "滿分 " + RT().blueprintTotal(bp) + " 分。" }) : null,
-        srcText, list, el("div", { class: "mx-actions" }, actions), status
+        srcText, list, el("div", { class: "mx-actions" }, actions), startAsk, status
       ]);
     }
 
@@ -265,9 +284,9 @@ AHS.MonthExam = (function () {
       var submitBtn = button("交卷", "primary", function () {
         var s = RT().active();
         var left = total - (s ? Object.keys(s.answers).length : 0);
-        if (!window.confirm(left ? "還有 " + left + " 題未作答，未作答視為答錯。確定交卷？" : "確定交卷？")) { return; }
-        finish(false);
+        askInline(submitAsk, left ? "還有 " + left + " 題未作答，未作答視為答錯。確定交卷？" : "確定交卷？", "確定交卷", function () { finish(false); });
       });
+      var submitAsk = confirmSlot();
 
       var bar = el("div", { class: "mx-bar" }, [
         el("span", { class: "mx-bar__subject", text: session.subject + " 模擬月考（" + total + " 題）" }),
@@ -277,7 +296,7 @@ AHS.MonthExam = (function () {
         : session.poolSize < (session.subject === "數學" ? 30 : 50)
           ? el("p", { class: "mx-notice", text: "範圍內題庫只有 " + session.poolSize + " 題，本次全部出題。" }) : null;
       var bottom = el("div", { class: "mx-actions" }, [submitBtn.cloneNode(true)]);
-      show(el("div", { class: "mx-exam" }, [bar, notes].concat(body, [bottom])));
+      show(el("div", { class: "mx-exam" }, [bar, submitAsk, notes].concat(body, [bottom])));
       bottom.querySelector("button").addEventListener("click", function () { submitBtn.click(); });
 
       function tick() {

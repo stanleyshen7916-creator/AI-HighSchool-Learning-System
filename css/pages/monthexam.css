@@ -19,6 +19,9 @@
 .mx-range input { margin-top: 3px; }
 .mx-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .mx-status { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.mx-confirm { display: grid; gap: 10px; padding: 12px 14px; border: 2px solid var(--brand); border-radius: var(--radius-sm); background: var(--card); }
+.mx-confirm[hidden] { display: none; }
+.mx-confirm__text { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.6; }
 
 .mx-btn {
   border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 9px 16px;
