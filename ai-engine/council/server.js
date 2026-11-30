@@ -31,6 +31,9 @@ const mineruContentList = require('./services/mineruContentList');
 const pageQuality = require('./services/pageQuality');
 const goldSet = require('./services/goldSet');
 const { computeStats } = require('./services/adjudicationStats');
+// 2026-11-30 PLAT-M3-02：上傳解析寫入營運紀錄 job_runs。沒設定 JOB_RUNS_URL／token 時不做任何事；
+// 寫入失敗只記警告，不影響上傳。
+const jobRuns = require('./services/jobRuns').createJobRuns();
 const { parseFrontmatter } = require('./platform/FinalParser');
 
 const app = express();
@@ -1095,6 +1098,14 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
 
   // 前端帶 ?progressId=<id> 時，解析期間可輪詢 GET /api/upload/progress/<id> 取得進度。
   const progressId = PROGRESS_ID_PATTERN.test(String(req.query.progressId || '')) ? String(req.query.progressId) : null;
+  const firstName = decodeOriginalName(files[0].originalname);
+  const run = await jobRuns.start({
+    jobType: 'ahs_upload',
+    project: 'AHS',
+    jobKey: files.length > 1 ? `${firstName} 等 ${files.length} 個檔案` : firstName,
+    itemsTotal: files.length,
+    logRef: progressId ? `progress:${progressId}` : null,
+  });
 
   try {
     files.forEach((file) => { file.originalname = decodeOriginalName(file.originalname); });
@@ -1105,7 +1116,11 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
     const parts = await extractTextFromFiles(files, {
       images: minerImages,
       blocks: minerBlocks,
-      onProgress: progressId ? (info) => setUploadProgress(progressId, info) : undefined,
+      onProgress: (info) => {
+        if (progressId) setUploadProgress(progressId, info);
+        // 開始處理第 n 個檔案時，前 n-1 個已完成
+        if (info && Number.isInteger(info.file)) run.progress({ itemsDone: info.file - 1 });
+      },
     });
     // 2026-10-14：多個檔案時每段前加上檔案標記，原文辨識協助包才能把可疑文字對回是哪張照片。
     const mergedText = parts.length > 1
@@ -1122,6 +1137,7 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
     minerImages.forEach((p) => fs.copyFileSync(p, path.join(imagesDir, path.basename(p))));
     // 2026-11-18 AHS-UP2 P1-1：結構化分流結果（LaTeX／表格／切圖＋頁碼）存 mineru_outputs/<sessionId>/content_blocks.json。
     if (minerBlocks.length) fs.writeFileSync(path.join(MINERU_OUTPUTS_DIR, sessionId, 'content_blocks.json'), JSON.stringify({ generatedAt: new Date().toISOString(), files: minerBlocks }, null, 2));
+    await run.finish({ status: 'succeeded', itemsDone: files.length });
     return res.status(200).json({
       text: mergedText,
       sessionId,
@@ -1138,6 +1154,7 @@ app.post('/api/upload', upload.array('files'), async (req, res) => {
     });
   } catch (error) {
     setUploadProgress(progressId, { stage: 'error' });
+    await run.finish({ status: 'failed', errorSummary: `檔案解析失敗：${error.message}` });
     return res.status(500).json({ error: `檔案解析失敗：${error.message}` });
   } finally {
     files.forEach((file) => {
