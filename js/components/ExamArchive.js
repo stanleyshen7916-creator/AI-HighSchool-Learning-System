@@ -130,18 +130,19 @@ AHS.ExamArchive = (function () {
   function create() {
     var d = data();
     var root = el("section", { class: "xa", "aria-label": "月考資料" });
-    var exam = d.exams[0];
     var head = el("header", { class: "xa-head" }, [
       el("h1", { class: "xa-title", text: "月考資料" }),
       el("p", { class: "xa-sub", text: "歷次段考的考卷題目與解析。題目只供練習：先自己作答，再展開「看答案與解析」。" })
     ]);
-    if (!exam) {
+    if (!d.exams.length) {
       AHS.UI.mount(root, el("div", { class: "xa-list" }, [head, el("p", { class: "xa-empty", text: "目前還沒有月考資料。" })]));
       return root;
     }
-    var subjects = d.subjects.filter(function (s) { return s.examId === exam.id; });
-    var panel = el("div", { class: "xa-panel", role: "tabpanel" });
+    var examBox = el("div", { class: "xa-exam card" });
+    var examTabs = el("div", { class: "xa-tabs xa-examtabs", role: "tablist", "aria-label": "考試" });
     var tabs = el("div", { class: "xa-tabs", role: "tablist", "aria-label": "科目" });
+    var panel = el("div", { class: "xa-panel", role: "tabpanel" });
+    var subjects = [];
 
     function select(i) {
       [].forEach.call(tabs.children, function (b, j) {
@@ -151,23 +152,34 @@ AHS.ExamArchive = (function () {
       AHS.UI.mount(panel, subjectView(subjects[i]));
     }
 
-    subjects.forEach(function (s, i) {
-      var count = s.sections.reduce(function (n, sec) { return n + sec.questions.length; }, 0);
-      var b = el("button", { type: "button", class: "xa-tab", role: "tab", text: s.name + "（" + count + " 題）" });
-      b.addEventListener("click", function () { select(i); });
-      tabs.appendChild(b);
+    function showExam(k) {
+      var exam = d.exams[k];
+      [].forEach.call(examTabs.children, function (b, j) {
+        b.classList.toggle("is-active", k === j);
+        b.setAttribute("aria-selected", k === j ? "true" : "false");
+      });
+      examBox.innerHTML = "";
+      examBox.appendChild(el("h2", { class: "xa-exam__title", text: exam.school + "・" + exam.title }));
+      examBox.appendChild(el("p", { class: "xa-sub", text: exam.note }));
+      subjects = d.subjects.filter(function (s) { return s.examId === exam.id; });
+      tabs.textContent = "";
+      subjects.forEach(function (s, i) {
+        var count = s.sections.reduce(function (n, sec) { return n + sec.questions.length; }, 0);
+        var b = el("button", { type: "button", class: "xa-tab", role: "tab", text: s.name + "（" + count + " 題）" });
+        b.addEventListener("click", function () { select(i); });
+        tabs.appendChild(b);
+      });
+      if (subjects.length) { select(0); } else { panel.textContent = ""; }
+    }
+
+    d.exams.forEach(function (exam, k) {
+      var b = el("button", { type: "button", class: "xa-examtab", role: "tab", text: exam.title.replace(/^115 學年度第一學期 /, "") });
+      b.addEventListener("click", function () { showExam(k); });
+      examTabs.appendChild(b);
     });
 
-    AHS.UI.mount(root, el("div", { class: "xa-list" }, [
-      head,
-      el("div", { class: "xa-exam card" }, [
-        el("h2", { class: "xa-exam__title", text: exam.school + "・" + exam.title }),
-        el("p", { class: "xa-sub", text: exam.note })
-      ]),
-      tabs,
-      panel
-    ]));
-    if (subjects.length) { select(0); }
+    AHS.UI.mount(root, el("div", { class: "xa-list" }, [head, d.exams.length > 1 ? examTabs : null, examBox, tabs, panel]));
+    showExam(0);
     return root;
   }
 

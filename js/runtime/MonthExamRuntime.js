@@ -141,15 +141,27 @@ AHS.MonthExamRuntime = (function () {
     return !sp ? null : sp.fill ? "fill" : sp.multi ? "multi" : "single";
   }
 
-  /* 目前學校／學期、該科的段考結構（js/data/MonthExamBlueprint.js）；沒有時為 null。 */
+  /* 多選題的正確選項數（供題幹加註「應選 N 項」）；不是多選題時為 0。 */
+  function multiCount(q) {
+    var sp = spec(q);
+    return sp && sp.multi ? sp.correct.length : 0;
+  }
+
+  /* 目前學校／學期、該科的段考結構（js/data/MonthExamBlueprint.js）；沒有時為 null。
+     2026-12-02：先找「<學校>|<學期>|<考次>」（例如 cjsh|g2s1|m3＝下一次月考，依第二次段考考卷
+     改過的結構），這科沒有該考次的結構時，才用「<學校>|<學期>」（第一次段考的結構）。
+     目前考次由 AHS.ExamPeriod（js/data/ExamPeriodConfig.js 的 current）決定，所以目前進行中的
+     第二次月考仍用原本的結構，管理者把 current 改成 m3 之後才換成新的出題方式。 */
   function blueprintFor(subject) {
     var all = (AHS.MonthExamBlueprint && AHS.MonthExamBlueprint.blueprints) || {};
     var ws = workspace();
     if (!ws) { return null; }
+    var cur = AHS.ExamPeriod && AHS.ExamPeriod.workspaceCurrent ? AHS.ExamPeriod.workspaceCurrent() : null;
     var hit = null;
     (ws.semesterIds || []).forEach(function (sem) {
-      var b = all[ws.schoolId + "|" + sem];
-      if (!hit && b && b[subject]) { hit = b[subject]; }
+      var base = ws.schoolId + "|" + sem;
+      var b = (cur && all[base + "|" + cur.id] && all[base + "|" + cur.id][subject]) || (all[base] && all[base][subject]) || null;
+      if (!hit && b) { hit = b; }
     });
     return hit;
   }
@@ -312,8 +324,8 @@ AHS.MonthExamRuntime = (function () {
       var e = byId[id];
       if (!e) { return; }
       var rule = topicRule(e.material && e.material.subject);
-      (e.questions || []).forEach(function (q) {
-        if (usable(q) && inTopic(q, rule)) { out.push(Object.assign({ materialId: id }, q)); }
+      (e.questions || []).forEach(function (q, seq) {
+        if (usable(q) && inTopic(q, rule)) { out.push(Object.assign({ materialId: id, _seq: seq }, q)); }
       });
     });
     return out;
@@ -353,17 +365,81 @@ AHS.MonthExamRuntime = (function () {
     units.forEach(function (u) { (u.some(function (q) { return seen[q.id]; }) ? old : fresh).push(u); });
     return fresh.concat(old);
   }
+  /* 2026-12-02（第二次段考考卷分析）：依段考老師的出題方式挑題。bp.style（見 MonthExamBlueprint.js）：
+       ordered       整份卷依章節（主題）順序排列，不再隨機打亂，題組仍連續、題號照原順序
+       topicBalance  各主題輪流抽題，每個主題都出到（有主題標記時；沒有標記的題目算同一組）
+       mix           軟性配比 { figure: 附圖題, group: 題組題, calc: 計算題 } 佔該部分題數的比例；
+                     題庫裡這類題目不夠時照實出、不補假題
+       countHint     多選題題幹註明「應選 N 項」（真實考卷都有） */
+  var QUOTA_TESTS = {
+    figure: function (q) { return !!q.figureSvg; },
+    group: function (q) { return !!groupKeyOf(q); },
+    calc: function (q) {
+      var opts = (q.options || []).map(function (o) { return String(o).replace(/^\s*\([A-G]\)/, ""); });
+      return opts.filter(function (o) { return /\d/.test(o); }).length >= 3 && /\d/.test(String(q.question || ""));
+    }
+  };
+
+  function topicKey(u) { var t = topicOf(u[0]); return t == null ? 0 : t; }
+
+  /* 挑題：先滿足軟性配比（附圖、題組、計算題），再補滿題數。topicBalance 時每次都從「目前已選題數最少的主題」
+     挑下一個單位，所以各主題的題數最多差一個單位；同一主題內維持傳入順序（沒出過的在前）。 */
+  function pickUnits(units, count, style) {
+    var picked = [];
+    var chosen = [];
+    var perTopic = {};
+    var n = 0;
+    var key = function (u) { return style.topicBalance ? topicKey(u) : 0; };
+    var take = function (i) {
+      chosen[i] = true; picked.push(units[i]); n += units[i].length;
+      perTopic[key(units[i])] = (perTopic[key(units[i])] || 0) + units[i].length;
+    };
+    var next = function (ok) {
+      var best = -1;
+      units.forEach(function (u, i) {
+        if (chosen[i] || n + u.length > count || !ok(u)) { return; }
+        if (best < 0 || (perTopic[key(u)] || 0) < (perTopic[key(units[best])] || 0)) { best = i; }
+      });
+      return best;
+    };
+    var matching = function (test) {
+      return picked.reduce(function (m, u) { return m + u.filter(test).length; }, 0);
+    };
+    Object.keys(style.mix || {}).forEach(function (name) {
+      var test = QUOTA_TESTS[name];
+      if (!test) { return; }
+      var want = Math.round(style.mix[name] * count);
+      var hit = function (u) { return u.some(test); };
+      while (matching(test) < want) {
+        var i = next(hit);
+        if (i < 0) { break; }
+        take(i);
+      }
+    });
+    for (var i = next(function () { return true; }); i >= 0; i = next(function () { return true; })) { take(i); }
+    return picked;
+  }
+
+  /* 依章節順序排列：主題（有標記時）→ 教材順序 → 教材內原本的題序；題組本來就在同一個單位裡。 */
+  function sortUnits(units) {
+    return units.slice().sort(function (a, b) {
+      var ta = topicKey(a) || 999, tb = topicKey(b) || 999;
+      return ta - tb || orderOf(a[0].materialId) - orderOf(b[0].materialId) || Number(a[0]._seq || 0) - Number(b[0]._seq || 0);
+    });
+  }
+
   function buildBlueprintPaper(bp, materialIds, rng, seen) {
     var pool = questionsFor(materialIds);
+    var style = bp.style || {};
     var used = {};
     var questions = [];
     var sections = bp.sections.map(function (sec, si) {
       var units = unitsOf(pool.filter(function (q) { return !used[q.id] && kindOf(q) === sec.kind; }));
-      var n = 0;
-      preferUnseen(shuffle(units, rng), seen || {}).forEach(function (u) {
-        if (n + u.length > sec.count) { return; }
-        u.forEach(function (q) { used[q.id] = true; questions.push(Object.assign({}, q, { sectionIndex: si })); });
-        n += u.length;
+      var pickedUnits = pickUnits(preferUnseen(shuffle(units, rng), seen || {}), sec.count, style);
+      var n = pickedUnits.reduce(function (m, u) { return m + u.length; }, 0);
+      var secQuestions = [];
+      (style.ordered ? sortUnits(pickedUnits) : pickedUnits).forEach(function (u) {
+        u.forEach(function (q) { used[q.id] = true; secQuestions.push(Object.assign({}, q, { sectionIndex: si })); });
       });
       /* 2026-11-25（Stanley 決定 B）：選填題不夠時，用範圍內沒用到的單選題補足題數
          （例：數學題庫全部附選項，沒有選填題可出，原本每份只有 7 題）。補上的題目依單選題作答、
@@ -373,12 +449,18 @@ AHS.MonthExamRuntime = (function () {
         var singles = unitsOf(pool.filter(function (q) { return !used[q.id] && kindOf(q) === "single"; }));
         preferUnseen(shuffle(singles, rng), seen || {}).forEach(function (u) {
           if (n + u.length > sec.count) { return; }
-          u.forEach(function (q) { used[q.id] = true; questions.push(Object.assign({}, q, { sectionIndex: si })); });
+          u.forEach(function (q) { used[q.id] = true; secQuestions.push(Object.assign({}, q, { sectionIndex: si })); });
           n += u.length; topUp += u.length;
         });
       }
+      questions = questions.concat(secQuestions);
+      var mixActual = {};
+      Object.keys(style.mix || {}).forEach(function (name) {
+        if (QUOTA_TESTS[name]) { mixActual[name] = secQuestions.filter(QUOTA_TESTS[name]).length; }
+      });
       return { title: sec.title + (topUp ? "（選填題不足，以單選題補 " + topUp + " 題）" : ""), kind: sec.kind, want: sec.count, count: n,
-        points: sec.points, scoring: sec.scoring || "", topUp: topUp };
+        points: sec.points, scoring: sec.scoring || "", topUp: topUp, mixActual: mixActual,
+        countHint: !!style.countHint && sec.kind === "multi" };
     });
     var kinds = {};
     pool.forEach(function (q) { var k = kindOf(q); kinds[k] = (kinds[k] || 0) + 1; });
@@ -826,6 +908,7 @@ AHS.MonthExamRuntime = (function () {
     blueprintFor: blueprintFor,
     blueprintTotal: blueprintTotal,
     multiPoints: multiPoints,
+    multiCount: multiCount,
     groupKeyOf: groupKeyOf,
     start: start,
     active: active,

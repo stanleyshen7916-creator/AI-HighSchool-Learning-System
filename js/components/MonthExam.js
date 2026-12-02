@@ -209,7 +209,10 @@ AHS.MonthExam = (function () {
         var q = RT().findQuestion(it.qid);
         if (!q) { return null; }
         var sec = session.sections && it.section != null ? session.sections[it.section] : null;
-        var head = el("p", { class: "mx-q__text", text: (idx + 1) + ". " + (it.multi ? multiHint(sec) : "") + q.question });
+        /* 2026-12-02：真實考卷的多選題都註明「應選 N 項」；題幹原本就有時不重複加。 */
+        var countHint = it.multi && sec && sec.countHint && !/應選\s*\d+\s*項/.test(q.question) && RT().multiCount(q)
+          ? "（應選 " + RT().multiCount(q) + " 項）" : "";
+        var head = el("p", { class: "mx-q__text", text: (idx + 1) + ". " + (it.multi ? multiHint(sec) : "") + q.question + countHint });
         /* 2026-11-16 短文式克漏字：整篇短文只在該篇第一格印一次，每格只列「第 n 格」與選項。 */
         if (window.AHS.ClozeGroup && AHS.ClozeGroup.isCloze(q)) {
           var cz = AHS.ClozeGroup.parse(q);
