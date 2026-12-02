@@ -292,14 +292,24 @@ AHS.MonthExamRuntime = (function () {
 
   /* AHS-EXAM-TOPIC（2026-11-25）：依 js/data/MonthExamTopics.js 只出指定主題的題目。 */
   var TOPIC_RE = /主題\s*([0-9０-９]+)/;
+  /* 2026-12-02：key 可加考次 "<學校>|<學期>|<考次>"（與 MonthExamBlueprint 相同）。目前考次有這個 key 時只看它
+     （空物件 {} ＝這一次不篩主題），沒有時才用 "<學校>|<學期>"。這樣切到下一次月考時，
+     上一次的主題範圍（例如地科 6–11）不會繼續篩掉新範圍的題目。 */
   function topicRule(subject) {
     var all = (AHS.MonthExamTopics && AHS.MonthExamTopics.topics) || {};
     var ws = workspace();
     if (!ws) { return null; }
+    var cur = AHS.ExamPeriod && AHS.ExamPeriod.workspaceCurrent ? AHS.ExamPeriod.workspaceCurrent() : null;
     var hit = null;
+    var decided = false;
     (ws.semesterIds || []).forEach(function (sem) {
-      var bySubject = all[ws.schoolId + "|" + sem];
-      if (!hit && bySubject && bySubject[subject]) { hit = bySubject[subject]; }
+      var base = ws.schoolId + "|" + sem;
+      var byPeriod = cur ? all[base + "|" + cur.id] : null;
+      var bySubject = byPeriod || all[base];
+      if (!decided && bySubject) {
+        hit = bySubject[subject] || null;
+        decided = !!byPeriod || !!hit;
+      }
     });
     return hit;
   }

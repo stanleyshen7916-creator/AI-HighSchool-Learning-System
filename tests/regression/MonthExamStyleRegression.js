@@ -72,6 +72,21 @@ console.log("\n[1] 試卷結構依考次區分");
   check("沒有該考次的結構時沿用原結構", RT.blueprintFor("地球科學").sections[0].count === 40);
 }
 
+console.log("\n[1b] 主題篩選依考次");
+{
+  period = "m2";
+  check("m2：地科仍只出主題 6–11", !!RT.topicRule("地球科學") && RT.topicRule("地球科學").to === 11);
+  AHS.MonthExamTopics.topics["cjsh|g2s1|m3"] = {};
+  period = "m3";
+  check("m3 設為空物件：不篩主題（不沿用 m2 的 6–11）", RT.topicRule("地球科學") === null);
+  AHS.MonthExamTopics.topics["cjsh|g2s1|m3"] = { "地球科學": { from: 12, to: 14, label: "主題 12–14" } };
+  check("m3 有自己的主題範圍時用它", RT.topicRule("地球科學").from === 12);
+  period = "m4";
+  check("沒有該考次的 key 時沿用原設定", RT.topicRule("地球科學").to === 11);
+  delete AHS.MonthExamTopics.topics["cjsh|g2s1|m3"];
+  period = "m3";
+}
+
 console.log("\n[2] 地科：50 題、各主題都出到、依主題順序、題組連續、附圖配比");
 {
   period = "m3";
