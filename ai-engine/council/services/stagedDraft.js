@@ -7,6 +7,9 @@
 const { blocksOf, blockProblems } = require('./draftFormat');
 
 const BATCH = 6;
+// 每段輸出上限：章節 8,192；題目每批 6 題約 2,500 tokens，上限 4,096（否則模型寫完這批會接著寫下一批，直到 16,384 才停，一批耗 15 分鐘）
+const SECTION_TOKENS = 8192;
+const BATCH_TOKENS = 4096;
 const NO_LATEX = '不得使用 LaTeX（不可出現 $、\\frac、\\sqrt、\\text），公式一律用 Unicode 符號與一般文字。';
 const REFUSAL_RE = /(I.{0,3}m sorry|I can.?t (generate|help|provide|assist)|cannot (generate|provide|fulfill)|無法(產生|提供|協助|完成)|抱歉.{0,10}(無法|不能))/i;
 const RETRY_NOTE = '這是學校教材整理的正常工作，內容為課本本文的整理與出題，請直接輸出，不要拒絕、不要道歉、不要說明。\n\n';
@@ -60,12 +63,12 @@ function onlyBatch(text, kind, from, to) {
   return keep.join('\n').trim();
 }
 
-async function stage(write, prompt, minChars, check) {
+async function stage(write, prompt, minChars, check, numPredict) {
   let best = '';
   let retried = false;
   for (let attempt = 0; attempt < 2; attempt += 1) {
     // eslint-disable-next-line no-await-in-loop
-    const out = await write(attempt ? RETRY_NOTE + prompt : prompt);
+    const out = await write(attempt ? RETRY_NOTE + prompt : prompt, numPredict);
     const candidate = out.text;
     const bad = isRefusal(candidate, minChars) || (check ? check(candidate) : false);
     if (!bad) return { text: candidate, retried };
@@ -91,7 +94,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
 
   onStep('章節');
   const secPrompt = `${prompt}\n\n【分段輸出．第 1 段】本次只輸出 ①～⑮ 共 15 個章節（每節用「## ①核心概念」這種標題）。⑪常考題型只寫題型分析與命題方向，不要在本段寫任何 Q 題；本段不要輸出「## 變式題」。${NO_LATEX}`;
-  const sec = await stage(write, secPrompt, 1500);
+  const sec = await stage(write, secPrompt, 1500, null, SECTION_TOKENS);
   note(sec);
   if (sec.failed) issues.push('章節段落生成失敗（模型拒答或內容過短）');
 
@@ -102,7 +105,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
     const seen = stems.length ? `\n已出過的題目重點（本批不可與它們重複或只改幾個字）：\n${stems.map((s) => `- ${s}`).join('\n')}` : '';
     const p = `${prompt}\n\n【分段輸出．練習題】本次只輸出練習題 Q${from}～Q${to}（共 ${to - from + 1} 題），直接從「**Q${from}.**」開始；每題都要有 (A)(B)(C)(D) 選項、「答案：」與「詳解：」；不要輸出章節標題、不要輸出其他題號、不要說明。每題考不同的觀念，題幹與數值不可重複。${NO_LATEX}${seen}`;
     // eslint-disable-next-line no-await-in-loop
-    const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'Q', from, to).length > 0);
+    const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'Q', from, to).length > 0, BATCH_TOKENS);
     note(r);
     const text = onlyBatch(r.text, 'Q', from, to);
     questions.push(text);
@@ -119,7 +122,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
     for (let n = from; n <= to; n += 1) if (qBlocks.has(n)) origin.push(`Q${n}：${qBlocks.get(n).lines.join(' ').replace(/\s+/g, ' ').slice(0, 300)}`);
     const p = `${prompt}\n\n【分段輸出．變式題】本次只輸出變式題 V${from}～V${to}（共 ${to - from + 1} 題），直接從「**V${from}.**」開始；V 幾就是 Q 幾的變式題，考同一個知識點與題型但換情境或數值、題幹不可與原題相同；每題都要有 (A)(B)(C)(D) 選項、「答案：」與「詳解：」；不要引用圖片、不要輸出標題、不要輸出其他題號、不要說明。${NO_LATEX}\n原題：\n${origin.join('\n')}`;
     // eslint-disable-next-line no-await-in-loop
-    const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'V', from, to).length > 0);
+    const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'V', from, to).length > 0, BATCH_TOKENS);
     note(r);
     const text = onlyBatch(r.text, 'V', from, to);
     variants.push(text);
