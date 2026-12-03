@@ -24,7 +24,9 @@ const OTHER_CHARS_PER_TOKEN = 1.5;
 const CTX_MARGIN = 1024;
 const MIN_OUTPUT = 8192;
 const DRAFT_OUTPUT = 16384;
-const DRAFT_TIMEOUT_MS = 40 * 60 * 1000;
+/* 2026-12-03：1-1 空間概念端到端實跑，初稿 A 寫了 40 分鐘被中止（輸出上限 16,384 token、Prompt 約 14K，本機約 18 token／秒以下）。
+   上限改 90 分鐘，可用 LOCAL_WRITER_DRAFT_TIMEOUT_MIN 調整。 */
+const DRAFT_TIMEOUT_MS = (Number(process.env.LOCAL_WRITER_DRAFT_TIMEOUT_MIN) > 0 ? Number(process.env.LOCAL_WRITER_DRAFT_TIMEOUT_MIN) : 90) * 60 * 1000;
 const PAGE_TIMEOUT_MS = 5 * 60 * 1000;
 
 const TRANSCRIBE_PROMPT = [
