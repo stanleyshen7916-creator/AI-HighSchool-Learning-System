@@ -92,7 +92,7 @@ async function generate({ prompt, images, model, url, numPredict = 8192, tempera
 
 function writeDraft(prompt, which = 'A', options = {}) {
   if (which !== 'A' && which !== 'B') throw new Error('初稿只有 A、B 兩份');
-  return generate({ prompt, model: options.model || textModel(which), url: options.url || textUrl(), numPredict: DRAFT_OUTPUT, temperature: 0.4, fetchImpl: options.fetchImpl });
+  return generate({ prompt, model: options.model || textModel(which), url: options.url || textUrl(), numPredict: options.numPredict || DRAFT_OUTPUT, temperature: 0.4, fetchImpl: options.fetchImpl });
 }
 
 function revise(prompt, options = {}) {

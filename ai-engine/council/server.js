@@ -1222,7 +1222,7 @@ function transcribePagesFor(sessionId, files) {
 async function writeCheckedDraft(job, prompt, which) {
   // 2026-12-03 AHS-9.9：改為分段寫作（services/stagedDraft.js）——章節一段、題目與變式題每批 6 題，
   // 每段檢查拒答／過短／欄位不全並重試一次；最後再做整份格式檢查（缺漏列在 issues 給上傳頁顯示）。
-  const staged = await stagedDraft.writeStagedDraft(prompt, (p) => localWriter.writeDraft(p, which), (step) => { job.step = `${which}（${step}）`; });
+  const staged = await stagedDraft.writeStagedDraft(prompt, (p, numPredict) => localWriter.writeDraft(p, which, { numPredict }), (step) => { job.step = `${which}（${step}）`; });
   const report = draftFormat.checkDraft(staged.text, { questions: stagedDraft.wantedQuestions(prompt) });
   return { text: staged.text, model: localWriter.textModel(which), repaired: staged.retried, issues: staged.issues.concat(draftFormat.summary(report)) };
 }
