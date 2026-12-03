@@ -105,4 +105,4 @@ function appendRepair(draft, repairText) {
   return extra ? `${String(draft || '').replace(/\s+$/, '')}\n\n${extra}\n` : draft;
 }
 
-module.exports = { checkDraft, repairPrompt, appendRepair, summary, CIRCLED };
+module.exports = { checkDraft, repairPrompt, appendRepair, summary, CIRCLED, blocksOf, blockProblems };
