@@ -15,6 +15,20 @@ REM 直接沿用它（Ollama 模型、MinerU 模型快取、既有 Final.md）�
 REM ============================================================
 
 set "ENGINE=%~dp0"
+REM 2026-12-03：引擎的 MinerU、發布推送程式與開機啟動腳本都以部署 clone 為準（預設 C:\AI_Agent_Test）。
+REM 從其他資料夾執行會讓它們指到錯的資料夾，所以改為轉呼叫部署 clone 的同名 .bat；找不到就拒絕。
+if not defined AHS_DEPLOY_CLONE set "AHS_DEPLOY_CLONE=C:\AI_Agent_Test\AI-HighSchool-Learning-System"
+for %%I in ("%AHS_DEPLOY_CLONE%\ai-engine\council") do set "DEPLOY_ENGINE=%%~fI\"
+if /i not "%ENGINE%"=="%DEPLOY_ENGINE%" (
+    if exist "%DEPLOY_ENGINE%啟動教材上傳引擎.bat" (
+        echo [提醒] 這份不是部署 clone，改為執行 %DEPLOY_ENGINE%啟動教材上傳引擎.bat
+        call "%DEPLOY_ENGINE%啟動教材上傳引擎.bat"
+        exit /b !errorlevel!
+    )
+    echo [ERROR] 這份不是部署 clone，也找不到 %DEPLOY_ENGINE%啟動教材上傳引擎.bat，已拒絕啟動。
+    pause
+    exit /b 1
+)
 set "COMPOSE=%ENGINE%docker-compose.yml"
 REM 2026-11-03：依顯示卡選擇 Ollama
 REM   有 NVIDIA → 容器版 Ollama 使用 GPU（docker-compose.nvidia.yml）

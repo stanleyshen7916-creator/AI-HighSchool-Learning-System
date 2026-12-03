@@ -54,7 +54,11 @@ function Set-Progress([string]$id, [string]$step) {
 
 function Publish-Request($req, [string]$id) {
   $log = New-Object System.Collections.Generic.List[string]
-  $fail = { param($msg, $extra) $h = @{ ok = $false; error = $msg; log = ($log -join "`n") }; if ($extra) { $extra.Keys | ForEach-Object { $h[$_] = $extra[$_] } }; return $h }
+  $script:pushedBranch = $null
+  # 2026-12-03: once the commit is on its publish branch on GitHub, a failure must not leave it on local main
+  # (a leftover commit blocked fast-forward of the deploy clone). Move main back to origin/main; the commit stays
+  # on origin/<publish branch> (and in the reflog).
+  $fail = { param($msg, $extra) if ($script:pushedBranch) { $null = Invoke-Git @('fetch', 'origin', 'main'); $rr = Invoke-Git @('reset', '--keep', 'origin/main'); $log.Add("git reset --keep (commit kept on origin/$($script:pushedBranch)): $($rr.out)") }; $h = @{ ok = $false; error = $msg; log = ($log -join "`n") }; if ($extra) { $extra.Keys | ForEach-Object { $h[$_] = $extra[$_] } }; return $h }
   $branch = (Invoke-Git @('rev-parse', '--abbrev-ref', 'HEAD')).out
   if ($branch -ne 'main') {
     return (& $fail "repo is on branch '$branch', not main; not pushed. Switch to main and publish again." $null)
@@ -111,6 +115,7 @@ function Publish-Request($req, [string]$id) {
   $r = Invoke-Git @('push', 'origin', "HEAD:refs/heads/$pubBranch"); $log.Add("git push: $($r.out)")
   if ($r.code -ne 0) { return (& $fail 'git push of the publish branch failed; the commit is saved on local main' @{ commit = $commit }) }
 
+  $script:pushedBranch = $pubBranch
   Set-Progress $id 'pr'
   $title = (Get-Content -LiteralPath $msgFile -Encoding UTF8 -TotalCount 1)
   $r = Invoke-Gh @('pr', 'create', '--base', 'main', '--head', $pubBranch, '--title', $title, '--body-file', $msgFile); $log.Add("gh pr create: $($r.out)")
