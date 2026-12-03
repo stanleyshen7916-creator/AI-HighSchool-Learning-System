@@ -22,6 +22,7 @@ const practiceAdjudicator = require('./services/practiceAdjudicator');
 const ocrHelp = require('./services/ocrHelp');
 const localWriter = require('./services/localWriter');
 const draftFormat = require('./services/draftFormat');
+const stagedDraft = require('./services/stagedDraft');
 const draftReview = require('./services/draftReview');
 const figureCards = require('./services/figureCards');
 const figureRecheck = require('./services/figureRecheck');
@@ -1219,20 +1220,11 @@ function transcribePagesFor(sessionId, files) {
 /* 2026-11-28 AHS-B1：初稿寫完先做格式檢查（services/draftFormat.js）；有缺節、缺題或題目欄位不全時，
    只請同一個模型補寫缺漏部分一次並接在原稿後面，仍有缺漏就列在 formatIssues 給上傳頁顯示。 */
 async function writeCheckedDraft(job, prompt, which) {
-  job.step = which;
-  const first = await localWriter.writeDraft(prompt, which);
-  let text = first.text;
-  let report = draftFormat.checkDraft(text);
-  const repair = draftFormat.repairPrompt(prompt, report);
-  let repaired = false;
-  if (repair) {
-    job.step = `${which}（補寫）`;
-    const extra = await localWriter.writeDraft(repair, which);
-    text = draftFormat.appendRepair(text, extra.text);
-    report = draftFormat.checkDraft(text);
-    repaired = true;
-  }
-  return { text, model: first.model, repaired, issues: draftFormat.summary(report) };
+  // 2026-12-03 AHS-9.9：改為分段寫作（services/stagedDraft.js）——章節一段、題目與變式題每批 6 題，
+  // 每段檢查拒答／過短／欄位不全並重試一次；最後再做整份格式檢查（缺漏列在 issues 給上傳頁顯示）。
+  const staged = await stagedDraft.writeStagedDraft(prompt, (p) => localWriter.writeDraft(p, which), (step) => { job.step = `${which}（${step}）`; });
+  const report = draftFormat.checkDraft(staged.text, { questions: stagedDraft.wantedQuestions(prompt) });
+  return { text: staged.text, model: localWriter.textModel(which), repaired: staged.retried, issues: staged.issues.concat(draftFormat.summary(report)) };
 }
 
 async function runLocalJob(job, body) {
