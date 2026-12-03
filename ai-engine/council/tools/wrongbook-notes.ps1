@@ -13,10 +13,11 @@
 #      wrong book that has no note yet, then written batch by batch (MaxPerRun each) until
 #      none is left - steps 3/3b repeat per batch, steps 4-5 publish them all in one PR (needs SUPABASE_SERVICE_ROLE_KEY, read from the
 #      environment or from %USERPROFILE%\.ahs\supabase-service-role.key);
-#   3. the writer AI (default Claude Code with the Sonnet model - set AHS_NOTES_CLAUDE_MODEL to change it;
-#      AHS_NOTES_WRITER=agy|gemini|codex switches writer, Claude then reviews and backs it up) writes the notes
-#      with tools/wrongbook-notes-prompt.md -> edits js/data/WrongBookNotesData.js only;
-#      if the writer is missing, fails, hangs or breaks the format, Claude Code writes the batch instead;
+#   3. the writer (default: the local Ollama model, scripts/maintenance/WrongBookNotesLocalWriter.js; set
+#      AHS_NOTES_WRITER=claude to let Claude Code write everything, with AHS_NOTES_CLAUDE_MODEL for its model;
+#      Gemini/GPT writers were removed 2026-12-03) writes the notes with tools/wrongbook-notes-prompt.md
+#      -> js/data/WrongBookNotesData.js only; if the writer fails, hangs or breaks the format,
+#      Claude Code writes the batch instead (when it is installed and signed in);
 #   3b. notes the writer could not confirm (basis not marked [confirmed]) are rewritten by Claude Code;
 #   4. refuses to publish if any other tracked file changed, or the regression test fails;
 #   5. queues the file for git-publisher.ps1 (branch -> PR -> checks -> squash merge).
@@ -55,7 +56,7 @@ $Publisher = Join-Path $RepoRoot 'ai-engine\council\tools\git-publisher.ps1'
 $AllowedTools = 'Read,Write,Edit,Glob,Grep,WebSearch,WebFetch'
 $ReviewFile = Join-Path $RepoRoot 'ai-engine\council\data\wrongbook_notes\review.json'
 $BeforeIdsFile = Join-Path $WorkDir 'ids-before.json'
-$PreferredWriter = if ($env:AHS_NOTES_WRITER) { $env:AHS_NOTES_WRITER.Trim().ToLower() } else { 'claude' }
+$PreferredWriter = if ($env:AHS_NOTES_WRITER) { $env:AHS_NOTES_WRITER.Trim().ToLower() } else { 'local' }
 Write-Host "wrongbook-notes: repo=$RepoRoot data=$DataDir"
 Write-Host 'Keep this window open (it may stay minimized).'
 
@@ -117,17 +118,9 @@ function Invoke-Agent([string]$agent, [string]$prompt) {
       $cm = if ($env:AHS_NOTES_CLAUDE_MODEL) { $env:AHS_NOTES_CLAUDE_MODEL } else { 'sonnet' }
       $cmd = "claude -p `"$prompt`" --model $cm --allowedTools `"$AllowedTools`" --permission-mode acceptEdits --output-format text"; $hours = 3
     }
-    # auto_edit: edits are approved, shell commands are not (the prompt forbids them anyway)
-    'gemini' {
-      $model = if ($env:AHS_NOTES_GEMINI_MODEL) { " -m $($env:AHS_NOTES_GEMINI_MODEL)" } else { '' }
-      # GOOGLE_GENAI_USE_GCA: always use the "Sign in with Google" login (the Google AI Pro quota),
-      # even if settings.json has no auth type saved yet
-      $cmd = "set GOOGLE_GENAI_USE_GCA=true&& gemini -p `"$prompt`" --approval-mode auto_edit --output-format text$model"; $hours = 1.5
-    }
-    # Antigravity CLI (Google AI Pro login): print mode, edits approved, nothing else
-    'agy' { $cmd = "agy -p `"$prompt`" --mode accept-edits --output-format text"; $hours = 1.5 }
-    'codex' { $cmd = "codex exec --full-auto `"$prompt`""; $hours = 1.5 }
-    default { return @{ code = 1; tail = "unknown writer '$agent' (use agy, gemini, claude or codex)" } }
+    # local Ollama model (no web search; Claude reviews what it cannot confirm)
+    'local' { $cmd = "node scripts/maintenance/WrongBookNotesLocalWriter.js --list $($script:CurrentList) --out $($script:CurrentOut)"; $hours = 3 }
+    default { return @{ code = 1; tail = "unknown writer '$agent' (use local or claude)" } }
   }
   $cmdLine = "/d /s /c `"$cmd > `"$outFile`" 2>&1`""
   $proc = Start-Process -FilePath $env:ComSpec -ArgumentList $cmdLine -WorkingDirectory $RepoRoot -WindowStyle Hidden -PassThru
@@ -169,6 +162,7 @@ function Write-Notes([string]$agent, [string]$listRel, [int]$n, [switch]$Review)
   [System.IO.File]::WriteAllText($staging, '{}', $utf8)
   $mode = if ($Review) { ', in review mode (see the review-mode section)' } else { '' }
   $prompt = "Follow every instruction in ai-engine/council/tools/wrongbook-notes-prompt.md$mode. The list is $listRel ($n items). Write the notes to the output file $StagingRel."
+  $script:CurrentList = $listRel; $script:CurrentOut = $StagingRel
   $r = Invoke-Agent $agent $prompt
   if ($r.code -ne 0) { return "$agent failed: $($r.tail)" }
   $m = Invoke-Node @('scripts/maintenance/WrongBookNotesMerge.js', '--in', $StagingRel)
@@ -231,8 +225,8 @@ function Run-Once([string]$reason) {
   }
   $hasClaude = [bool](Get-Command claude -ErrorAction SilentlyContinue)
   $writer = $PreferredWriter
-  if (-not (Get-Command $writer -ErrorAction SilentlyContinue)) { $writer = 'claude' }
-  if ($writer -eq 'claude' -and -not $hasClaude) { return (& $fail 'no_claude' "neither $PreferredWriter nor claude is installed or on PATH") }
+  if ($writer -ne 'local' -and -not (Get-Command $writer -ErrorAction SilentlyContinue)) { $writer = 'local' }
+  if ($writer -eq 'claude' -and -not $hasClaude) { return (& $fail 'no_claude' 'claude is not installed or not on PATH') }
   $key = Get-ServiceKey
   if (-not $key) { return (& $fail 'no_key' 'SUPABASE_SERVICE_ROLE_KEY not set and %USERPROFILE%\.ahs\supabase-service-role.key missing') }
   if (Pending-Publish) { return (& $fail 'busy' 'the previous batch is still being published') }
