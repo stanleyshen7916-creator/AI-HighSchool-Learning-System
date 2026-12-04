@@ -5,7 +5,7 @@
 在管理者自己的電腦以 Docker 執行（需要 GPU 跑 Ollama、CPU 跑 MinerU OCR），學習平台的 `upload.html`（僅 Admin 可見）透過它完成整條上架流程：
 
 1. **上傳原始檔**：PDF、掃描／拍照的課本頁、MinerU 的 .md/.txt。OCR 用 MinerU，沒啟動時退回 Tesseract。原始檔會保留下來。
-2. **本機初稿**（2026-11-26 AHS-A3）：引擎用兩個不同的本機模型（A＝`qwen3:8b`、B＝`gpt-oss:20b`，環境變數 `LOCAL_WRITER_MODEL_A`／`_B` 可改）依同一份 Prompt 各寫一份初稿（`services/localWriter.js`，`POST /api/local-ai/jobs`）。不使用 ChatGPT／Gemini，Claude 也不寫初稿。
+2. **本機初稿**（2026-11-26 AHS-A3）：引擎用兩個不同的本機模型（A＝`gpt-oss-tw`〔2026-12-04 起，原 `qwen3:8b`〕、B＝`gpt-oss:20b`，環境變數 `LOCAL_WRITER_MODEL_A`／`_B` 可改）依同一份 Prompt 各寫一份初稿（`services/localWriter.js`，`POST /api/local-ai/jobs`）。不使用 ChatGPT／Gemini，Claude 也不寫初稿。
 3. **本機交叉審議**：本地 Qwen2.5 逐條對照教材本文裁決兩份初稿，產出 `Final.md`；無法判定的練習題與陳述列為「待 Claude 判定」。
    - **Claude 最後檢核**（`services/draftReview.js`）：程式先逐句對照教材本文（不耗 token）並標記，Claude 網頁版只逐句判定、指出錯誤，不重寫全文；需修正時由本機模型只改被指出的句子，最多 2 輪，仍不通過就標記需人工處理。
    - 原文辨識協助包（OCR 看不清楚的照片）改由本機視覺模型（`qwen2.5vl:7b`）轉錄。
