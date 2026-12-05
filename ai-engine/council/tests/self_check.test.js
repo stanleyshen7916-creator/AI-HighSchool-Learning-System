@@ -40,3 +40,15 @@ test('crossSolve：模型呼叫丟錯誤時記為答不出來，不中斷', asyn
   const r = await crossSolve(parseQuestions(draft, 'Q'), async () => { throw new Error('boom'); });
   expect(r.unsolved).toEqual(['Q1', 'Q2', 'Q3']);
 });
+
+test('findDuplicates：改幾個字的重複題要抓出來', () => {
+  const { findDuplicates } = require('../services/selfCheck');
+  const mk = (n, stem) => ({ kind: 'Q', n, key: 'A', stem, options: { A: '平行', B: '垂直', C: '相交', D: '歪斜' } });
+  const qs = [
+    mk(1, '空間中兩條不共面的直線稱為什麼關係'),
+    mk(2, '若直線與平面的夾角為某個角度，則投影線與原直線的夾角範圍為何'),
+    mk(3, '空間中兩條不共面的直線稱為什麼關係呢'),
+  ];
+  expect(findDuplicates(qs)).toEqual([{ id: 'Q3', sameAs: 'Q1' }]);
+  expect(findDuplicates(qs.slice(0, 2))).toEqual([]);
+});

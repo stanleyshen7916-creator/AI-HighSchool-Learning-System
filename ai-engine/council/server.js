@@ -1242,8 +1242,10 @@ async function runLocalJob(job, body) {
       result.selfCheck = {};
       const run = async (label, text, solver) => {
         try {
-          result.selfCheck[label] = await selfCheck.crossSolve(selfCheck.parseQuestions(text, 'Q'), (p) => localWriter.answer(p, solver),
+          const questions = selfCheck.parseQuestions(text, 'Q');
+          result.selfCheck[label] = await selfCheck.crossSolve(questions, (p) => localWriter.answer(p, solver),
             (i, n) => { job.step = `自主檢測（${solver} 解 ${label} 的題 ${i}/${n}）`; });
+          result.selfCheck[label].duplicates = selfCheck.findDuplicates(questions);
         } catch (error) { result.selfCheck[label] = { error: error.message }; }
       };
       await run('localA', a.text, 'B');

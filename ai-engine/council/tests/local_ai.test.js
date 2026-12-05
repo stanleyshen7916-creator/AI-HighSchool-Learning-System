@@ -196,7 +196,7 @@ describe('POST /api/local-ai/jobs', () => {
     fakeOllama((body) => (/請獨立解出/.test(body.prompt) ? '答案：B' : stagedReply(body)));
     const job = await waitJob((await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' })).body.jobId);
     expect(job.status).toBe('completed');
-    expect(job.result.selfCheck.localA).toEqual({ checked: 30, agree: 30, disagree: [], unsolved: [], noKey: [] });
+    expect(job.result.selfCheck.localA).toMatchObject({ checked: 30, agree: 30, disagree: [], unsolved: [], noKey: [] });
     expect(job.result.selfCheck.localB.checked).toBe(30);
     const solveCalls = calls.filter((c) => /請獨立解出/.test(c.body.prompt));
     expect(solveCalls).toHaveLength(60);

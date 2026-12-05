@@ -63,4 +63,27 @@ async function crossSolve(questions, solve, onProgress = () => {}) {
   return { checked: questions.length, agree, disagree, unsolved, noKey };
 }
 
-module.exports = { parseQuestions, crossSolve, solvePrompt, parseChoice };
+/* 題幹重複偵測：1-1 實測 qwen3 一份稿 30 題只有 15 種題幹。用字元二連字的相似度，≥ 0.8 視為重複。 */
+function bigrams(s) {
+  const t = String(s || '').replace(/[\s\d。，、？?（）()：:；;「」*_.]/g, '');
+  const set = new Set();
+  for (let i = 0; i < t.length - 1; i += 1) set.add(t.slice(i, i + 2));
+  return set;
+}
+function findDuplicates(questions, threshold = 0.8) {
+  const grams = questions.map((q) => bigrams(q.stem + Object.keys(q.options).sort().map((k) => q.options[k]).join('')));
+  const dup = [];
+  for (let i = 0; i < questions.length; i += 1) {
+    for (let j = 0; j < i; j += 1) {
+      const a = grams[i];
+      const b = grams[j];
+      if (!a.size || !b.size) continue; // eslint-disable-line no-continue
+      let inter = 0;
+      a.forEach((g) => { if (b.has(g)) inter += 1; });
+      if (inter / (a.size + b.size - inter) >= threshold) { dup.push({ id: `${questions[i].kind}${questions[i].n}`, sameAs: `${questions[j].kind}${questions[j].n}` }); break; }
+    }
+  }
+  return dup;
+}
+
+module.exports = { parseQuestions, crossSolve, solvePrompt, parseChoice, findDuplicates };

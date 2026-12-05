@@ -106,6 +106,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
   const secPrompt = withTask(`本次只輸出 ①～⑮ 共 15 個章節（每節用「## ①核心概念」這種標題）。⑪常考題型只寫題型分析與命題方向，不要在本段寫任何 Q 題；本段不要輸出「## 變式題」。${NO_LATEX}`, prompt);
   const sec = await stage(write, secPrompt, 1500, null, SECTION_TOKENS);
   note(sec);
+  sec.text = stripLatex(sec.text);
   if (sec.failed) issues.push('章節段落生成失敗（模型拒答或內容過短）');
 
   const questions = [];
