@@ -260,7 +260,7 @@ function failure(message, reason) {
 
 async function callOllamaAdjudication(
   prompt,
-  model = 'qwen2.5:7b-instruct-q4_K_M',
+  model = process.env.ADJUDICATOR_MODEL || 'qwen2.5:7b-instruct-q4_K_M',
   url = process.env.OLLAMA_URL || 'http://ollama:11434',
   timeoutMs = DEFAULT_ADJUDICATION_TIMEOUT_MS,
 ) {
@@ -1513,7 +1513,7 @@ function generateStudyMarkdown({ school, grade, subject, unit, category, engine,
 
 async function assembleCouncilFinal(metadata, rawDrafts, sourceText = '', options = {}) {
   const drafts = normalizeDrafts(rawDrafts);
-  const model = options.model || 'qwen2.5:7b-instruct-q4_K_M';
+  const model = options.model || process.env.ADJUDICATOR_MODEL || 'qwen2.5:7b-instruct-q4_K_M';
   const url = options.url || process.env.OLLAMA_URL || 'http://ollama:11434';
   const timeoutMs = options.timeoutMs || DEFAULT_ADJUDICATION_TIMEOUT_MS;
   const sourceRefDocument = options.sourceRef || null;
@@ -2031,7 +2031,7 @@ async function confirmSuspiciousSpans(candidates, chunkText, model, url, timeout
 }
 
 async function checkSourcePlausibility(sourceText, options = {}) {
-  const model = options.model || 'qwen2.5:7b-instruct-q4_K_M';
+  const model = options.model || process.env.ADJUDICATOR_MODEL || 'qwen2.5:7b-instruct-q4_K_M';
   const url = options.url || process.env.OLLAMA_URL || 'http://ollama:11434';
   const timeoutMs = options.timeoutMs || DEFAULT_ADJUDICATION_TIMEOUT_MS;
 

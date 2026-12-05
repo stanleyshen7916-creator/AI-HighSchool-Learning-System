@@ -90,6 +90,11 @@ async function generate({ prompt, images, model, url, numPredict = 8192, tempera
   return { text, model, truncated: Boolean(data && data.done_reason === 'length') };
 }
 
+/* 2026-12-05 自主檢測：短題目獨立作答（只回答選項），輸出上限小、溫度 0。 */
+function answer(prompt, which = 'A', options = {}) {
+  return generate({ prompt, model: options.model || textModel(which), url: options.url || textUrl(), numPredict: 3072, temperature: 0, timeoutMs: 10 * 60 * 1000, fetchImpl: options.fetchImpl });
+}
+
 function writeDraft(prompt, which = 'A', options = {}) {
   if (which !== 'A' && which !== 'B') throw new Error('初稿只有 A、B 兩份');
   return generate({ prompt, model: options.model || textModel(which), url: options.url || textUrl(), numPredict: options.numPredict || DRAFT_OUTPUT, temperature: 0.4, fetchImpl: options.fetchImpl });
@@ -123,7 +128,7 @@ async function transcribe(pages, options = {}) {
 }
 
 module.exports = {
-  writeDraft, revise, transcribe, generate, estimateTokens, contextFor, stripThinking,
+  writeDraft, answer, revise, transcribe, generate, estimateTokens, contextFor, stripThinking,
   textModel, visionModel, TRANSCRIBE_PROMPT, DEFAULT_TEXT_MODEL, DEFAULT_TEXT_MODEL_B, DEFAULT_VISION_MODEL, MAX_CTX,
   outputBudget, DRAFT_OUTPUT,
 };

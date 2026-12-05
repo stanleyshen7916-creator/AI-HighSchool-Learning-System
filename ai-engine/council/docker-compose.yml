@@ -24,8 +24,13 @@ services:
       - COUNCIL_DATA_DIR=/data
       - PLATFORM_ROOT=/platform
       - OLLAMA_URL=http://ollama:11434
-      # 2026-12-04：初稿 A 由 qwen3:8b 改 gpt-oss-tw（1-1 實測 qwen3:8b：缺 3 節、LaTeX 878 處、30 題只有 11 種題幹，且比 gpt-oss 慢約 5 倍）。要換回去：COUNCIL 啟動前設 LOCAL_WRITER_MODEL_A=qwen3:8b
-      - LOCAL_WRITER_MODEL_A=${LOCAL_WRITER_MODEL_A:-gpt-oss-tw}
+      # 2026-12-05：初稿 A 用 qwen3:30b-a3b-instruct-2507（MoE，約 12 tok/s、輸出乾淨）。
+      # 兩份初稿要來自不同家族才有交叉審議的意義，所以 A 不用與 B（gpt-oss:20b）同系列的 gpt-oss-tw。
+      # 原 qwen3:8b 實測（1-1）：缺 3 節、LaTeX 878 處、30 題只有 11 種題幹、比 gpt-oss 慢約 5 倍。
+      # 注意：Ollama 上的 qwen3:30b-a3b（無 instruct 後綴）是 thinking 版，think:false 無效，會把思考過程寫進輸出，不可用於初稿。
+      - LOCAL_WRITER_MODEL_A=${LOCAL_WRITER_MODEL_A:-qwen3:30b-a3b-instruct-2507-q4_K_M}
+      # 交叉審議的裁決模型（預設 qwen2.5:7b-instruct-q4_K_M；可改測更大的模型）
+      - ADJUDICATOR_MODEL=${ADJUDICATOR_MODEL:-qwen2.5:7b-instruct-q4_K_M}
       - MINERU_QUEUE_INPUTS_DIR=/data/mineru_inputs
       - MINERU_QUEUE_OUTPUTS_DIR=/data/mineru_outputs
       # 2026-11-21：逾時＝max(基礎, 頁數×每頁)，毫秒
