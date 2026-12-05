@@ -168,7 +168,7 @@ describe('POST /api/local-ai/jobs', () => {
 
   test('drafts：本機模型 A、B 依序各寫一份；分段寫作（章節＋每批 6 題的練習題與變式題），格式完整（12/03 AHS-9.9）', async () => {
     fakeOllama(stagedReply);
-    const res = await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' });
+    const res = await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt', selfCheck: false });
     expect(res.status).toBe(202);
     const job = await waitJob(res.body.jobId);
     expect(job.status).toBe('completed');
@@ -185,10 +185,23 @@ describe('POST /api/local-ai/jobs', () => {
   test('drafts：模型拒答時重試一次', async () => {
     let first = true;
     fakeOllama((body) => { if (first) { first = false; return "I'm sorry, but I can't generate that content."; } return stagedReply(body); });
-    const job = await waitJob((await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' })).body.jobId);
+    const job = await waitJob((await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt', selfCheck: false })).body.jobId);
     expect(job.status).toBe('completed');
     expect(job.result.repaired.localA).toBe(true);
     expect(job.result.formatIssues.localA).toEqual([]);
+  });
+
+  test('drafts：自主檢測——A 的題由 B 解、B 的題由 A 解，不一致的題列入人工複審（12/05）', async () => {
+    // 初稿題目答案都是 B；解題模型也都答 B → 全部一致
+    fakeOllama((body) => (/請獨立解出/.test(body.prompt) ? '答案：B' : stagedReply(body)));
+    const job = await waitJob((await request(app).post('/api/local-ai/jobs').send({ kind: 'drafts', prompt: '出題 Prompt' })).body.jobId);
+    expect(job.status).toBe('completed');
+    expect(job.result.selfCheck.localA).toMatchObject({ checked: 30, agree: 30, disagree: [], unsolved: [], noKey: [] });
+    expect(job.result.selfCheck.localB.checked).toBe(30);
+    const solveCalls = calls.filter((c) => /請獨立解出/.test(c.body.prompt));
+    expect(solveCalls).toHaveLength(60);
+    expect(solveCalls[0].body.model).toBe('gpt-oss:20b'); // A 的題由 B 解
+    expect(solveCalls[59].body.model).toBe('qwen3:8b'); // B 的題由 A 解
   });
 
   test('參數檢查：缺 Prompt、未知 kind、轉錄找不到上傳檔或不是照片', async () => {

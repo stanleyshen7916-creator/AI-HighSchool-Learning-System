@@ -5,6 +5,7 @@
    最後每批 6 題寫變式題；每一段都檢查（拒答／太短／題目欄位不全）並最多重試一次。
    write(prompt) 由呼叫端注入（localWriter.writeDraft），方便測試。 */
 const { blocksOf, blockProblems } = require('./draftFormat');
+const { stripLatex } = require('./latexClean');
 
 const BATCH = 6;
 // 每段輸出上限：章節 8,192；題目每批 6 題約 2,500 tokens，上限 4,096（否則模型寫完這批會接著寫下一批，直到 16,384 才停，一批耗 15 分鐘）
@@ -105,6 +106,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
   const secPrompt = withTask(`本次只輸出 ①～⑮ 共 15 個章節（每節用「## ①核心概念」這種標題）。⑪常考題型只寫題型分析與命題方向，不要在本段寫任何 Q 題；本段不要輸出「## 變式題」。${NO_LATEX}`, prompt);
   const sec = await stage(write, secPrompt, 1500, null, SECTION_TOKENS);
   note(sec);
+  sec.text = stripLatex(sec.text);
   if (sec.failed) issues.push('章節段落生成失敗（模型拒答或內容過短）');
 
   const questions = [];
@@ -116,7 +118,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
     // eslint-disable-next-line no-await-in-loop
     const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'Q', from, to).length > 0, BATCH_TOKENS);
     note(r);
-    const text = onlyBatch(r.text, 'Q', from, to);
+    const text = stripLatex(onlyBatch(r.text, 'Q', from, to));
     questions.push(text);
     blocksOf(text, 'Q').forEach((b) => stems.push(stemOf(b)));
   }
@@ -133,7 +135,7 @@ async function writeStagedDraft(prompt, write, onStep = () => {}) {
     // eslint-disable-next-line no-await-in-loop
     const r = await stage(write, p, 80 * (to - from + 1), (t) => batchProblems(t, 'V', from, to).length > 0, BATCH_TOKENS);
     note(r);
-    const text = onlyBatch(r.text, 'V', from, to);
+    const text = stripLatex(onlyBatch(r.text, 'V', from, to));
     variants.push(text);
   }
   const vText = variants.filter(Boolean).join('\n\n');

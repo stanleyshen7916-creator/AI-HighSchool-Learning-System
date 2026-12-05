@@ -23,6 +23,7 @@ const ocrHelp = require('./services/ocrHelp');
 const localWriter = require('./services/localWriter');
 const draftFormat = require('./services/draftFormat');
 const stagedDraft = require('./services/stagedDraft');
+const selfCheck = require('./services/selfCheck');
 const draftReview = require('./services/draftReview');
 const figureCards = require('./services/figureCards');
 const figureRecheck = require('./services/figureRecheck');
@@ -1231,10 +1232,26 @@ async function runLocalJob(job, body) {
   if (body.kind === 'drafts') {
     const a = await writeCheckedDraft(job, body.prompt, 'A');
     const b = await writeCheckedDraft(job, body.prompt, 'B');
-    return {
+    const result = {
       localA: a.text, localB: b.text, models: { localA: a.model, localB: b.model },
       formatIssues: { localA: a.issues, localB: b.issues }, repaired: { localA: a.repaired, localB: b.repaired },
     };
+    // 2026-12-05 自主檢測：兩個不同家族的模型互相獨立作答，只有作答與答案不一致的題目需要人工複審。
+    // 失敗不影響初稿本身（初稿已寫完），只在結果裡記錄錯誤。
+    if (body.selfCheck !== false) {
+      result.selfCheck = {};
+      const run = async (label, text, solver) => {
+        try {
+          const questions = selfCheck.parseQuestions(text, 'Q');
+          result.selfCheck[label] = await selfCheck.crossSolve(questions, (p) => localWriter.answer(p, solver),
+            (i, n) => { job.step = `自主檢測（${solver} 解 ${label} 的題 ${i}/${n}）`; });
+          result.selfCheck[label].duplicates = selfCheck.findDuplicates(questions);
+        } catch (error) { result.selfCheck[label] = { error: error.message }; }
+      };
+      await run('localA', a.text, 'B');
+      await run('localB', b.text, 'A');
+    }
+    return result;
   }
   if (body.kind === 'author') return localWriter.writeDraft(body.prompt, 'A');
   if (body.kind === 'solve') return localWriter.writeDraft(body.prompt, 'B');
