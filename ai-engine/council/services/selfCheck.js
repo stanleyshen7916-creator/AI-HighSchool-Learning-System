@@ -86,4 +86,13 @@ function findDuplicates(questions, threshold = 0.8) {
   return dup;
 }
 
-module.exports = { parseQuestions, crossSolve, solvePrompt, parseChoice, findDuplicates };
+/* 紅旗詞：詳解裡出現「此題設計錯誤」「最接近」這類湊答案或自我否定的說法，等於模型自己承認題目有問題。 */
+const RED_FLAG_RE = /(設計錯誤|題目有誤|題目錯誤|選項有誤|最接近|無正確答案|沒有正確答案|重新計算|計算有誤|應為.{0,12}但)/;
+function findRedFlags(text, kind = 'Q') {
+  return blocksOf(text, kind).map((b) => {
+    const m = RED_FLAG_RE.exec(b.lines.join(' '));
+    return m ? { id: `${kind}${b.n}`, phrase: m[1] } : null;
+  }).filter(Boolean);
+}
+
+module.exports = { parseQuestions, crossSolve, solvePrompt, parseChoice, findDuplicates, findRedFlags };

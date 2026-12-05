@@ -52,3 +52,9 @@ test('findDuplicates：改幾個字的重複題要抓出來', () => {
   expect(findDuplicates(qs)).toEqual([{ id: 'Q3', sameAs: 'Q1' }]);
   expect(findDuplicates(qs.slice(0, 2))).toEqual([]);
 });
+
+test('findRedFlags：詳解自稱設計錯誤或湊「最接近」的題目要抓出來', () => {
+  const { findRedFlags } = require('../services/selfCheck');
+  const bad = ['**Q2.** 題幹 2', '(A) 甲　(B) 乙　(C) 丙　(D) 丁', '答案：B', '詳解：此題設計錯誤，故選最接近的。'].join('\n');
+  expect(findRedFlags([item('Q', 1, 'A'), bad].join('\n\n'), 'Q')).toEqual([{ id: 'Q2', phrase: '設計錯誤' }]);
+});
