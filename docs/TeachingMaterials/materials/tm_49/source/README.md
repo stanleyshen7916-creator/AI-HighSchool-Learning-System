@@ -1,0 +1,29 @@
+# 原始檔
+
+原始檔已於 2026-12-07 移出版控（儲存庫是公開的），只保存在本機與備份。
+
+- PXL_20260928_094057838.jpg
+- PXL_20260928_094102080.jpg
+- PXL_20260928_094146918.jpg
+- PXL_20260928_094153176.jpg
+- PXL_20260928_094320264.jpg
+- PXL_20260928_094345942.jpg
+- PXL_20260928_094407117.jpg
+- PXL_20260928_094424646.jpg
+- PXL_20260928_094441344.jpg
+- PXL_20260928_094446012.jpg
+- PXL_20260928_094508407.jpg
+- PXL_20260928_094513464.jpg
+- PXL_20260928_094556194.jpg
+- PXL_20260928_094601320.jpg
+- PXL_20260928_094723407.jpg
+- PXL_20260928_094732272.jpg
+- PXL_20260928_094747544.jpg
+- PXL_20260928_094754325.jpg
+- PXL_20260928_094830850.jpg
+- PXL_20260928_094836839.jpg
+- PXL_20260928_094848298.jpg
+- PXL_20260928_094852212.jpg
+- 竹圍高中_高二_英文_L3_Prometheus__The_Champion_of_Humankind_講義_Final.md
+- 竹圍高中_高二_英文_L3_Prometheus__The_Champion_of_Humankind_講義_Final.md.adjudication.json
+- 竹圍高中_高二_英文_L3_Prometheus__The_Champion_of_Humankind_講義_Final.md.drafts.json
