@@ -295,7 +295,7 @@ function createPackageBuilder({ platformRoot, dataDir }) {
       metadata: readJson(path.join(dir, 'metadata.json'), {}),
       summary,
       questions: questionBank.questions || [],
-      sourceFiles: fs.readdirSync(path.join(dir, 'source')),
+      sourceFiles: fs.readdirSync(path.join(dir, 'source')).filter((n) => n !== SOURCE_NOTE),
       subjectCoverage: subjectCoverage(readJson(path.join(dir, 'metadata.json'), {})),
     };
   }
@@ -318,7 +318,15 @@ function createPackageBuilder({ platformRoot, dataDir }) {
     return { school: meta.school, semester: meta.semester, subject: meta.subject, count, target: SUBJECT_QUESTION_TARGET };
   }
 
-  function createDraft({ finalFilename, finalMarkdown, extraSourceFiles, metadata, figureDirs }) {
+  /* 2026-12-07：儲存庫是公開的，source/ 的原始檔（課本照片、PDF、含全文的紀錄）只留在本機
+     （.gitignore 排除）。這份說明檔是唯一進版控的檔案，讓新的 checkout 仍有 source/ 目錄。 */
+  const SOURCE_NOTE = 'README.md';
+  function writeSourceNote(sourceDir, names) {
+    const lines = ['# 原始檔', '', '原始檔不放進公開儲存庫，只保存在建立教材的那台電腦。', '', ...names.map((n) => `- ${n}`), ''];
+    fs.writeFileSync(path.join(sourceDir, SOURCE_NOTE), lines.join('\n'), 'utf8');
+  }
+
+  function createDraft({finalFilename, finalMarkdown, extraSourceFiles, metadata, figureDirs }) {
     const meta = validateMetadata(metadata || {});
     if (!String(finalMarkdown || '').trim()) throw new Error('Final.md 是空的');
     const parsed = parseFinal(finalMarkdown);
@@ -337,6 +345,7 @@ function createPackageBuilder({ platformRoot, dataDir }) {
       fs.copyFileSync(file.path, path.join(sourceDir, name));
       sourceNames.push(name);
     });
+    writeSourceNote(sourceDir, sourceNames);
 
     writeJson(path.join(dir, 'metadata.json'), {
       materialId,
@@ -461,6 +470,7 @@ function createPackageBuilder({ platformRoot, dataDir }) {
       accepted: chosen.map((q) => q.number), reviewNote: reviewNote ? String(reviewNote) : null, ...result,
     });
     sourceNames.push('check-report.json');
+    writeSourceNote(sourceDir, sourceNames);
 
     const pm = parent.metadata;
     writeJson(path.join(dir, 'metadata.json'), {
