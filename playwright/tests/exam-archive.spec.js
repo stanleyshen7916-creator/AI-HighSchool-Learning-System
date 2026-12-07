@@ -21,33 +21,42 @@ test("月考資料：六科題目、附圖與解析", async ({ page }) => {
   });
   await page.goto(fileUrl("examarchive"));
 
+  const examTabs = page.locator(".xa-examtab");
   const tabs = page.locator(".xa-tab");
-  await expect(tabs).toHaveCount(6);
+  await expect(examTabs).toHaveCount(2);
   await expect(page.locator(".sidebar__item.is-active")).toContainText("月考資料");
 
-  for (let i = 0; i < 6; i++) {
-    await tabs.nth(i).click();
-    await expect(page.locator(".xa-q").first()).toBeVisible();
-    /* 解析預設收合 */
-    expect(await page.locator(".xa-expl[open]").count()).toBe(0);
-    /* 每張附圖都載入成功 */
-    const broken = await page.evaluate(async () => {
-      const imgs = [...document.querySelectorAll(".xa-figure img")];
-      imgs.forEach((img) => { img.loading = "eager"; });
-      await Promise.all(imgs.map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; })));
-      return imgs.filter((img) => !img.naturalWidth).map((img) => img.getAttribute("src"));
-    });
-    expect(broken).toEqual([]);
+  /* 考試選單最新在前：第二次段考 2 科（預設），第一次段考 6 科 */
+  const subjectCounts = [2, 6];
+  for (let k = 0; k < subjectCounts.length; k++) {
+    if (k > 0) { await examTabs.nth(k).click(); }
+    await expect(examTabs.nth(k)).toHaveAttribute("aria-selected", "true");
+    await expect(tabs).toHaveCount(subjectCounts[k]);
+
+    for (let i = 0; i < subjectCounts[k]; i++) {
+      await tabs.nth(i).click();
+      await expect(page.locator(".xa-q").first()).toBeVisible();
+      /* 解析預設收合 */
+      expect(await page.locator(".xa-expl[open]").count()).toBe(0);
+      /* 每張附圖都載入成功 */
+      const broken = await page.evaluate(async () => {
+        const imgs = [...document.querySelectorAll(".xa-figure img")];
+        imgs.forEach((img) => { img.loading = "eager"; });
+        await Promise.all(imgs.map((img) => img.complete ? null : new Promise((r) => { img.onload = img.onerror = r; })));
+        return imgs.filter((img) => !img.naturalWidth).map((img) => img.getAttribute("src"));
+      });
+      expect(broken).toEqual([]);
+    }
+
+    /* 展開第一題的解析：答案、【確認】／【推論】、對應教材 */
+    await tabs.nth(0).click();
+    const first = page.locator(".xa-q:not(.xa-q--passage)").first();
+    await first.locator("summary").click();
+    await expect(first.locator(".xa-answer")).toContainText("答案：");
+    await expect(first.locator(".xa-basis").first()).toHaveText(/【確認】|【推論】/);
+
+    const hrefs = await page.evaluate(() => [...document.querySelectorAll(".xa-lesson a")].map((a) => a.getAttribute("href")));
+    hrefs.forEach((h) => expect(fs.existsSync(path.join(REPO_ROOT, h.split("#")[0]))).toBe(true));
   }
-
-  /* 展開第一題的解析：答案、【確認】／【推論】、對應教材 */
-  await tabs.nth(0).click();
-  const first = page.locator(".xa-q:not(.xa-q--passage)").first();
-  await first.locator("summary").click();
-  await expect(first.locator(".xa-answer")).toContainText("答案：");
-  await expect(first.locator(".xa-basis").first()).toHaveText(/【確認】|【推論】/);
-
-  const hrefs = await page.evaluate(() => [...document.querySelectorAll(".xa-lesson a")].map((a) => a.getAttribute("href")));
-  hrefs.forEach((h) => expect(fs.existsSync(path.join(REPO_ROOT, h.split("#")[0]))).toBe(true));
   expect(errors).toEqual([]);
 });

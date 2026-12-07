@@ -16,7 +16,7 @@ const fs = require("fs");
 const path = require("path");
 
 const REPO = path.join(__dirname, "..", "..");
-const FILES = ["Chinese", "English", "Math", "Chemistry", "Biology", "EarthScience"].map((n) => "js/data/ExamArchive" + n + ".js");
+const FILES = ["Chinese", "English", "Math", "Chemistry", "Biology", "EarthScience", "ChemistryM2", "EarthScienceM2"].map((n) => "js/data/ExamArchive" + n + ".js");
 let pass = 0, fail = 0;
 function check(name, cond) {
   if (cond) { pass++; console.log("  PASS  " + name); }
@@ -40,6 +40,8 @@ console.log("ExamArchive Regression — 月考資料");
 console.log("\n[1] 題目資料");
 {
   check("115-1 第一次段考：六科", D.subjects.filter((s) => s.examId === "115-1-m1").length === 6);
+  check("115-1 第二次段考：化學、地科兩科（共 81 題）", D.subjects.filter((s) => s.examId === "115-1-m2").length === 2 &&
+    D.subjects.filter((s) => s.examId === "115-1-m2").reduce((n, s) => n + s.sections.reduce((m, sec) => m + sec.questions.length, 0), 0) === 81);
   const cardOk = (ref) => {
     if (ref.indexOf("gap:") === 0) { return !!D.gaps[ref.slice(4)]; }
     const [id, card] = ref.split("#");
@@ -61,7 +63,7 @@ console.log("\n[1] 題目資料");
   const src = FILES.map((f) => fs.readFileSync(path.join(REPO, f), "utf8")).join("\n");
   check("沒有學生作答欄位", !/\b(studentAnswer|student|handScore|score)\s*:/.test(src));
   check("沒有姓名、班級、座號欄位", !/(班級|座號|姓名)\s*[:：]/.test(src));
-  const assets = fs.readdirSync(path.join(REPO, "assets/exam-archive/115-1-m1"), { recursive: true }).filter((f) => /\.(png|svg|jpe?g)$/.test(f));
+  const assets = ["115-1-m1", "115-1-m2"].reduce((a, d) => a.concat(fs.readdirSync(path.join(REPO, "assets/exam-archive/" + d), { recursive: true })), []).filter((f) => /\.(png|svg|jpe?g)$/.test(f));
   check("沒有整份照片（只有 png／svg 附圖）", assets.every((f) => /\.(png|svg)$/.test(f)));
 }
 
@@ -80,8 +82,16 @@ console.log("\n[3] 元件");
 {
   const root = AHS.ExamArchive.create();
   document.body.appendChild(root);
+  const examTabs = root.querySelectorAll(".xa-examtab");
+  check("兩次段考的選單，預設顯示最新的第二次段考（化學、地科）", examTabs.length === 2 && examTabs[0].classList.contains("is-active") &&
+    [...root.querySelectorAll(".xa-tab")].map((t) => t.textContent.replace(/（.*/, "")).join() === "化學,地球科學");
+  const m2tabs = root.querySelectorAll(".xa-tab");
+  check("第二次段考化學 31 題、地科 50 題", /31 題/.test(m2tabs[0].textContent) && /50 題/.test(m2tabs[1].textContent));
+  m2tabs[1].click();
+  check("地科第二次段考：共用題組文本與附圖都顯示", root.querySelectorAll(".xa-q--passage").length >= 6 && root.querySelectorAll(".xa-figure img").length >= 10);
+  examTabs[1].click();
   const tabs = root.querySelectorAll(".xa-tab");
-  check("六個科目分頁", tabs.length === 6);
+  check("第一次段考：六個科目分頁", tabs.length === 6);
   check("預設顯示第一科，且分頁標記選取", tabs[0].getAttribute("aria-selected") === "true" && root.querySelectorAll(".xa-q").length > 0);
   check("解析預設收合", root.querySelectorAll(".xa-expl").length > 0 && root.querySelectorAll(".xa-expl[open]").length === 0);
   const passages = root.querySelectorAll(".xa-q--passage").length;
