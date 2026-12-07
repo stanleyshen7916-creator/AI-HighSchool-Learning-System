@@ -32,3 +32,8 @@ ai-engine/council/data/
 scripts/autopilot/.token
 scripts/autopilot/runs/
 scripts/autopilot/LATEST_NOTIFICATION.txt
+
+# 2026-12-07：儲存庫是公開的。教材原始檔（課本照片、PDF、含全文的紀錄）只留本機，
+# 只有 source/README.md 進版控。已經追蹤中的舊檔不受這條影響。
+docs/TeachingMaterials/materials/*/source/*
+!docs/TeachingMaterials/materials/*/source/README.md
