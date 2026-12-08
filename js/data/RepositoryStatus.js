@@ -9,11 +9,11 @@ window.AHS = window.AHS || {};
 AHS.RepositoryStatus = {
   "counts": {
     "RAW": 0,
-    "ANALYZING": 0,
+    "ANALYZING": 1,
     "CLAUDE_READY": 0,
     "READY_FOR_IMPORT": 0,
-    "IMPORTED": 100,
+    "IMPORTED": 101,
     "ARCHIVED": 4
   },
-  "generatedAt": "2026-11-28T14:21:54.967Z"
+  "generatedAt": "2026-12-08T13:19:12.174Z"
 };
