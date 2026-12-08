@@ -1,0 +1,27 @@
+{
+  "materialId": "tm_122",
+  "school": "cjsh",
+  "semester": "g1s2",
+  "subject": "生物",
+  "grade": "高一",
+  "publisher": null,
+  "chapter": "演化與生物分類",
+  "unit": "補充題庫（補 tm_2）",
+  "keywords": [
+    "天擇與人擇",
+    "同源構造",
+    "同功構造",
+    "親緣關係證據",
+    "三域系統",
+    "古菌與真細菌",
+    "支序分類",
+    "病毒的特性",
+    "拉馬克與達爾文學說",
+    "天擇說"
+  ],
+  "difficulty": null,
+  "source": "補充題庫",
+  "uploadDate": "2026-12-08T14:00:00Z",
+  "version": "1",
+  "materialType": "REFERENCE"
+}

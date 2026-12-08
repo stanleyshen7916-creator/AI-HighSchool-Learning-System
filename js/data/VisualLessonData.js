@@ -100,7 +100,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch3_PlaneMotion.html",
     title: "高二物理第3章 平面運動・圖解教材",
     subject: "物理",
-    materialIds: ["tm_101"],
+    materialIds: ["tm_101", "tm_128"],
     source: "長榮版物理第3章 平面運動（3-1 平面向量、3-2 平面運動的描述、3-3 水平拋射、3-4 斜向拋射），p.82～111",
     sections: [
       { id: "3-1", title: "3-1 平面向量" },
@@ -124,7 +124,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch4_Newton.html",
     title: "高二物理第4章 牛頓運動定律・圖解教材",
     subject: "物理",
-    materialIds: ["tm_102"],
+    materialIds: ["tm_102", "tm_129"],
     source: "長榮版物理第4章 牛頓運動定律（4-1 力的測量與性質、4-2 慣性與牛頓第一運動定律、4-3 牛頓第二運動定律、4-4 牛頓第三運動定律），p.114～165",
     sections: [
       { id: "4-1", title: "4-1 力的測量與性質" },
@@ -148,7 +148,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CHE_H2_Ch1_Stoichiometry.html",
     title: "第1章 化學計量與反應熱・圖解教材",
     subject: "化學",
-    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75"],
+    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75", "tm_123"],
     source: "課本第9～52頁、講義 1-1、1-2、實驗活動1",
     sections: [
       { id: "1-0", title: "物質的特性與鑑定" },
@@ -220,7 +220,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/ESC_H2_EarthHistoryAstronomy.html",
     title: "地球的歷史與天文・圖解教材",
     subject: "地球科學",
-    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82"],
+    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82", "tm_125"],
     source: "地球科學 主題 1～11（地球的歷史、恆星與宇宙、天球與四季）",
     sections: [
       { id: "1-2", title: "地球的起源與地質年代" },
@@ -308,7 +308,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/BIO_H2_Ch3_4.html",
     title: "高二生物第3章～4-1・圖解教材",
     subject: "生物",
-    materialIds: ["tm_106", "tm_107"],
+    materialIds: ["tm_106", "tm_107", "tm_130", "tm_131"],
     source: "長榮版生物第3章 植物體的物質吸收、合成與運輸（p.76～121）＋第4章 4-1 植物的生殖（p.122～134）",
     sections: [
       { id: "3-1", title: "3-1 水和礦物質的吸收與運輸" },
@@ -361,7 +361,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CIV_H2_Ch3_4_Market.html",
     title: "市場機能・政府管制與外部效果・圖解教材",
     subject: "公民與社會",
-    materialIds: ["tm_109", "tm_110"],
+    materialIds: ["tm_109", "tm_110", "tm_132", "tm_133"],
     source: "長榮版公民與社會 第3章 市場機能（p.56～81）、第4章 政府管制與外部效果（p.82～109）",
     sections: [
       { id: "3-1", title: "3-1 市場價格的決定" },
@@ -500,7 +500,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch3_Islam.html",
     title: "第3章 伊斯蘭與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_85"],
+    materialIds: ["tm_85", "tm_126"],
     source: "課本 第3章 伊斯蘭與世界（第1節 伊斯蘭文化的發展與擴張、第2節 伊斯蘭世界與西方的互動，p.72～93）",
     sections: [
       { id: "1", title: "伊斯蘭文化的發展與擴張" },
@@ -524,7 +524,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch4_West.html",
     title: "第4章 西方與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_86"],
+    materialIds: ["tm_86", "tm_127"],
     source: "課本 第4章 西方與世界（第1節 近代歐洲的擴張、第2節 兩次世界大戰、第3節 政治運動與反殖民運動興起，p.94～131）",
     sections: [
       { id: "1", title: "近代歐洲的擴張" },
@@ -549,7 +549,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_EuropeEastAsia.html",
     title: "歐洲文化・自由與民主・東亞戰爭與冷戰・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63"],
+    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63", "tm_124"],
     source: "歷史 序篇、第1章 歐洲文化與基督教傳統、第2章 歐洲自由與民主的發展、第一課 東亞的戰爭與冷戰",
     sections: [
       { id: "1", title: "序篇與第1章 歐洲文化與基督教傳統" },

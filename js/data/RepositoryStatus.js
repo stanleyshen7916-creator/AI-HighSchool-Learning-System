@@ -12,8 +12,8 @@ AHS.RepositoryStatus = {
     "ANALYZING": 0,
     "CLAUDE_READY": 0,
     "READY_FOR_IMPORT": 0,
-    "IMPORTED": 100,
+    "IMPORTED": 113,
     "ARCHIVED": 4
   },
-  "generatedAt": "2026-11-28T14:21:54.967Z"
+  "generatedAt": "2026-12-08T13:46:29.725Z"
 };

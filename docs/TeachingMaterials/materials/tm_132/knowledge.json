@@ -1,0 +1,61 @@
+{
+  "materialId": "tm_132",
+  "knowledgePoints": [
+    {
+      "name": "一條線移動：先問誰動了",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "供需同時變動",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "公平與效率",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "單一變動",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "市場均衡",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "效率",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "消費者剩餘",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "生產者剩餘",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "社會福利",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "超額供給",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "超額需求",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.493Z"
+}

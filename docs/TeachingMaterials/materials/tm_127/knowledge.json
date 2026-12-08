@@ -1,0 +1,71 @@
+{
+  "materialId": "tm_127",
+  "knowledgePoints": [
+    {
+      "name": "三角貿易",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "中南美洲獨立",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "勞工與女性：爭取政治權利",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "國際聯盟",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "大航海時代",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "大航海時代：為什麼出海、怎麼走",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "戰間期",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "文明相遇的雙向傳播：咖啡、馬鈴薯、紅茶",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "新帝國主義",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "殖民社會階級與中南美洲獨立",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "第一次世界大戰：結盟、火藥庫與導火線",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "第二次世界大戰",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "美洲殖民與三角貿易",
+      "source": "question",
+      "refCount": 2
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.487Z"
+}
