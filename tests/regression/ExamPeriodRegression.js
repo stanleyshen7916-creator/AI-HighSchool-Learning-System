@@ -79,7 +79,8 @@ console.log("\n[1] AHS.ExamPeriod 分類");
   const m = (id) => (E.ofMaterialId(id) || {}).label || null;
   ["tm_85", "tm_86", "tm_92", "tm_98", "tm_99", "tm_100", "tm_94", "tm_95", "tm_96", "tm_97"].forEach((id) =>
     check(id + " 是第二次月考", m(id) === "第二次月考"));
-  check("tm_84（地科主題12～14）是期末考", m("tm_84") === "期末考");
+  check("tm_84（地科主題12～14）是第三次月考", m("tm_84") === "第三次月考");
+  check("tm_120（生物4-2～4-4）是第三次月考", m("tm_120") === "第三次月考");
   ["tm_7", "tm_12", "tm_17", "tm_15", "tm_16", "tm_62", "tm_83"].forEach((id) =>
     check(id + " 是第一次月考", m(id) === "第一次月考"));
   check("舊版教材庫的國文第一課（chinese-g11-laoshan-daoshi）是第一次月考", m("chinese-g11-laoshan-daoshi") === "第一次月考");
@@ -87,7 +88,7 @@ console.log("\n[1] AHS.ExamPeriod 分類");
   check("題目編號 tm_95_q3 → 第二次月考", (E.ofQuestionId("tm_95_q3") || {}).label === "第二次月考");
   check("錯題紀錄依題目編號判斷", (E.ofWrongItem({ questionId: "tm_7_q1" }) || {}).label === "第一次月考");
   const opts = E.workspaceOptions().map((o) => o.label);
-  check("篩選選項：目前的第二次月考排第一，第一次標示已結束", JSON.stringify(opts) === JSON.stringify(["第二次月考", "第一次月考（已結束）", "期末考"]));
+  check("篩選選項：目前的第二次月考排第一，第一次標示已結束", JSON.stringify(opts) === JSON.stringify(["第二次月考", "第一次月考（已結束）", "第三次月考"]));
 }
 
 console.log("\n[2] 平時練習：月考範圍篩選與標籤");

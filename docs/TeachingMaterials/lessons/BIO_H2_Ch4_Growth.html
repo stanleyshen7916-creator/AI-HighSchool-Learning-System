@@ -337,6 +337,10 @@
 <script>
 (function(){
 'use strict';
+var ORANGE='#e08a2c', GREEN='#3f8f4a', PURPLE='#7d5ba6', YELLOW='#d4a017';
+function arrow(g,x1,y1,x2,y2,c,w){ var a=Math.atan2(y2-y1,x2-x1), h=6+(w||2)*2; if(Math.hypot(x2-x1,y2-y1)<2) return; L(g,x1,y1,x2-Math.cos(a)*h*0.6,y2-Math.sin(a)*h*0.6,c,w||2); g.save(); g.fillStyle=c; g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4)); g.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4)); g.closePath(); g.fill(); g.restore(); }
+function V(g,G,x1,y1,x2,y2,c,w){ arrow(g,G.X(x1),G.Y(y1),G.X(x2),G.Y(y2),c,w); }
+function rbox(g,G,x,y,w,h,fill,stroke,lab,fs,col){ box(g,G.X(x),G.Y(y+h),w*G.sx,h*G.sx,fill,stroke,1.5); if(lab) T(g,lab,G.X(x+w/2),G.Y(y+h/2),col||'#333',fs,'center','700'); }
 function flow(g,c,title,list,hi){ var C=c.C, G=frame(full(c),0,20,0,12,18,true), fs=c.narrow?11:14, gap=10.2/list.length, h=gap-0.7;
   T(g,title,G.X(10),G.Y(11.4),C.ink,fs+1,'center','700');
   list.forEach(function(s,i){ var y=10.5-(i+1)*gap+0.5; rbox(g,G,2.5,y,15,h,hi===i?alpha(GREEN,0.35):alpha(C.blue,0.10),hi===i?GREEN:C.blue,s,fs,C.ink);
