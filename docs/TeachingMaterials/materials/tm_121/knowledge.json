@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_121",
+  "knowledgePoints": [
+    {
+      "name": "冷戰中的區域衝突",
+      "source": "both",
+      "refCount": 21
+    },
+    {
+      "name": "冷戰的形成與圍堵",
+      "source": "question",
+      "refCount": 12
+    },
+    {
+      "name": "冷戰的結束與第三世界",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "歐洲統合",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "社會運動與反戰",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-08T14:14:04.948Z"
+}
