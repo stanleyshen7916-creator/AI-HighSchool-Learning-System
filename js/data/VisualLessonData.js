@@ -741,5 +741,28 @@ AHS.VisualLessonData = [
       { id: "F8", section: "4", title: "一字多義、搭配詞與同反義", keywords: ["award", "rough", "process", "vision", "comfort", "communicate", "aware", "run the risk", "burst", "cave in", "vanish", "temporary", "county"] },
       { id: "F9", section: "5", title: "段考文法：代名詞、介系詞與分詞構句", keywords: ["段考文法", "綜合測驗", "the other", "with + N + left", "despite", "not … until", "make + O + adj.", "keep + V-ing", "否定句 either"] },
     ]
-  }
+  },
+    {
+      lessonId: "BIO_H2_Ch4_Growth",
+      href: "docs/TeachingMaterials/lessons/BIO_H2_Ch4_Growth.html",
+      title: "高二生物第4章（4-2～4-4）・圖解教材",
+      subject: "生物",
+      materialIds: ["tm_120"],
+      source: "長榮版生物第4章 4-2～4-4（p.135～165）",
+      sections: [
+        { id: "4-2", title: "4-2 種子的萌發與幼苗的生長" },
+        { id: "4-3", title: "4-3 植物激素" },
+        { id: "4-4", title: "4-4 植物體對環境刺激的反應" }
+      ],
+      cards: [
+        { id: "F1", section: "4-2", title: "種子萌發：便當放在哪裡", keywords: ["種子萌發過程","單子葉與雙子葉的萌發養分","影響萌發的外在因子","種子休眠原因","幼苗生長","玉米與菜豆","播得過深","對種子萌發的影響","果實中不萌發","寒帶植物的種子","下胚軸","玉米幼苗"] },
+        { id: "F2", section: "4-3", title: "生長素：頂芽說了算", keywords: ["植物激素特性","生長素作用機制","生長素濃度效應","頂芽優勢","生長素應用","人工合成生長素","植物激素的敘述","酸生長","生長素濃度","摘心","無子番茄","2,4-D"] },
+        { id: "F3", section: "4-3", title: "吉貝素：叫醒種子的鬧鐘", keywords: ["吉貝素發現","吉貝素與種子萌發","吉貝素與莖伸長","吉貝素應用","笨苗病","吉貝素"] },
+        { id: "F4", section: "4-3", title: "CK、離層酸、乙烯：看比例", keywords: ["激素拮抗作用","細胞分裂素","組織培養","離層酸","離層酸與休眠","乙烯","乙烯與離層","乙烯與果實成熟","側芽生長","切花","穗上即發芽","氣體狀態","葉片脫落","青香蕉","氣孔"] },
+        { id: "F5", section: "4-4", title: "向性和傾性：彎過去、合起來", keywords: ["向光性","向地性","平衡石","傾性運動","單側光","水平放置","含羞草"] },
+        { id: "F6", section: "4-4", title: "光敏素：最後一道光算數", keywords: ["光敏素與萌發","光敏素轉換","光敏素與幼苗發育","紅光","光敏素","黑暗中長出的幼苗"] },
+        { id: "F7", section: "4-4", title: "開花：數的是黑夜", keywords: ["臨界夜長","中斷黑暗期","光週期應用","開花素","光週期與春化","春化作用","每天給予14小時","菊花","光週期"] },
+        { id: "F8", section: "4-4", title: "逆境和防禦：植物不能逃", keywords: ["水分逆境","溫度逆境","物理與化學防禦","系統性防禦","茉莉酸","逆境","防禦","病原體","蛋白酶抑制物"] }
+      ]
+    }
 ];
