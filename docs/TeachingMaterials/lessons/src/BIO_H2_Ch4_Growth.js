@@ -120,8 +120,19 @@ const PLANS = {
   "4-4": { title: "4-4 植物體對環境刺激的反應", plan: { goal: "看懂向性、光敏素、光週期、逆境與防禦。", prereq: "植物激素。", time: "約 4 節課。課本 p.150～165。" } }
 };
 
+const FIGS = {
+  F1: [["BIO4_F1_seedling", "<b>課本圖 4-20（p.138～139）：</b>A 菜豆（雙子葉）：種皮破裂 → 胚根長成主根 → 下胚軸彎成鉤狀頂出土壤 → 照光後下胚軸伸直、子葉展開。B 玉米（單子葉）：芽鞘保護幼芽出土，初生根之外長出不定根。"]],
+  F5: [["BIO4_F5_phototropism", "<b>課本圖 4-41（p.150）：</b>單向光照使莖內的生長素移到背光側，背光側細胞較大、生長較快，莖就向光源彎曲（向光性）。"],
+       ["BIO4_F5_statolith", "<b>課本圖 4-42、4-43（p.151）：</b>根冠細胞的平衡石沉在細胞下側 → 生長素集中在向地側 → 抑制根的生長，根就向下彎（正向地性）。"],
+       ["BIO4_F5_mimosa", "<b>課本圖 4-44（p.152）：</b>含羞草被碰觸時，葉枕下側的細胞膨壓上升、上側下降，小葉就合起來（觸發運動，屬傾性）。"]],
+  F6: [["BIO4_F6_phytochrome", "<b>課本圖 4-45（p.153）：</b>萵苣種子在黑暗中輪流照紅光（r）和遠紅光（fr），發芽率看<b>最後一次</b>照的是哪種光：最後是紅光 → 發芽率高（約 95～98%）；最後是遠紅光 → 發芽率低（約 1～2%）。"]],
+  F7: [["BIO4_F7_curve", "<b>課本圖 4-49（p.156）：</b>菠菜（短夜植物）要連續黑暗短於約 10 小時才開花；菊花（長夜植物）要連續黑暗長於約 8 小時才開花。"],
+       ["BIO4_F7_flower", "<b>課本圖 4-50（p.157）：</b>黑暗中閃一下光，最後一次照的是紅光或遠紅光，決定能不能打斷夜長：連續黑暗的長短（臨界夜長）才是開花的關鍵。"]]
+};
+
 function toCard(c) {
   return {
+    figs: (FIGS[c.id] || []).map((x) => ({ src: "img/" + x[0] + ".jpg", cap: x[1] })),
     id: c.id, title: c.title, page: c.page, tags: ["src"], say: c.say, formula: c.formula,
     widget: { id: "w-" + c.id, aria: c.title + "流程圖", rw: 0.6, rn: 0.85,
       controls: [{ k: "m", label: "切換情況", min: 0, max: c.modes.length - 1, step: 1 }] },
@@ -162,6 +173,6 @@ module.exports = {
     id: id, short: id, title: PLANS[id].title, plan: PLANS[id].plan,
     cards: CARDS.filter((c) => c.sec === id).map(toCard)
   })),
-  footer: ["<li>內容依長榮版生物課本第 135～165 頁改寫。</li>", "<li>圖為流程示意，數值以課本為準。</li>"],
+  footer: ["<li>內容依長榮版生物課本第 135～165 頁改寫。</li>", "<li>卡片上的圖片取自課本，圖下的說明為重點提示。</li><li>圖為流程示意，數值以課本為準。</li>"],
   script: SCRIPT
 };

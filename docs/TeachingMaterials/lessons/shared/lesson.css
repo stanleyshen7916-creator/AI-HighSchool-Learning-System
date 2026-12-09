@@ -48,7 +48,7 @@ h2 .no{color:var(--red);font-family:var(--f-math);font-size:1.1em}
 .say{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
 .say .who{background:var(--red);color:var(--sheet);font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;margin-top:4px;white-space:nowrap}
 .say p{margin:0}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
+.figs{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px}
 .figs figure{margin:0;background:var(--chip);border-radius:8px;padding:8px}
 .figs img{display:block;width:100%;height:auto;border-radius:4px;background:#fff}
 .figs figcaption{font-size:13px;line-height:1.6;margin-top:6px}

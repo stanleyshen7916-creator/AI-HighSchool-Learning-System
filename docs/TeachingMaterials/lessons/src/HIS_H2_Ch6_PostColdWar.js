@@ -582,8 +582,16 @@ const PLANS = {
  }
 };
 
+const FIGS = {
+  F2: [["HIS6_F2_art1", "<b>課本圖 6-9～6-12：</b>印象派（莫內〈日出・印象〉：強調光影變化）、後印象派（梵谷〈星夜〉：強調畫家的主觀感受）、表現主義（馬爾克〈藍色的馬〉：以鮮豔色彩表達內心情感）、立體派（畢卡索〈亞維農姑娘〉：多元視角呈現在同一畫面）。"],
+       ["HIS6_F2_art2", "<b>課本圖 6-13～6-17：</b>普普藝術（沃荷〈瑪麗蓮夢露〉：大眾藝術）、超寫實主義（比照片更細微）、抽象派（蒙德里安：以色彩、線條、方格表達）、超現實主義（雷內〈形象的叛逆〉：「這不是煙斗」）、達達主義（杜象〈噴泉〉：反對傳統理性與邏輯）。"]],
+  F5: [["HIS6_F5_war", "<b>課本圖 6-27、6-28：</b>1990 年伊拉克入侵科威特引爆波斯灣戰爭（1991 年以美國為首的多國聯軍攻擊）；2001 年 9 月 11 日美國世貿大樓遭恐怖攻擊，美國隨後展開反恐戰爭。"],
+       ["HIS6_F5_ukraine", "<b>課本圖 6-29：</b>烏克蘭東部的頓巴次地區（盧干斯克、頓內次克）與克里米亞：2014 年俄羅斯進占克里米亞，2022 年俄烏戰爭全面擴大。"]]
+};
+
 function toCard(c) {
   return {
+    figs: (FIGS[c.id] || []).map((x) => ({ src: "img/" + x[0] + ".jpg", cap: x[1] })),
     id: c.id, title: c.title, page: c.page, tags: ["src"], say: c.say, formula: c.formula,
     widget: { id: "w-" + c.id, aria: c.title + "流程圖", rw: 0.6, rn: 0.85,
       controls: [{ k: "m", label: "切換情況", min: 0, max: c.modes.length - 1, step: 1 }] },
@@ -624,6 +632,6 @@ module.exports = {
   id: id, short: id, title: PLANS[id].title, plan: PLANS[id].plan,
   cards: CARDS.filter((c) => c.sec === id).map(toCard)
  })),
- footer: ["<li>內容依長榮版歷史第6章（p.154～174）改寫。</li>","<li>圖為流程示意，史實以課本為準。</li>"],
+ footer: ["<li>內容依長榮版歷史第6章（p.154～174）改寫。</li>","<li>卡片上的圖片取自課本，圖下的說明為重點提示。</li><li>圖為流程示意，史實以課本為準。</li>"],
  script: SCRIPT
 };
