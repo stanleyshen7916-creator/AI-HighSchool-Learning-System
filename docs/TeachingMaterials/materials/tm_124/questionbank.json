@@ -1,0 +1,28 @@
+{
+  "materialId": "tm_124",
+  "questions": [
+    {
+      "questionId": "tm_124_q1",
+      "materialId": "tm_124",
+      "questionNumber": "1",
+      "type": "single_choice",
+      "questionSource": "AI_GENERATED",
+      "origin": "AI",
+      "question": "下列基督教史事，依時間先後排列何者正確？甲、基督教成為羅馬帝國國教　乙、米蘭詔令承認基督教合法　丙、東西教會大分裂為天主教與東正教　丁、天主教會內部出現教宗並立的分裂",
+      "options": [
+        "乙甲丙丁",
+        "甲乙丙丁",
+        "乙甲丁丙",
+        "乙丙甲丁"
+      ],
+      "answer": "乙甲丙丁",
+      "explanation": "米蘭詔令 313 年→國教化 392 年→東西教會大分裂 1054 年→教宗並立 1378–1417 年，故為乙甲丙丁。",
+      "page": null,
+      "version": "1",
+      "createdDate": "2026-12-08T14:00:00Z",
+      "knowledgePoint": "基督教發展時序",
+      "difficulty": "中",
+      "reference": "AI 自編（非課本原題、非段考原題），依 tm_15 重點「米蘭詔令（313）vs. 國教化（392）」命題"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "materialId": "tm_128",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "物理",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第3章 平面運動",
+  "unit": "補充題庫（補 tm_101）",
+  "keywords": [
+    "向量相加：x 加 x、y 加 y",
+    "平均速度與平均速率",
+    "切向與法向加速度",
+    "水平拋射",
+    "運動的獨立性",
+    "斜拋三公式：時間、最高、最遠",
+    "斜向拋射",
+    "仰角 45° 最遠；互餘的兩個角一樣遠"
+  ],
+  "difficulty": null,
+  "source": "補充題庫",
+  "uploadDate": "2026-12-08T14:00:00Z",
+  "version": "1",
+  "materialType": "REFERENCE"
+}

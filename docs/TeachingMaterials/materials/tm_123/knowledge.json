@@ -1,0 +1,81 @@
+{
+  "materialId": "tm_123",
+  "knowledgePoints": [
+    {
+      "name": "化學反應式平衡（原子守恆）",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "化學計量、質量守恆",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "反應熱基本性質",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "氧化還原反應式平衡",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "混合氣體燃燒計量",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "燃燒反應計量",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "產率計算",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "色層分析法、比移值Rf",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "莫耳生成熱、赫斯定律",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "莫耳生成熱與燃燒熱定義辨析",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "赫斯定律綜合應用",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "限量試劑、化學計量",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "限量試劑、氣體反應",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "限量試劑、燃燒反應計量",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "限量試劑、產率計算",
+      "source": "both",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.482Z"
+}

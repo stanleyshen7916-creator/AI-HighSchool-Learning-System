@@ -1,0 +1,56 @@
+{
+  "materialId": "tm_122",
+  "knowledgePoints": [
+    {
+      "name": "三域系統",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "古菌與真細菌",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "同功構造",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "同源構造",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "天擇與人擇",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "天擇說",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "拉馬克與達爾文學說",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "支序分類",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "病毒的特性",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "親緣關係證據",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.481Z"
+}

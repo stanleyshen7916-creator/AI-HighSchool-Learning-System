@@ -1,0 +1,29 @@
+{
+  "materialId": "tm_123",
+  "school": "zwsh",
+  "semester": "g2s1",
+  "subject": "化學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第一章 物質的特性與化學反應",
+  "unit": "補充題庫（補 tm_13）",
+  "keywords": [
+    "色層分析法、比移值Rf",
+    "化學反應式平衡（原子守恆）",
+    "氧化還原反應式平衡",
+    "限量試劑、化學計量",
+    "限量試劑、產率計算",
+    "產率計算",
+    "化學計量、質量守恆",
+    "燃燒反應計量",
+    "反應熱基本性質",
+    "莫耳生成熱、赫斯定律",
+    "赫斯定律綜合應用",
+    "莫耳生成熱與燃燒熱定義辨析"
+  ],
+  "difficulty": null,
+  "source": "補充題庫",
+  "uploadDate": "2026-12-08T14:00:00Z",
+  "version": "1",
+  "materialType": "REFERENCE"
+}

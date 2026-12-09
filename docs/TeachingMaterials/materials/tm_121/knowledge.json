@@ -1,0 +1,106 @@
+{
+  "materialId": "tm_121",
+  "knowledgePoints": [
+    {
+      "name": "三角函數定義、坐標法",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "三角形面積公式（內切圓）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "三角形面積公式（兩邊夾角）",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "三角形面積公式（四邊形對角線）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "同角三角函數關係（化為tanθ）",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "同角三角函數關係（平方展開）",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "和角公式",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "單位圓上的三角函數定義",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "正弦定理（兩解情形）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "正弦定理（圓內弦與圓周角）",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "正弦定理（外接圓半徑）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "海龍公式",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "角平分線與三角形面積",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理、圓內接四邊形",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（判斷角度）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（已知三邊求角）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（已知兩邊夾角求第三邊）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（方位角應用）",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（邊長比求角）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "餘弦定理（鄰補角）",
+      "source": "both",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.480Z"
+}
