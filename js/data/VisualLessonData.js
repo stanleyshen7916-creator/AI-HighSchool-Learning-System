@@ -1110,5 +1110,134 @@ AHS.VisualLessonData = [
           ]
         }
       ]
+    },
+    {
+      "lessonId": "ENG_H2_S3",
+      "href": "docs/TeachingMaterials/lessons/ENG_H2_S3.html",
+      "title": "高二英文 Lessons 7–9・圖解教材",
+      "subject": "英文",
+      "materialIds": [
+        "tm_137",
+        "tm_138",
+        "tm_139"
+      ],
+      "source": "長榮版英文 Lesson 7 Bodies Speak Louder Than Words、Lesson 8 Elephant Abuse、Lesson 9 Mazu Mania，p.162～229",
+      "sections": [
+        {
+          "id": "7",
+          "title": "Lesson 7 Bodies Speak Louder Than Words"
+        },
+        {
+          "id": "8",
+          "title": "Lesson 8 Elephant Abuse"
+        },
+        {
+          "id": "9",
+          "title": "Lesson 9 Mazu Mania"
+        }
+      ],
+      "cards": [
+        {
+          "id": "A1",
+          "section": "7",
+          "title": "核心單字：詞性與衍生字",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "A2",
+          "section": "7",
+          "title": "片語與句型：同位語子句、can't help",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "A3",
+          "section": "7",
+          "title": "閱讀：身體比嘴巴更誠實",
+          "keywords": [
+            "Bodies Speak Louder Than Words"
+          ]
+        },
+        {
+          "id": "A4",
+          "section": "7",
+          "title": "短文 Power Poses 與主要、次要細節",
+          "keywords": [
+            "Power Poses"
+          ]
+        },
+        {
+          "id": "B1",
+          "section": "8",
+          "title": "核心單字：易混字與動詞變化",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "B2",
+          "section": "8",
+          "title": "片語與句型：of which/whom、high time",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "B3",
+          "section": "8",
+          "title": "閱讀：大象觀光的黑暗面",
+          "keywords": [
+            "Elephant Abuse"
+          ]
+        },
+        {
+          "id": "B4",
+          "section": "8",
+          "title": "短文 Ivory 與作者目的 PIE",
+          "keywords": [
+            "Ivory"
+          ]
+        },
+        {
+          "id": "C1",
+          "section": "9",
+          "title": "核心單字：衍生字與不規則動詞",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "C2",
+          "section": "9",
+          "title": "片語與句型：否定副詞倒裝",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "C3",
+          "section": "9",
+          "title": "閱讀：大甲媽祖遶境",
+          "keywords": [
+            "Mazu Mania"
+          ]
+        },
+        {
+          "id": "C4",
+          "section": "9",
+          "title": "短文 The Hajj 與描述性文章",
+          "keywords": [
+            "The Hajj"
+          ]
+        }
+      ],
+      "materialCards": {
+        "tm_137": "A1",
+        "tm_138": "B1",
+        "tm_139": "C1"
+      }
     }
 ];
