@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_137",
+  "knowledgePoints": [
+    {
+      "name": "綜合測驗：字彙",
+      "source": "question",
+      "refCount": 20
+    },
+    {
+      "name": "綜合測驗：片語與句型",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "閱讀測驗：Bodies Speak Louder Than Words",
+      "source": "question",
+      "refCount": 11
+    },
+    {
+      "name": "閱讀測驗：Power Poses",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-09T07:30:01.438Z"
+}
