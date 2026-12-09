@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_142",
+  "knowledgePoints": [
+    {
+      "name": "人物與情節",
+      "source": "question",
+      "refCount": 14
+    },
+    {
+      "name": "作者與文學常識",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "字音字形與詞義",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "寫作手法與主旨",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "比較閱讀",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-09T07:47:07.726Z"
+}
