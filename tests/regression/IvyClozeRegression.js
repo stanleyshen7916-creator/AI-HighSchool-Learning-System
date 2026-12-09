@@ -72,7 +72,7 @@ console.log("\n[2] 頁面");
   const shell = fs.readFileSync(path.join(REPO, "js/ui/AppShell.js"), "utf8");
   const icons = fs.readFileSync(path.join(REPO, "js/core/Icons.js"), "utf8");
   check("AppConfig nav、AppShell ROUTES、Icons 都有 ivycloze",
-    /id: "ivycloze", label: "常春藤克漏字", icon: "ivycloze"/.test(cfg) && /ivycloze: "ivy-cloze\.html"/.test(shell) && /ivycloze: '/.test(icons));
+    /id: "ivycloze", label: "常春藤英文", icon: "ivycloze"/.test(cfg) && /ivycloze: "ivy-cloze\.html"/.test(shell) && /ivycloze: '/.test(icons));
 }
 
 console.log("\n[3] 元件");
