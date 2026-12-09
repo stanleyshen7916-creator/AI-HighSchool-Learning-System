@@ -1239,5 +1239,185 @@ AHS.VisualLessonData = [
         "tm_138": "B1",
         "tm_139": "C1"
       }
+    },
+    {
+      "lessonId": "CHI_H2_S3",
+      "href": "docs/TeachingMaterials/lessons/CHI_H2_S3.html",
+      "title": "高二國文 第三次月考・圖解教材",
+      "subject": "國文",
+      "materialIds": [
+        "tm_140",
+        "tm_141",
+        "tm_142",
+        "tm_143"
+      ],
+      "source": "長榮版國文 虬髯客傳、現代詩選（坤伶、愛的辯證）、散戲，以及中華文化基本教材 墨韓選讀",
+      "sections": [
+        {
+          "id": "1",
+          "title": "虬髯客傳"
+        },
+        {
+          "id": "2",
+          "title": "現代詩選"
+        },
+        {
+          "id": "3",
+          "title": "散戲"
+        },
+        {
+          "id": "4",
+          "title": "墨韓選讀"
+        }
+      ],
+      "cards": [
+        {
+          "id": "D1",
+          "section": "1",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形",
+            "詞義"
+          ]
+        },
+        {
+          "id": "D2",
+          "section": "1",
+          "title": "句意與人物：風塵三俠",
+          "keywords": [
+            "句意與人物"
+          ]
+        },
+        {
+          "id": "D3",
+          "section": "1",
+          "title": "章旨與寫作手法：層層烘托",
+          "keywords": [
+            "章旨與寫作手法"
+          ]
+        },
+        {
+          "id": "D4",
+          "section": "1",
+          "title": "文學常識與比較閱讀",
+          "keywords": [
+            "文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "E1",
+          "section": "2",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形與詞義"
+          ]
+        },
+        {
+          "id": "E2",
+          "section": "2",
+          "title": "〈坤伶〉：流落與淒然",
+          "keywords": [
+            "坤伶"
+          ]
+        },
+        {
+          "id": "E3",
+          "section": "2",
+          "title": "〈愛的辯證〉：一題二式",
+          "keywords": [
+            "愛的辯證"
+          ]
+        },
+        {
+          "id": "E4",
+          "section": "2",
+          "title": "作家常識與比較閱讀",
+          "keywords": [
+            "作家與文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "F1",
+          "section": "3",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形與詞義"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "3",
+          "title": "人物與情節",
+          "keywords": [
+            "人物與情節"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "3",
+          "title": "寫作手法與主旨",
+          "keywords": [
+            "寫作手法與主旨"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "3",
+          "title": "作者常識與比較閱讀",
+          "keywords": [
+            "作者與文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "G1",
+          "section": "4",
+          "title": "字音字義",
+          "keywords": [
+            "字音字義"
+          ]
+        },
+        {
+          "id": "G2",
+          "section": "4",
+          "title": "墨子與〈兼愛〉",
+          "keywords": [
+            "墨子思想與兼愛"
+          ]
+        },
+        {
+          "id": "G3",
+          "section": "4",
+          "title": "韓非與法家：法、術、勢",
+          "keywords": [
+            "韓非與法家"
+          ]
+        },
+        {
+          "id": "G4",
+          "section": "4",
+          "title": "〈猛狗社鼠〉",
+          "keywords": [
+            "猛狗社鼠"
+          ]
+        },
+        {
+          "id": "G5",
+          "section": "4",
+          "title": "〈鄭人買履〉與比較閱讀",
+          "keywords": [
+            "鄭人買履",
+            "比較閱讀"
+          ]
+        }
+      ],
+      "materialCards": {
+        "tm_140": "D1",
+        "tm_141": "E1",
+        "tm_142": "F1",
+        "tm_143": "G1"
+      }
     }
 ];
