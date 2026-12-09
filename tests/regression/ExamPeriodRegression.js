@@ -143,7 +143,7 @@ console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/Mont
   const RT = window.AHS.MonthExamRuntime;
   const want = {
     "國文": ["tm_94", "tm_95", "tm_96", "tm_97"],
-    "英文": ["tm_100", "tm_103", "tm_104", "tm_105", "tm_98", "tm_99"],
+    "英文": ["tm_137", "tm_138", "tm_139"],
     "數學": ["tm_92"],
     "歷史": ["tm_134", "tm_135"],
     "公民與社會": ["tm_109", "tm_110"],
