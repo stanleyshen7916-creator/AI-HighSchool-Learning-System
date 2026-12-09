@@ -393,8 +393,16 @@ AHS.MonthExamRuntime = (function () {
   function topicKey(u) { var t = topicOf(u[0]); return t == null ? 0 : t; }
 
   /* 挑題：先滿足軟性配比（附圖、題組、計算題），再補滿題數。topicBalance 時每次都從「目前已選題數最少的主題」
-     挑下一個單位，所以各主題的題數最多差一個單位；同一主題內維持傳入順序（沒出過的在前）。 */
-  function pickUnits(units, count, style) {
+     挑下一個單位，所以各主題的題數最多差一個單位；同一主題內維持傳入順序（沒出過的在前）。
+     2026-12-08（AHS-OPS-3 連考不重複）：比較順序改為
+       ① 沒出過的單位優先（seen 有傳入時）── 原本配比與主題平衡會蓋掉 preferUnseen 的順序，題庫夠大仍提前重複；
+       ② 主題題數較少者優先（topicBalance）；
+       軟性配比只拿沒出過的單位湊，用完就停（原本會為了附圖題配比重抽出過的附圖題）；
+       ③ 已有作答紀錄（連考第 2 份起）時，補滿題數改由題數較多的單位（題組）優先 ── 先放題組、再用單題補零頭，
+          單題留給之後的卷湊滿題數（例：英文克漏字一組 8 題，原本前兩份把單題用完，第三份湊不滿而重複）。
+          第一份卷（沒有紀錄）維持原本的隨機挑法，題組比例不變。
+     同條件時維持傳入的隨機順序。 */
+  function pickUnits(units, count, style, seen) {
     var picked = [];
     var chosen = [];
     var perTopic = {};
@@ -404,11 +412,18 @@ AHS.MonthExamRuntime = (function () {
       chosen[i] = true; picked.push(units[i]); n += units[i].length;
       perTopic[key(units[i])] = (perTopic[key(units[i])] || 0) + units[i].length;
     };
-    var next = function (ok) {
+    var old = function (u) { return seen ? (u.some(function (q) { return seen[q.id]; }) ? 1 : 0) : 0; };
+    var next = function (ok, biggerFirst) {
       var best = -1;
       units.forEach(function (u, i) {
         if (chosen[i] || n + u.length > count || !ok(u)) { return; }
-        if (best < 0 || (perTopic[key(u)] || 0) < (perTopic[key(units[best])] || 0)) { best = i; }
+        if (best < 0) { best = i; return; }
+        var b = units[best];
+        var d = old(u) - old(b);
+        if (d) { if (d < 0) { best = i; } return; }
+        d = (perTopic[key(u)] || 0) - (perTopic[key(b)] || 0);
+        if (d) { if (d < 0) { best = i; } return; }
+        if (biggerFirst && u.length > b.length) { best = i; }
       });
       return best;
     };
@@ -419,14 +434,17 @@ AHS.MonthExamRuntime = (function () {
       var test = QUOTA_TESTS[name];
       if (!test) { return; }
       var want = Math.round(style.mix[name] * count);
-      var hit = function (u) { return u.some(test); };
+      /* 配比只用沒出過的單位湊；沒出過的配比題用完就停，不為了配比重複出題。 */
+      var hit = function (u) { return u.some(test) && !old(u); };
       while (matching(test) < want) {
         var i = next(hit);
         if (i < 0) { break; }
         take(i);
       }
     });
-    for (var i = next(function () { return true; }); i >= 0; i = next(function () { return true; })) { take(i); }
+    var any = function () { return true; };
+    var bigFirst = !!seen && Object.keys(seen).length > 0;
+    for (var i = next(any, bigFirst); i >= 0; i = next(any, bigFirst)) { take(i); }
     return picked;
   }
 
@@ -445,7 +463,7 @@ AHS.MonthExamRuntime = (function () {
     var questions = [];
     var sections = bp.sections.map(function (sec, si) {
       var units = unitsOf(pool.filter(function (q) { return !used[q.id] && kindOf(q) === sec.kind; }));
-      var pickedUnits = pickUnits(preferUnseen(shuffle(units, rng), seen || {}), sec.count, style);
+      var pickedUnits = pickUnits(preferUnseen(shuffle(units, rng), seen || {}), sec.count, style, seen || {});
       var n = pickedUnits.reduce(function (m, u) { return m + u.length; }, 0);
       var secQuestions = [];
       (style.ordered ? sortUnits(pickedUnits) : pickedUnits).forEach(function (u) {

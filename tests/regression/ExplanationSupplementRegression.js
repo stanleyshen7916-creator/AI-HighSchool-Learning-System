@@ -139,6 +139,8 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_112/questionbank.json", "docs/TeachingMaterials/materials/tm_113/questionbank.json", "docs/TeachingMaterials/materials/tm_114/questionbank.json", "docs/TeachingMaterials/materials/tm_115/questionbank.json",
     /* 2026-11-29 Stanley 要求（公民模擬月考題目太短太簡單）：tm_109／tm_110 短題改寫為情境題（沿用原 questionId）並新增情境計算題，由 source/upgrade-questions-2026-11-29.py 產生；錯題本筆記與詳解補強引用的題目不變。questionbank.json 已列於上方，這裡補上隨之重產的 knowledge.json／report.md。 */
     "docs/TeachingMaterials/materials/tm_109/knowledge.json", "docs/TeachingMaterials/materials/tm_109/report.md", "docs/TeachingMaterials/materials/tm_110/knowledge.json", "docs/TeachingMaterials/materials/tm_110/report.md",
+    /* 2026-12-08 Project Owner 要求（題庫體檢後「先修錯題」）：tm_3_q15、tm_2_q13 更正答案與詳解；tm_28_q128 刪去題幹中洩漏的計算提示並補齊詳解；tm_28_q39 刪去與 (B) 重複的 (E)。tm_3 已列於上方。 */
+    "docs/TeachingMaterials/materials/tm_2/questionbank.json", "docs/TeachingMaterials/materials/tm_28/questionbank.json",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
   try {
