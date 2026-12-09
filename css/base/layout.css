@@ -232,6 +232,20 @@
 .topbar__workspace-chip-text strong { font-size: 12px; }
 .topbar__workspace-chip-text small { font-size: 10px; color: var(--text-faint); }
 
+.topbar__scope-select {
+  height: 40px;
+  max-width: 150px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.topbar__scope.is-active .topbar__scope-select { border-color: var(--brand); background-color: var(--brand-soft); color: var(--brand); font-weight: 700; }
+
 .workspace-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -420,6 +434,7 @@
   .sidebar { display: none; }
   .bottom-nav { display: block; }
   .shell__main { padding: 20px 16px 88px; }
+  .topbar__scope-select { max-width: 104px; padding: 0 2px; }
 }
 
 @media (max-width: 640px) {

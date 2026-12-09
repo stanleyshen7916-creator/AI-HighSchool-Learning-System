@@ -493,7 +493,7 @@ AHS.QuizParts = AHS.QuizParts || {};
       typeAll: data.types[0],
       onlyIncomplete: false,
       sort: data.sorts[0],
-      period: ALL_PERIOD
+      period: (AHS.ExamPeriod && AHS.ExamPeriod.scopeOption() ? AHS.ExamPeriod.scopeOption().label : ALL_PERIOD)
     };
     var gradeOptions = [ALL_GRADE].concat(data.grades);
     /* 月考範圍選項：只有目前學校／學期有設定、而且清單裡真的有標示的教材時才顯示 */

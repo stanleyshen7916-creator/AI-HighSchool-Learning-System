@@ -537,6 +537,12 @@ AHS.SummaryCenter = (function () {
          自己明確傳入的既有資料，維持既有行為不變。 */
       if (!model) {
         records = records.filter(function (r) { return isMaterialApproved(r.materialId); });
+        if (AHS.ExamPeriod) {
+          records = AHS.ExamPeriod.inScope(records, function (r) {
+            var m = AHS.MaterialRuntime && AHS.MaterialRuntime.getById ? AHS.MaterialRuntime.getById(r.materialId) : null;
+            return m ? AHS.ExamPeriod.ofRuntimeMaterial(m) : AHS.ExamPeriod.ofMaterialId(r.materialId);
+          });
+        }
       }
 
       filterSlot.innerHTML = "";

@@ -116,8 +116,14 @@ AHS.StatisticsRuntime = (function () {
      reviewPriority() above, highest first) instead of insertion order —
      "不得隨機排序，需依優先序" — still zero AI/date-inference, purely a
      deterministic function of already-real fields. */
+  /* 2026-12-09 全站月考範圍（AHS.ExamPeriod.inScope）；沒載入時不篩選 */
+  function scoped(list, ofName) {
+    var ep = AHS.ExamPeriod;
+    return ep && ep.inScope ? ep.inScope(list, ep[ofName]) : list;
+  }
+
   function dueForReview() {
-    return wrongItems()
+    return scoped(wrongItems(), "ofWrongItem")
       .filter(function (w) { return (w.correctStreak || 0) < 3 && !w.archived; })
       .sort(function (a, b) { return reviewPriority(b) - reviewPriority(a); });
   }
@@ -177,8 +183,7 @@ AHS.StatisticsRuntime = (function () {
      materials at all (never vacuously "all complete" on an empty
      session). */
   function completionSignals() {
-    var mats = (AHS.MaterialRuntime && typeof AHS.MaterialRuntime.list === "function")
-      ? AHS.MaterialRuntime.list() : [];
+    var mats = materials();
     var lsr = AHS.LearningStateRuntime;
     if (!mats.length || !lsr || typeof lsr.materialState !== "function") {
       return { completedMaterial: null, nextMaterial: null, allComplete: false };
@@ -233,8 +238,8 @@ AHS.StatisticsRuntime = (function () {
      own copy. */
 
   function materials() {
-    return (AHS.MaterialRuntime && typeof AHS.MaterialRuntime.list === "function")
-      ? AHS.MaterialRuntime.list() : [];
+    return scoped((AHS.MaterialRuntime && typeof AHS.MaterialRuntime.list === "function")
+      ? AHS.MaterialRuntime.list() : [], "ofRuntimeMaterial");
   }
 
   /* examStats(examId) — moved verbatim from js/components/QuizCenter.js's

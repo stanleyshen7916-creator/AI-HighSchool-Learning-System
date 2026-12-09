@@ -238,7 +238,12 @@ AHS.MonthExamRuntime = (function () {
     var available = (listSubjects().filter(function (s) { return s.subject === subject; })[0] || { materials: [] })
       .materials.map(function (m) { return m.materialId; });
     var keep = function (ids) { return (ids || []).filter(function (id) { return available.indexOf(id) !== -1; }); };
-    var own = (load(KEY_RANGE, {}) || {})[subject];
+    var own = (load(KEY_RANGE, {}) || {})[rangeSlot(subject)];
+    var picked = AHS.ExamPeriod && AHS.ExamPeriod.scopeOption ? AHS.ExamPeriod.scopeOption() : null;
+    if (picked && !(own && keep(own).length)) {
+      var chosen = available.filter(function (id) { var p = AHS.ExamPeriod.ofMaterialId(id); return !!p && p.id === picked.id; });
+      if (chosen.length) { return { materialIds: chosen, source: "period", periodLabel: picked.label }; }
+    }
     if (own && keep(own).length) { return { materialIds: keep(own), source: "student" }; }
     var cfg = (AHS.MonthExamConfig && AHS.MonthExamConfig.ranges) || {};
     var ws = workspace();
@@ -263,9 +268,16 @@ AHS.MonthExamRuntime = (function () {
     return { materialIds: available, source: "all" };
   }
 
+  /* 2026-12-09 頂列選了某次月考時，學生自訂範圍依該次分開存 */
+  function rangeSlot(subject) {
+    var id = AHS.ExamPeriod && AHS.ExamPeriod.scope ? AHS.ExamPeriod.scope() : "all";
+    return id === "all" ? subject : subject + "|" + id;
+  }
+
   function setRange(subject, materialIds) {
     var all = load(KEY_RANGE, {}) || {};
-    if (materialIds && materialIds.length) { all[subject] = materialIds.slice(); } else { delete all[subject]; }
+    var slot = rangeSlot(subject);
+    if (materialIds && materialIds.length) { all[slot] = materialIds.slice(); } else { delete all[slot]; }
     save(KEY_RANGE, all);
   }
 

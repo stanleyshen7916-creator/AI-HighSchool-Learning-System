@@ -187,5 +187,33 @@ console.log("\n[5] 知識弱點：月考範圍篩選與錯題標籤");
   check("Console errors = 0（wrongbook.html）", consoleErrors.length === 0);
 }
 
+console.log("\n[6] 全站月考範圍（頂列選單）");
+{
+  const { window, consoleErrors } = loadPage("materials.html");
+  const sel = window.document.querySelector(".topbar__scope-select");
+  check("頂列有月考範圍選單，含「全部月考」與第三次月考", !!sel && [...sel.options].map((o) => o.textContent).join().includes("第三次月考") && sel.value === "all");
+  check("Console errors = 0（月考範圍選單）", consoleErrors.length === 0);
+  const E = window.AHS.ExamPeriod;
+  E.setScope("m3");
+  const dump = { seedSession: {} };
+  for (let i = 0; i < window.sessionStorage.length; i++) { const k = window.sessionStorage.key(i); dump.seedSession[k] = JSON.parse(window.sessionStorage.getItem(k)); }
+  const ids = (list) => E.inScope(list, (id) => E.ofMaterialId(id));
+  check("選第三次月考後只留該次教材", JSON.stringify(ids(["tm_85", "tm_134", "tm_120", "tm_7"])) === JSON.stringify(["tm_134", "tm_120"]));
+  ["materials.html", "quiz.html", "wrongbook.html", "summary.html", "monthexam.html", "review.html", "learning.html", "index.html"].forEach((page) => {
+    const r = loadPage(page, dump);
+    const s = r.window.document.querySelector(".topbar__scope-select");
+    check(page + "：沿用第三次月考且沒有錯誤", !!s && s.value === "m3" && r.consoleErrors.length === 0);
+  });
+  const m = loadPage("monthexam.html", dump).window.AHS.MonthExamRuntime.getRange("歷史");
+  check("模擬月考範圍跟著選的月考（歷史 tm_134、tm_135）", JSON.stringify(m.materialIds.slice().sort()) === JSON.stringify(["tm_134", "tm_135"]));
+  const q = loadPage("quiz.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');
+  check("練習頁的篩選預設為第三次月考", !q || q.value === "第三次月考");
+  const w = loadPage("wrongbook.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');
+  check("知識弱點頁的篩選顯示第三次月考", !w || w.value === "第三次月考");
+  const R = loadPage("monthexam.html", dump).window.AHS.MonthExamRuntime;
+  R.setRange("歷史", ["tm_134", "tm_7"].filter((id) => R.listSubjects().some((x) => x.materials.some((mm) => mm.materialId === id))));
+  check("選了月考後自行調整的範圍會保留", R.getRange("歷史").source === "student");
+}
+
 console.log("\nExamPeriodRegression: " + pass + " PASS / " + fail + " FAIL");
 process.exit(fail ? 1 : 0);
