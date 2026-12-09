@@ -28,7 +28,7 @@ AHS.MyLearning = (function () {
 
   function materials() {
     return (AHS.MaterialRuntime && typeof AHS.MaterialRuntime.list === "function")
-      ? AHS.MaterialRuntime.list() : [];
+      ? (AHS.ExamPeriod ? AHS.ExamPeriod.inScope(AHS.MaterialRuntime.list(), AHS.ExamPeriod.ofRuntimeMaterial) : AHS.MaterialRuntime.list()) : [];
   }
   function history() {
     return (AHS.HistoryRuntime && typeof AHS.HistoryRuntime.list === "function")

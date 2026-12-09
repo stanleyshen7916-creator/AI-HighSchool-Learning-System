@@ -317,7 +317,7 @@ AHS.MaterialCenter = (function () {
        gone). */
     if (AHS.MaterialRuntime && typeof AHS.MaterialRuntime.list === "function") {
       var realCounts = {};
-      AHS.MaterialRuntime.list().forEach(function (m) {
+      (AHS.ExamPeriod ? AHS.ExamPeriod.inScope(AHS.MaterialRuntime.list(), AHS.ExamPeriod.ofRuntimeMaterial) : AHS.MaterialRuntime.list()).forEach(function (m) {
         realCounts[m.subject] = (realCounts[m.subject] || 0) + 1;
       });
       seed = Object.assign({}, seed, {
@@ -355,7 +355,7 @@ AHS.MaterialCenter = (function () {
 
     var currentSubject = initialSubject;
     var currentChapter = "all";
-    var currentFilter = { subject: "all", grade: "all", status: "all", period: "all" };
+    var currentFilter = { subject: "all", grade: "all", status: "all", period: AHS.ExamPeriod ? AHS.ExamPeriod.scope() : "all" };
     var currentSort = "newest";
     var currentSearch = "";
     var currentCategory = "all";
