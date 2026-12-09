@@ -15,6 +15,7 @@ AHS.AppShell = (function () {
     quiz: "quiz.html",
     monthexam: "monthexam.html",
     examarchive: "exam-archive.html",
+    ivycloze: "ivy-cloze.html",
     wrongbook: "wrongbook.html",
     summary: "summary.html",
     review: "review.html",
