@@ -88,7 +88,7 @@ console.log("\n[1] AHS.ExamPeriod 分類");
   check("題目編號 tm_95_q3 → 第二次月考", (E.ofQuestionId("tm_95_q3") || {}).label === "第二次月考");
   check("錯題紀錄依題目編號判斷", (E.ofWrongItem({ questionId: "tm_7_q1" }) || {}).label === "第一次月考");
   const opts = E.workspaceOptions().map((o) => o.label);
-  check("篩選選項：目前的第二次月考排第一，第一次標示已結束", JSON.stringify(opts) === JSON.stringify(["第二次月考", "第一次月考（已結束）", "第三次月考"]));
+  check("篩選選項：目前的第三次月考排第一，第一、二次標示已結束", JSON.stringify(opts) === JSON.stringify(["第三次月考", "第一次月考（已結束）", "第二次月考（已結束）"]));
 }
 
 console.log("\n[2] 平時練習：月考範圍篩選與標籤");
@@ -103,10 +103,11 @@ console.log("\n[2] 平時練習：月考範圍篩選與標籤");
   const m2 = all.filter((r) => tagOf(r) === "第二次月考");
   const m1 = all.filter((r) => tagOf(r) === "第一次月考");
   check("清單同時有第一次與第二次月考的教材", m2.length > 0 && m1.length > 0);
-  check("第二次月考的標籤醒目（is-current）", m2.every((r) => r.querySelector(".quiz-row__tag--period").classList.contains("is-current")));
+  const m3 = all.filter((r) => tagOf(r) === "第三次月考");
+  check("第三次月考的標籤醒目（is-current）", m3.length > 0 && m3.every((r) => r.querySelector(".quiz-row__tag--period").classList.contains("is-current")));
   if (sel) {
     const s = sel.querySelector("select");
-    s.value = "第二次月考"; s.dispatchEvent(new window.Event("change", { bubbles: true }));
+    s.value = "第二次月考（已結束）"; s.dispatchEvent(new window.Event("change", { bubbles: true }));
     const after = rows();
     check("選「第二次月考」後只剩第二次月考的教材", after.length === m2.length && after.every((r) => tagOf(r) === "第二次月考"));
     s.value = "第一次月考（已結束）"; s.dispatchEvent(new window.Event("change", { bubbles: true }));
@@ -120,21 +121,22 @@ console.log("\n[3] 教材中心：卡片顯示月考範圍");
 {
   const { window, consoleErrors } = loadPage("materials.html");
   const badges = [...window.document.querySelectorAll(".mat-card__period")].map((b) => b.textContent);
-  check("卡片上有「第二次月考」標籤", badges.includes("第二次月考"));
+  check("卡片上有「第三次月考」標籤", badges.includes("第三次月考"));
+  check("卡片上有「第二次月考（已結束）」標籤", badges.includes("第二次月考（已結束）"));
   check("卡片上有「第一次月考（已結束）」標籤", badges.includes("第一次月考（已結束）"));
   check("Console errors = 0（materials.html）", consoleErrors.length === 0);
 }
 
-console.log("\n[4] 模擬月考：預設範圍為第二次月考");
+console.log("\n[4] 模擬月考：預設範圍為第三次月考");
 {
   const { window } = loadPage("monthexam.html");
   window.AHS.MonthExamConfig = { ranges: {} };   // 這一節驗證「沒有管理者設定時」的月考預設；管理者設定另在下一節驗證
   const RT = window.AHS.MonthExamRuntime;
   const r = RT.getRange("國文");
-  check("國文預設範圍來源是「目前月考」", r.source === "period" && r.periodLabel === "第二次月考");
-  check("國文預設範圍正好是第五～八課（tm_94～tm_97）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_94", "tm_95", "tm_96", "tm_97"]));
+  check("國文預設範圍來源是「目前月考」", r.source === "period" && r.periodLabel === "第三次月考");
+  check("國文預設範圍正好是第三次月考四份（tm_140～tm_143）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_140", "tm_141", "tm_142", "tm_143"]));
   const h = RT.getRange("歷史");
-  check("歷史預設範圍是第3、4章（tm_85、tm_86）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_85", "tm_86"]));
+  check("歷史預設範圍是第5、6章（tm_134、tm_135）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_134", "tm_135"]));
 }
 
 console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/MonthExamConfig.js，長榮高二上）");
@@ -181,7 +183,7 @@ console.log("\n[5] 知識弱點：月考範圍篩選與錯題標籤");
   check("錯題列標示月考範圍（第一次月考｜弧度量）", metas.includes("第一次月考｜弧度量"));
   if (sel) {
     const s = sel.querySelector("select");
-    s.value = "第二次月考"; s.dispatchEvent(new window.Event("change", { bubbles: true }));
+    s.value = "第二次月考（已結束）"; s.dispatchEvent(new window.Event("change", { bubbles: true }));
     check("選「第二次月考」只剩第二次月考的錯題", JSON.stringify(visibleMeta()) === JSON.stringify(["第二次月考｜燭之武的說服策略"]));
   }
   check("Console errors = 0（wrongbook.html）", consoleErrors.length === 0);
