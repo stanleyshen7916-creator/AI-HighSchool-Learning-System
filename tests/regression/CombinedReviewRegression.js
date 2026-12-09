@@ -160,7 +160,7 @@ console.log("\n[1] 平時練習列表 — 真實顯示「選擇多課合併複�
   const rows = doc.querySelectorAll(".qpick-row");
   const checkboxes = doc.querySelectorAll(".qpick-row input[type='checkbox']");
   const lessonBoxes = Array.prototype.filter.call(checkboxes, (cb) => realExamIds.indexOf(cb.getAttribute("data-exam-id")) !== -1);
-  check("點擊國文分頁後真實列出 3 個可複選課別（第一課／第二課／第三課／近體詩選），另加補充練習、平時考各 1 份與第五～八課各課 1 份", lessonBoxes.length === 3 && rows.length === 9);
+  check("點擊國文分頁後真實列出 3 個可複選課別（第一課／第二課／第三課／近體詩選），另加補充練習、平時考各 1 份與第五～八課各課 1 份、第三次月考四份（虬髯客傳／現代詩選／散戲／墨韓選讀）", lessonBoxes.length === 3 && rows.length === 13);
   check("每個課別 checkbox 都帶有真實 examId（可追溯回真實 QuestionRuntime exam）",
     Array.prototype.every.call(checkboxes, (cb) => !!cb.getAttribute("data-exam-id")));
 
