@@ -1,0 +1,61 @@
+{
+  "materialId": "tm_126",
+  "knowledgePoints": [
+    {
+      "name": "《古蘭經》",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "五功",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "什葉派與遜尼派",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "伊斯蘭教的建立：從麥加到麥地那",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "伊斯蘭文明",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "伊斯蘭王朝",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "十字軍",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "擴張與王朝更迭：正統哈里發、奧米雅、阿拔斯",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "東西交流的橋梁：傳入中國、東南亞，傳出到歐洲",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "正統哈里發時期",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "火藥帝國",
+      "source": "question",
+      "refCount": 3
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.486Z"
+}

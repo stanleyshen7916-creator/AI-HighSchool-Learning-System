@@ -100,7 +100,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch3_PlaneMotion.html",
     title: "高二物理第3章 平面運動・圖解教材",
     subject: "物理",
-    materialIds: ["tm_101"],
+    materialIds: ["tm_101", "tm_128"],
     source: "長榮版物理第3章 平面運動（3-1 平面向量、3-2 平面運動的描述、3-3 水平拋射、3-4 斜向拋射），p.82～111",
     sections: [
       { id: "3-1", title: "3-1 平面向量" },
@@ -124,7 +124,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch4_Newton.html",
     title: "高二物理第4章 牛頓運動定律・圖解教材",
     subject: "物理",
-    materialIds: ["tm_102"],
+    materialIds: ["tm_102", "tm_129"],
     source: "長榮版物理第4章 牛頓運動定律（4-1 力的測量與性質、4-2 慣性與牛頓第一運動定律、4-3 牛頓第二運動定律、4-4 牛頓第三運動定律），p.114～165",
     sections: [
       { id: "4-1", title: "4-1 力的測量與性質" },
@@ -148,7 +148,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CHE_H2_Ch1_Stoichiometry.html",
     title: "第1章 化學計量與反應熱・圖解教材",
     subject: "化學",
-    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75"],
+    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75", "tm_123"],
     source: "課本第9～52頁、講義 1-1、1-2、實驗活動1",
     sections: [
       { id: "1-0", title: "物質的特性與鑑定" },
@@ -220,7 +220,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/ESC_H2_EarthHistoryAstronomy.html",
     title: "地球的歷史與天文・圖解教材",
     subject: "地球科學",
-    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82"],
+    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82", "tm_125"],
     source: "地球科學 主題 1～11（地球的歷史、恆星與宇宙、天球與四季）",
     sections: [
       { id: "1-2", title: "地球的起源與地質年代" },
@@ -308,7 +308,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/BIO_H2_Ch3_4.html",
     title: "高二生物第3章～4-1・圖解教材",
     subject: "生物",
-    materialIds: ["tm_106", "tm_107"],
+    materialIds: ["tm_106", "tm_107", "tm_130", "tm_131"],
     source: "長榮版生物第3章 植物體的物質吸收、合成與運輸（p.76～121）＋第4章 4-1 植物的生殖（p.122～134）",
     sections: [
       { id: "3-1", title: "3-1 水和礦物質的吸收與運輸" },
@@ -361,7 +361,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CIV_H2_Ch3_4_Market.html",
     title: "市場機能・政府管制與外部效果・圖解教材",
     subject: "公民與社會",
-    materialIds: ["tm_109", "tm_110"],
+    materialIds: ["tm_109", "tm_110", "tm_132", "tm_133"],
     source: "長榮版公民與社會 第3章 市場機能（p.56～81）、第4章 政府管制與外部效果（p.82～109）",
     sections: [
       { id: "3-1", title: "3-1 市場價格的決定" },
@@ -500,7 +500,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch3_Islam.html",
     title: "第3章 伊斯蘭與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_85"],
+    materialIds: ["tm_85", "tm_126"],
     source: "課本 第3章 伊斯蘭與世界（第1節 伊斯蘭文化的發展與擴張、第2節 伊斯蘭世界與西方的互動，p.72～93）",
     sections: [
       { id: "1", title: "伊斯蘭文化的發展與擴張" },
@@ -524,7 +524,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch4_West.html",
     title: "第4章 西方與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_86"],
+    materialIds: ["tm_86", "tm_127"],
     source: "課本 第4章 西方與世界（第1節 近代歐洲的擴張、第2節 兩次世界大戰、第3節 政治運動與反殖民運動興起，p.94～131）",
     sections: [
       { id: "1", title: "近代歐洲的擴張" },
@@ -549,7 +549,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_EuropeEastAsia.html",
     title: "歐洲文化・自由與民主・東亞戰爭與冷戰・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63"],
+    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63", "tm_124"],
     source: "歷史 序篇、第1章 歐洲文化與基督教傳統、第2章 歐洲自由與民主的發展、第一課 東亞的戰爭與冷戰",
     sections: [
       { id: "1", title: "序篇與第1章 歐洲文化與基督教傳統" },
@@ -763,6 +763,235 @@ AHS.VisualLessonData = [
         { id: "F6", section: "4-4", title: "光敏素：最後一道光算數", keywords: ["光敏素與萌發","光敏素轉換","光敏素與幼苗發育","紅光","光敏素","黑暗中長出的幼苗"] },
         { id: "F7", section: "4-4", title: "開花：數的是黑夜", keywords: ["臨界夜長","中斷黑暗期","光週期應用","開花素","光週期與春化","春化作用","每天給予14小時","菊花","光週期"] },
         { id: "F8", section: "4-4", title: "逆境和防禦：植物不能逃", keywords: ["水分逆境","溫度逆境","物理與化學防禦","系統性防禦","茉莉酸","逆境","防禦","病原體","蛋白酶抑制物"] }
+      ]
+    },
+    {
+      "lessonId": "HIS_H2_Ch5_ColdWar",
+      "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch5_ColdWar.html",
+      "title": "高二歷史第5章・圖解教材",
+      "subject": "歷史",
+      "materialIds": [
+        "tm_134"
+      ],
+      "source": "長榮版歷史第5章（p.136～153）",
+      "sections": [
+        {
+          "id": "5-1",
+          "title": "5-1 冷戰的形成與衝突"
+        },
+        {
+          "id": "5-2",
+          "title": "5-2 冷戰的結束、統合與社會運動"
+        }
+      ],
+      "cards": [
+        {
+          "id": "F1",
+          "section": "5-1",
+          "title": "冷戰開場：歐洲被切成兩半",
+          "keywords": [
+            "冷戰局勢出現的標誌",
+            "鐵幕",
+            "附庸國",
+            "歐洲復興計畫",
+            "國旗設計",
+            "杜魯門主義",
+            "西柏林",
+            "柏林封鎖",
+            "兩個政權",
+            "北大西洋公約組織",
+            "華沙公約組織"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "5-1",
+          "title": "亞洲熱戰：韓戰和越戰",
+          "keywords": [
+            "構築反共防線",
+            "朝鮮半島",
+            "韓戰",
+            "鴨綠江",
+            "停戰協議",
+            "越南",
+            "越戰",
+            "骨牌效應",
+            "阮越清",
+            "所有戰爭都會打兩次"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "5-1",
+          "title": "古巴危機：差一點開打",
+          "keywords": [
+            "古巴",
+            "較和緩方式"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "5-1",
+          "title": "以阿衝突：一塊地、兩群人",
+          "keywords": [
+            "第 181 號決議",
+            "以色列自行宣布建國",
+            "封鎖以色列",
+            "No Gas",
+            "阿拉伯國家聯盟",
+            "加薩"
+          ]
+        },
+        {
+          "id": "F5",
+          "section": "5-2",
+          "title": "蘇聯倒下：冷戰結束",
+          "keywords": [
+            "蘇聯霸權受到挑戰",
+            "杜布切克",
+            "戈巴契夫",
+            "柏林圍牆",
+            "蘇聯解體",
+            "冷戰對各國社會"
+          ]
+        },
+        {
+          "id": "F6",
+          "section": "5-2",
+          "title": "第三世界與歐洲統合",
+          "keywords": [
+            "「第三世界」",
+            "不結盟運動",
+            "歐洲統合",
+            "歐洲煤鋼共同體",
+            "馬斯垂克",
+            "歐盟統合"
+          ]
+        },
+        {
+          "id": "F7",
+          "section": "5-2",
+          "title": "社會運動：權利越爭越多",
+          "keywords": [
+            "社會運動",
+            "權利不斷增加",
+            "金恩",
+            "女權運動"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "HIS_H2_Ch6_PostColdWar",
+      "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch6_PostColdWar.html",
+      "title": "高二歷史第6章・圖解教材",
+      "subject": "歷史",
+      "materialIds": [
+        "tm_135"
+      ],
+      "source": "長榮版歷史第6章（p.154～174）",
+      "sections": [
+        {
+          "id": "6-1",
+          "title": "6-1 現代文化與大眾文化"
+        },
+        {
+          "id": "6-2",
+          "title": "6-2 衝突、國際秩序與全球化"
+        }
+      ],
+      "cards": [
+        {
+          "id": "F1",
+          "section": "6-1",
+          "title": "現代性和現代主義",
+          "keywords": [
+            "古典、中古、現代",
+            "城市興起",
+            "「現代性」",
+            "現代主義",
+            "上帝已死"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "6-1",
+          "title": "看不懂的畫：流派對照",
+          "keywords": [
+            "看不懂",
+            "港口清晨",
+            "柏樹",
+            "多元視角",
+            "噴泉",
+            "菸斗",
+            "瑪麗蓮",
+            "超寫實主義"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "6-1",
+          "title": "文學與大眾文化",
+          "keywords": [
+            "甲蟲",
+            "老人與海",
+            "大眾文化",
+            "貓王",
+            "迪士尼"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "6-2",
+          "title": "伊斯蘭世界與西方",
+          "keywords": [
+            "鄂圖曼",
+            "阿拉伯民族",
+            "伊斯蘭復興運動",
+            "伊朗革命",
+            "大使館",
+            "何梅尼",
+            "兩伊戰爭",
+            "油價"
+          ]
+        },
+        {
+          "id": "F5",
+          "section": "6-2",
+          "title": "戰爭、反恐與新秩序",
+          "keywords": [
+            "波斯灣戰爭",
+            "科威特",
+            "九一一",
+            "伊拉克戰爭",
+            "蘇聯解體後",
+            "中、俄勢力",
+            "俄烏戰爭",
+            "克里米亞"
+          ]
+        },
+        {
+          "id": "F6",
+          "section": "6-2",
+          "title": "全球化的兩面",
+          "keywords": [
+            "「全球化」",
+            "加速全球化",
+            "手機的零件",
+            "非政府組織",
+            "全球化帶來"
+          ]
+        },
+        {
+          "id": "F7",
+          "section": "6-2",
+          "title": "在地化與多元文化",
+          "keywords": [
+            "威爾斯語",
+            "清真烤雞",
+            "反對全球化"
+          ]
+        }
       ]
     }
 ];

@@ -1,0 +1,56 @@
+{
+  "materialId": "tm_131",
+  "knowledgePoints": [
+    {
+      "name": "世代交替",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "果實與種子的形成",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "無性生殖",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "無性生殖（農業）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "種子構造",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "種子與果實的傳播",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "組織培養",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "花的構造與分類",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "雙重受精",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "雙重受精：一個做寶寶，一個做便當",
+      "source": "question",
+      "refCount": 2
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.492Z"
+}
