@@ -507,6 +507,241 @@ AHS.IvyClozeData = {
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-10",
+      "label": "12/10",
+      "words": [
+        {
+          "en": "trash",
+          "kk": "træʃ",
+          "pos": "n. / vt.",
+          "zh": "n. 垃圾（不可數）〔美〕；vt. 丟棄（= garbage）"
+        },
+        {
+          "en": "jogging",
+          "kk": "ˈdʒɑɡɪŋ",
+          "pos": "n.",
+          "zh": "慢跑"
+        },
+        {
+          "en": "cleanup",
+          "kk": "ˋklin͵ʌp",
+          "pos": "n.",
+          "zh": "清理"
+        },
+        {
+          "en": "clean",
+          "kk": "klin",
+          "pos": "adj. / adv. / n. / vt.",
+          "zh": "adj. 乾淨的；光明正大的，清白的；adv. 徹底地；n. 清潔；vt. 清潔，弄乾淨"
+        },
+        {
+          "en": "community",
+          "kk": "kəˋmjunətɪ",
+          "pos": "n.",
+          "zh": "社區；界，共同利益團體、社會；社群（指因共同興趣、目標而聚集在一起的社會群體）"
+        },
+        {
+          "en": "clothing",
+          "kk": "ˋkloðɪŋ",
+          "pos": "n.",
+          "zh": "衣服（集合名詞，不可數）"
+        },
+        {
+          "en": "tear",
+          "kk": "tɛr",
+          "pos": "vt. / vi. / n.",
+          "zh": "vt. & vi. （被）撕開；n. 裂縫，撕裂處，裂口（三態 tear / tore / torn）"
+        },
+        {
+          "en": "metal",
+          "kk": "ˋmɛtl",
+          "pos": "n. / adj.",
+          "zh": "n. 金屬；adj. 堅強的"
+        },
+        {
+          "en": "sturdy",
+          "kk": "ˋstɝdɪ",
+          "pos": "a.",
+          "zh": "堅韌的（= robust）",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "on one´s way to + 地方",
+          "zh": "某人前往某地的途中",
+          "example": "Michael saw an old friend on his way to school.",
+          "exampleZh": "麥可在前往學校的途中遇見了一位老朋友。"
+        },
+        {
+          "en": "clean (sth) up / clean up (sth)",
+          "zh": "（將某物）清理乾淨",
+          "example": "Clean up your room, John. It’s a mess.",
+          "exampleZh": "約翰，把你的房間整理乾淨。你房間很亂。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-10-p1",
+          "title": "A Saturday Cleanup",
+          "text": "Every Saturday morning, Mia goes {1} in the park near her home. Last week, {2} the park, she noticed plastic bags and bottles lying along the riverside path. She decided to organize a {3} event and posted a message online. To her surprise, more than thirty people from the {4} showed up. Together, they picked up {5} along the river and sorted it into paper, plastic, and {6} cans. In just two hours, they managed to {7} the whole path. Mia was proud that her neighbors cared so much about the place they share.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "jogging",
+              "options": [
+                "jogging",
+                "cleanup",
+                "clothing",
+                "community"
+              ],
+              "answer": "jogging",
+              "why": "go jogging 是「去慢跑」，go + V-ing 表示從事某活動。cleanup、clothing、community 都不是活動的 V-ing 形式，不能接在 goes 後面。"
+            },
+            {
+              "no": 2,
+              "target": "on one´s way to + 地方",
+              "options": [
+                "on her way to",
+                "in spite of",
+                "instead of",
+                "thanks to"
+              ],
+              "answer": "on her way to",
+              "why": "她在「前往公園的途中」看到河邊步道上的垃圾，on one's way to + 地方，主詞是 Mia 所以用 her。in spite of（儘管）、instead of（而不是）、thanks to（多虧）放進句中都說不通。"
+            },
+            {
+              "no": 3,
+              "target": "cleanup",
+              "options": [
+                "cleanup",
+                "sturdy",
+                "torn",
+                "careless"
+              ],
+              "answer": "cleanup",
+              "why": "看到垃圾後辦一場「清理」活動，a cleanup event。sturdy（堅固的）、torn（撕破的）、careless（粗心的）都不能形容 event。"
+            },
+            {
+              "no": 4,
+              "target": "community",
+              "options": [
+                "community",
+                "clothing",
+                "trash",
+                "metal"
+              ],
+              "answer": "community",
+              "why": "people from the community 是「社區裡的人」，後面也提到 her neighbors（她的鄰居）。clothing、trash、metal 都不是人所屬的群體。"
+            },
+            {
+              "no": 5,
+              "target": "trash",
+              "options": [
+                "trash",
+                "jogging",
+                "community",
+                "sturdy"
+              ],
+              "answer": "trash",
+              "why": "撿起「垃圾」再分成紙類、塑膠和金屬罐，trash 不可數，所以後面用 it。jogging、community 不能被撿起來分類，sturdy 是形容詞，不能當受詞。"
+            },
+            {
+              "no": 6,
+              "target": "metal",
+              "options": [
+                "metal",
+                "jogging",
+                "community",
+                "clothing"
+              ],
+              "answer": "metal",
+              "why": "paper、plastic、metal 三者並列，都是回收的材質；metal cans 是「金屬罐」。其他三個都不是材質，無法與 paper、plastic 並列。"
+            },
+            {
+              "no": 7,
+              "target": "clean (sth) up / clean up (sth)",
+              "options": [
+                "clean up",
+                "tear up",
+                "trash",
+                "show up"
+              ],
+              "answer": "clean up",
+              "why": "兩小時內把整條步道「清理乾淨」，clean up the whole path，所以 Mia 才會感到驕傲。tear up（撕碎、破壞）和 trash（丟棄、弄亂）與文意相反；show up（出現）是不及物用法，不接受詞。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-10-p2",
+          "title": "A Second Life for Old Jeans",
+          "text": "Tom loves his old jeans, but last month he {1} them while climbing over a fence. There was a big {2} near the knee. Instead of throwing them away, his grandmother showed him how to fix them. \"Good {3} like this shouldn't end up in the trash,\" she said. She explained that denim is a {4} material, so it can last for years. First, Tom gave the jeans a good {5} in warm water. Then he sewed a colorful patch over the hole. Now his jeans look even cooler than before, and Tom feels great about saving them.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "tear",
+              "options": [
+                "tore",
+                "folded",
+                "cleaned",
+                "jogged"
+              ],
+              "answer": "tore",
+              "why": "爬圍籬時把褲子「撕破」，last month 用過去式 tore（tear / tore / torn）。folded（摺疊）、cleaned（洗乾淨）都不會在爬圍籬時發生；jog 是不及物動詞，不接 them。"
+            },
+            {
+              "no": 2,
+              "target": "tear",
+              "options": [
+                "tear",
+                "metal",
+                "community",
+                "cleanup"
+              ],
+              "answer": "tear",
+              "why": "膝蓋附近有一個大「裂口」，tear 當名詞是「裂縫、撕裂處」，後文的 the hole 也呼應。metal、community、cleanup 都不會出現在褲子的膝蓋上。"
+            },
+            {
+              "no": 3,
+              "target": "clothing",
+              "options": [
+                "clothing",
+                "community",
+                "jogging",
+                "metal"
+              ],
+              "answer": "clothing",
+              "why": "奶奶說像這樣的好「衣服」不該被丟進垃圾桶，指的是牛仔褲；clothing 是不可數集合名詞，前面不加 a。community、jogging 不能被丟進垃圾桶，牛仔褲也不是 metal。"
+            },
+            {
+              "no": 4,
+              "target": "sturdy",
+              "options": [
+                "sturdy",
+                "torn",
+                "clean",
+                "careless"
+              ],
+              "answer": "sturdy",
+              "why": "so it can last for years（所以可以穿好幾年）說明丹寧布是「堅韌的」材質。torn（破的）與穿很多年矛盾；clean（乾淨的）不是能耐久的理由；careless（粗心的）只能形容人。"
+            },
+            {
+              "no": 5,
+              "target": "clean",
+              "options": [
+                "clean",
+                "tear",
+                "trash",
+                "jogging"
+              ],
+              "answer": "clean",
+              "why": "give sth a good clean 是「把某物好好清洗一番」，clean 在此當名詞，後面的 in warm water 是線索。a good tear 會把褲子撕得更破；trash 是不可數名詞，不加 a；jogging 與洗褲子無關。"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
