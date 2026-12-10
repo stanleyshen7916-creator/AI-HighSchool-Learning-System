@@ -141,6 +141,8 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_109/knowledge.json", "docs/TeachingMaterials/materials/tm_109/report.md", "docs/TeachingMaterials/materials/tm_110/knowledge.json", "docs/TeachingMaterials/materials/tm_110/report.md",
     /* 2026-12-08 Project Owner 要求（題庫體檢後「先修錯題」）：tm_3_q15、tm_2_q13 更正答案與詳解；tm_28_q128 刪去題幹中洩漏的計算提示並補齊詳解；tm_28_q39 刪去與 (B) 重複的 (E)。tm_3 已列於上方。 */
     "docs/TeachingMaterials/materials/tm_2/questionbank.json", "docs/TeachingMaterials/materials/tm_28/questionbank.json",
+    /* 2026-12-10 Stanley 要求（「先改國文」：正解偏最長選項）：tm_140～tm_143 共 115 題改寫錯誤選項，使其與正解長度相近；題幹、答案與詳解不變。 */
+    "docs/TeachingMaterials/materials/tm_140/questionbank.json", "docs/TeachingMaterials/materials/tm_141/questionbank.json", "docs/TeachingMaterials/materials/tm_142/questionbank.json", "docs/TeachingMaterials/materials/tm_143/questionbank.json",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
   try {
