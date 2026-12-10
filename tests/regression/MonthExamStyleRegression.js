@@ -67,7 +67,11 @@ console.log("\n[1] 試卷結構依考次區分");
   check("m3：地科依章節排列、各主題輪流、附圖與題組配比", e3.style.ordered === true && e3.style.topicBalance === true && e3.style.mix.figure > 0 && e3.style.mix.group > 0);
   const c3 = RT.blueprintFor("化學");
   check("m3：化學單選 24×3 + 多選 7×4 = 100 分，多選註明應選幾項", RT.blueprintTotal(c3) === 100 && c3.style.countHint === true && c3.style.mix.calc > 0);
-  check("m3：沒有新結構的科目沿用原結構（國文）", RT.blueprintFor("國文").sections[0].count === 21);
+  check("m3：沒有新結構的科目沿用原結構（數學）", RT.blueprintFor("數學").sections[0].count === 4);
+  const tot = (n) => RT.blueprintTotal(RT.blueprintFor(n));
+  check("m3：物理 12×5＋8×5＝100、多選註明應選幾項", tot("物理") === 100 && RT.blueprintFor("物理").style.countHint === true);
+  check("m3：公民 43×2＋7×2＝100、歷史 50×2＝100", tot("公民與社會") === 100 && tot("歷史") === 100);
+  check("m3：國文 20×2＋7×4、英文 30＋20×2、生物 32×2＋11×2.4", tot("國文") === 68 && tot("英文") === 70 && Math.abs(tot("生物") - 90.4) < 1e-9);
   period = "m4";
   check("沒有該考次的結構時沿用原結構", RT.blueprintFor("地球科學").sections[0].count === 40);
 }
