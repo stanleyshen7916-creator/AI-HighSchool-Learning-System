@@ -153,6 +153,8 @@ AHS.AppConfig = {
       { id: "materials", label: "教材", icon: "book" },
       { id: "summary", label: "總結", icon: "summary" },
       { id: "quiz", label: "測驗", icon: "quiz" },
+      /* 2026-12-10：手機／平板（≤1024px）側欄隱藏，常春藤英文只有側欄入口會找不到，底部導覽加為第 6 格 */
+      { id: "ivycloze", label: "常春藤英文", icon: "ivycloze" },
       { id: "wrongbook", label: "知識弱點", icon: "wrong" }
     ]
   },
