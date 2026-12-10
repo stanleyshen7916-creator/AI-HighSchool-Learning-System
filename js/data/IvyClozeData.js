@@ -742,6 +742,250 @@ AHS.IvyClozeData = {
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-11",
+      "label": "12/11",
+      "words": [
+        {
+          "en": "sport",
+          "kk": "sport",
+          "pos": "n. / vt.",
+          "zh": "n. 運動；vt. 引人注目地穿戴"
+        },
+        {
+          "en": "international",
+          "kk": "͵ɪntɚˋnæʃənl",
+          "pos": "adj.",
+          "zh": "國際的"
+        },
+        {
+          "en": "sort",
+          "kk": "sɔrt",
+          "pos": "vt. / n.",
+          "zh": "vt. 把……分類；分類，整理；n. 種類"
+        },
+        {
+          "en": "award",
+          "kk": "əˋwɔrd",
+          "pos": "vt. / n.",
+          "zh": "vt. 授予，給予；n. 獎品（= prize）"
+        },
+        {
+          "en": "litter",
+          "kk": "ˋlɪtɚ",
+          "pos": "vt. / n. / vi.",
+          "zh": "vt. 把……弄亂；n. 垃圾（集合名詞，不可數）；一窩（剛生下來的小動物，如狗、貓等）；vi. 亂丟垃圾"
+        },
+        {
+          "en": "collection",
+          "kk": "kəˋlɛkʃən",
+          "pos": "n.",
+          "zh": "蒐集物；收藏，收集"
+        },
+        {
+          "en": "competitive",
+          "kk": "kəmˋpɛtətɪv",
+          "pos": "a.",
+          "zh": "競爭的",
+          "extra": true
+        },
+        {
+          "en": "competition",
+          "kk": "͵kɑmpəˋtɪʃən",
+          "pos": "n.",
+          "zh": "競爭（不可數）；比賽（可數）；（生意上競爭的）同行（集合名詞，不可數，之前置定冠詞 the）",
+          "extra": true
+        },
+        {
+          "en": "combination",
+          "kk": "͵kɑmbəˋneʃən",
+          "pos": "n.",
+          "zh": "組合，結合，聯合；套餐（組合）",
+          "extra": true
+        },
+        {
+          "en": "participant",
+          "kk": "pɑrˋtɪsəpənt",
+          "pos": "n.",
+          "zh": "參加者",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "run out",
+          "zh": "用完；耗盡",
+          "example": "We need to finish this project by midnight, and time is running out.",
+          "exampleZh": "我們需要在午夜前完成這個專案，時間不多了。"
+        },
+        {
+          "en": "make a difference to",
+          "zh": "對⋯⋯有影響／關係",
+          "example": "A good night’s sleep makes a difference to your ability to focus in the morning.",
+          "exampleZh": "一夜好眠對你早上的專注力有影響。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-11-p1",
+          "title": "The Beach Cleanup Contest",
+          "text": "Last Sunday, our school held a beach cleanup {1}. Each team tried to collect the most trash in two hours. More than eighty {2} showed up early in the morning. Plastic bottles, cans, and other {3} covered the sand. After picking it all up, we had to {4} everything into different bags for recycling. By noon, we had almost {5} bags because there was so much trash. In the end, our team's {6} of trash weighed over fifty kilograms. Although we didn't win, we all felt proud of what we had done for the beach.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "competition",
+              "options": [
+                "competition",
+                "participant",
+                "combination",
+                "collection"
+              ],
+              "answer": "competition",
+              "why": "下一句說每隊都想在兩小時內撿最多垃圾，可見是一場「比賽」，a beach cleanup competition。participant（參加者）是人，不能被「舉辦」；combination（組合）、collection（收藏）都不是活動。"
+            },
+            {
+              "no": 2,
+              "target": "participant",
+              "options": [
+                "participants",
+                "competitions",
+                "combinations",
+                "collections"
+              ],
+              "answer": "participants",
+              "why": "一大早「出現」的是八十多位「參加者」，showed up 的主詞要是人，participants。其他三個都不是人，不能 show up。"
+            },
+            {
+              "no": 3,
+              "target": "litter",
+              "options": [
+                "litter",
+                "sports",
+                "awards",
+                "combinations"
+              ],
+              "answer": "litter",
+              "why": "塑膠瓶、罐子和其他「垃圾」覆蓋沙灘，other litter 與前面的瓶罐同類；litter 是不可數集合名詞。sports、awards、combinations 都不會覆蓋沙灘，也與瓶罐不同類。"
+            },
+            {
+              "no": 4,
+              "target": "sort",
+              "options": [
+                "sort",
+                "award",
+                "litter",
+                "sport"
+              ],
+              "answer": "sort",
+              "why": "sort A into B 是「把 A 分類成 B」，回收前要把垃圾分裝到不同袋子。award（授予）、sport（運動；引人注目地穿戴）不合句意；litter 是亂丟、弄亂，和回收相反。"
+            },
+            {
+              "no": 5,
+              "target": "run out",
+              "options": [
+                "run out of",
+                "made a difference to",
+                "awarded",
+                "competed"
+              ],
+              "answer": "run out of",
+              "why": "垃圾太多，所以中午時袋子幾乎「用完了」，had almost run out of bags（run out of + 名詞）。made a difference to bags（對袋子有影響）說不通；awarded bags（頒發袋子）不合理；compete 是不及物動詞，不能直接接 bags。"
+            },
+            {
+              "no": 6,
+              "target": "collection",
+              "options": [
+                "collection",
+                "competition",
+                "participant",
+                "sport"
+              ],
+              "answer": "collection",
+              "why": "our team's collection of trash 是「我們隊收集到的垃圾」，後面說重達五十多公斤。competition of trash、participant of trash、sport of trash 都沒有這種用法，也不能「秤重」。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-11-p2",
+          "title": "A Summer at the Games",
+          "text": "This summer, Leo volunteered at an {1} sports event. Athletes from more than thirty countries came to compete. Leo has always believed that playing {2} is good for both the body and the mind, so he was excited to be there. He was especially impressed by the swimmers. They were very {3}, and each of them wanted to win first place. One swimmer told him that her success came from a {4} of hard work and good coaching. On the last day, the winners were {5} gold medals. Leo realized that even small jobs, like handing out water, can {6} an event like this.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "international",
+              "options": [
+                "international",
+                "competitive",
+                "collection",
+                "award"
+              ],
+              "answer": "international",
+              "why": "下一句說選手來自三十多個國家，所以是「國際的」運動賽事，an international sports event（international 母音開頭，配 an）。competitive 雖可形容賽事，但前面的冠詞是 an，competitive 子音開頭要配 a，所以不行；collection、award 是名詞，放這裡不通。"
+            },
+            {
+              "no": 2,
+              "target": "sport",
+              "options": [
+                "sports",
+                "awards",
+                "litter",
+                "collections"
+              ],
+              "answer": "sports",
+              "why": "playing sports 是「做運動」，對身心都有好處。play awards、play litter、play collections 都說不通。"
+            },
+            {
+              "no": 3,
+              "target": "competitive",
+              "options": [
+                "competitive",
+                "careless",
+                "combination",
+                "participant"
+              ],
+              "answer": "competitive",
+              "why": "每個人都想拿第一，表示她們很「好勝、有競爭心」，very competitive。careless（粗心的）與「想贏」不合；combination、participant 是名詞，不能被 very 修飾。"
+            },
+            {
+              "no": 4,
+              "target": "combination",
+              "options": [
+                "combination",
+                "competition",
+                "participant",
+                "litter"
+              ],
+              "answer": "combination",
+              "why": "a combination of A and B 是「A 與 B 的結合」，成功來自努力加上好的指導。a competition of hard work and coaching 不合語意；participant 是人；litter（垃圾）與成功無關。"
+            },
+            {
+              "no": 5,
+              "target": "award",
+              "options": [
+                "awarded",
+                "sorted",
+                "littered",
+                "sported"
+              ],
+              "answer": "awarded",
+              "why": "be awarded + 獎品 是「獲頒某獎」，冠軍獲頒金牌。sorted（分類）、littered（弄亂）不合句意；sport 當動詞是「引人注目地穿戴」，主詞是穿戴的人，不能用 were sported + 受詞 的被動結構。"
+            },
+            {
+              "no": 6,
+              "target": "make a difference to",
+              "options": [
+                "make a difference to",
+                "run out of",
+                "award",
+                "litter"
+              ],
+              "answer": "make a difference to",
+              "why": "即使是發水這種小工作也能「對賽事有影響」，make a difference to + 名詞。run out of an event（把賽事用完）說不通；award an event（頒發賽事）不合理；litter an event（把賽事弄亂）與 Leo 的體悟相反。"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
