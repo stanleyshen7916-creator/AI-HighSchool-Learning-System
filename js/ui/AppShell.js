@@ -452,6 +452,11 @@ AHS.AppShell = (function () {
       }
       inner.appendChild(node);
     });
+    var activeNode = inner.querySelector(".is-active");
+    if (activeNode && typeof activeNode.scrollIntoView === "function") {
+      /* 項目超過螢幕寬度時，把目前所在頁的那格捲到可見（等掛上 DOM 後再捲） */
+      setTimeout(function () { activeNode.scrollIntoView({ block: "nearest", inline: "center" }); }, 0);
+    }
     return el("nav", {
       class: "bottom-nav", role: "navigation", "aria-label": "底部導覽"
     }, [inner]);
