@@ -1,0 +1,75 @@
+/* css/pages/ivy-cloze.css — 常春藤克漏字（2026-12-09）。沿用 tokens.css 的變數。 */
+.ic { display: flex; flex-direction: column; gap: var(--space-4); max-width: 920px; }
+.ic-list, .ic-panel, .ic-day { display: flex; flex-direction: column; gap: var(--space-4); }
+.ic-title { margin: 0; font-size: 22px; color: var(--text); }
+.ic-sub { margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+.ic-empty { margin: 0; color: var(--text-faint); }
+.ic-day__title { margin: 0; font-size: 18px; color: var(--text); }
+
+.ic-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ic-tab {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 8px 16px;
+  font-family: inherit; font-size: 14px; font-weight: 700; background: var(--card); color: var(--text); cursor: pointer;
+}
+.ic-tab:hover { border-color: var(--brand); color: var(--brand-ink); }
+.ic-tab.is-active { border-color: var(--brand); background: var(--brand); color: #ffffff; }
+
+.ic-vocab summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); }
+.ic-vocab__body { margin-top: var(--space-2); }
+.ic-h3 { margin: var(--space-2) 0 6px; font-size: 15px; color: var(--brand-ink); }
+.ic-words { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.ic-word, .ic-phrase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; line-height: 1.7; font-size: 14px; }
+.ic-phrase { display: block; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg); }
+.ic-phrase__head { margin: 0 0 4px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.ic-word__en { color: var(--text); font-size: 15px; }
+.ic-word__kk, .ic-word__pos { color: var(--text-muted); font-size: 13px; }
+.ic-word__zh { color: var(--text); overflow-wrap: anywhere; }
+.ic-ex { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.ic-ex--zh { color: var(--text-muted); margin-bottom: 4px; }
+
+.ic-passage__title { margin: 0 0 var(--space-2); font-size: 17px; color: var(--brand-ink); }
+.ic-text { margin: 0 0 var(--space-3); line-height: 2; font-size: 16px; overflow-wrap: anywhere; }
+.ic-blank {
+  display: inline-block; min-width: 72px; padding: 0 8px; margin: 0 2px; border-bottom: 2px solid var(--brand);
+  background: var(--brand-soft); border-radius: 6px 6px 0 0; font-weight: 700; color: var(--brand-ink); text-align: center;
+}
+.ic-blank.is-filled { background: var(--card); border: 1px solid var(--brand-line); border-bottom: 2px solid var(--brand); }
+.ic-blank.is-right { border-color: var(--ok); background: #e7f6ec; color: #18794e; }
+.ic-blank.is-wrong { border-color: #d93f3f; background: #fdeaea; color: #a32424; }
+
+.ic-qs { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-3); }
+.ic-q { display: flex; gap: 10px; align-items: flex-start; }
+.ic-q__no { flex: none; font-weight: 800; color: var(--text); min-width: 30px; padding-top: 8px; }
+.ic-q__body { flex: 1; min-width: 0; }
+.ic-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.ic-opt {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 8px 12px; text-align: left;
+  font-family: inherit; font-size: 15px; background: var(--card); color: var(--text); cursor: pointer;
+}
+.ic-opt:hover:not(:disabled) { border-color: var(--brand); }
+.ic-opt.is-picked { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); font-weight: 700; }
+.ic-opt.is-answer { border-color: var(--ok); background: #e7f6ec; color: #18794e; font-weight: 700; }
+.ic-opt.is-wrong { border-color: #d93f3f; background: #fdeaea; color: #a32424; }
+.ic-opt:disabled { cursor: default; }
+.ic-opt__l { color: var(--text-muted); font-size: 13px; }
+
+.ic-result { margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); font-size: 14px; line-height: 1.7; }
+.ic-result[hidden] { display: none; }
+.ic-verdict { margin: 0 0 4px; font-weight: 700; }
+.ic-verdict.is-ok { color: #18794e; }
+.ic-verdict.is-bad { color: #a32424; }
+.ic-why { margin: 0 0 4px; }
+.ic-target { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.ic-actions { margin-top: var(--space-3); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ic-btn {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 8px 18px;
+  font-family: inherit; font-size: 14px; font-weight: 700; background: var(--card); color: var(--text); cursor: pointer;
+}
+.ic-btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand-ink); }
+.ic-btn--primary { border-color: var(--brand); background: var(--brand); color: #ffffff; }
+.ic-btn--primary:hover:not(:disabled) { color: #ffffff; background: var(--brand-strong); }
+.ic-btn:disabled { opacity: 0.5; cursor: default; }
+.ic-score { margin: 0; font-weight: 800; color: var(--brand-ink); }
+.ic-score[hidden] { display: none; }
+.ic-note { margin: 8px 0 0; min-height: 1em; font-size: 14px; color: #8a4b00; }

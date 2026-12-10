@@ -1,0 +1,512 @@
+/* js/data/IvyClozeData.js — 常春藤英文克漏字（2026-12-09）。
+
+   靜態資料：每天一份單字／片語（照常春藤講義「單字片語整理」逐字登錄），
+   並依當天的單字與片語，由 AI 事先出好的克漏字練習（每篇 5～6 個空格、
+   四選一）。新增某天的內容時，在 days 陣列最後加一筆即可。
+
+   資料規則（tests/regression/IvyClozeRegression.js 會檢查）：
+   - words／phrases 的每一項都要至少出現在一個空格的 target（確保每個單字都考到）；
+   - passage.text 內的 {n} 與 blanks 的 no 一一對應；
+   - 每個空格有四個不重複的選項，answer 必須是其中之一，且附中文解析 why；
+   - 一個空格只能有一個合理答案：干擾項要在詞性、語意或搭配上明確不符。 */
+window.AHS = window.AHS || {};
+AHS.IvyClozeData = {
+  days: [
+    {
+      id: "2026-11-01",
+      label: "11/1",
+      words: [
+        { en: "talented", kk: "ˋtæləntɪd", pos: "a.", zh: "有天分的；有才華的" },
+        { en: "assistant", kk: "əˋsɪstənt", pos: "n. / a.", zh: "助手，助理；助理的" },
+        { en: "mission", kk: "ˋmɪʃən", pos: "n.", zh: "任務；使命，天職" },
+        { en: "claim", kk: "klem", pos: "vt. / n.", zh: "宣稱；索取（錢）；領取；奪取（生命）／說法，聲稱" },
+        { en: "riches", kk: "ˋrɪtʃɪz", pos: "n.", zh: "財富（恆用複數）" },
+        { en: "harm", kk: "hɑrm", pos: "vt. / n.", zh: "傷害，危害" },
+        { en: "kingdom", kk: "ˋkɪŋdəm", pos: "n.", zh: "王國", extra: true },
+        { en: "opportunity", kk: "͵ɑpɚˋtjunətɪ", pos: "n.", zh: "機會，良機", extra: true },
+        { en: "expedition", kk: "͵ɛkspɪˋdɪʃən", pos: "n.", zh: "遠征；探險隊", extra: true },
+        { en: "voyage", kk: "ˋvɔɪɪdʒ", pos: "n. / vi.", zh: "航行，航海", extra: true },
+        { en: "legendary", kk: "ˋlɛdʒənd͵ɛrɪ", pos: "adj.", zh: "傳說的，傳奇的", extra: true },
+        { en: "mysterious", kk: "mɪsˋtɪrɪəs", pos: "a.", zh: "神祕的", extra: true }
+      ],
+      phrases: [
+        { en: "be home to", zh: "是⋯⋯的大本營／聚集地／所在地",
+          example: "The forest is home to many different types of animals.", exampleZh: "這座森林裡有許多不同種類的動物。",
+          example2: "Australia is home to unique animals like kangaroos and koalas.", example2Zh: "澳洲是袋鼠與無尾熊等獨特動物的所在地。" },
+        { en: "come to light", zh: "（真相）為人所知，被揭露",
+          example: "You should never lie to others. In the end, the truth will come to light.", exampleZh: "你不應該欺騙他人。最後，真相會為人所知。" }
+      ],
+      passages: [
+        {
+          id: "2026-11-01-p1",
+          title: "The Treasure of Captain Reed",
+          text: "Captain Reed is a {1} pirate. He was so famous that people have sung songs and written books about his adventures for three hundred years. According to the stories, he gathered great {2} from ships all over the world and hid them on a faraway island. Many people have tried to find them. Last year, a team of scientists went on an {3} to the South Pacific. The {4} took them almost two months, and they faced storms and strong winds on the way. In the end, they did not find any gold. However, many people believe that the real story of Captain Reed will finally {5}.",
+          blanks: [
+            { no: 1, target: "legendary", options: ["talented", "legendary", "kingdom", "voyage"], answer: "legendary",
+              why: "後面說他的冒險故事被傳唱、書寫了三百年，是「傳奇的」海盜，用形容詞 legendary。talented 是「有天分的」，kingdom、voyage 是名詞。" },
+            { no: 2, target: "riches", options: ["harm", "riches", "mission", "claim"], answer: "riches",
+              why: "從船上蒐集大量「財富」，且後句用 them 代替，可知是複數名詞 riches（恆用複數）。harm 是傷害，mission 是任務，claim 是說法，都不能被「蒐集」。" },
+            { no: 3, target: "expedition", options: ["assistant", "expedition", "opportunity", "island"], answer: "expedition",
+              why: "go on an expedition 是「去遠征／探險」。an opportunity 後面要接 to V，且不能 go on；an assistant 是人，不能 go on。" },
+            { no: 4, target: "voyage", options: ["voyage", "harm", "riches", "kingdom"], answer: "voyage",
+              why: "「航行」花了將近兩個月，並遇到暴風雨，是 voyage。其他選項都不是可以「花兩個月」的事。" },
+            { no: 5, target: "come to light", options: ["come to light", "be home to", "take part", "fall asleep"], answer: "come to light",
+              why: "真相「終於被揭露」是 come to light，助動詞 will 後接原形。be home to 要接地點名詞；take part 要接 in；fall asleep 語意不通。" }
+          ]
+        },
+        {
+          id: "2026-11-01-p2",
+          title: "Mia and the Queen",
+          text: "Once upon a time, a small {1} lay between two tall mountains. The forest around it {2} many rare birds. In the castle lived a {3} young girl named Mia; everyone said she had a gift for music, painting, and poetry. One day, the queen chose Mia as her {4} because she was so clever. The queen gave her a secret {5}: to carry a letter to the king of a faraway land.",
+          blanks: [
+            { no: 1, target: "kingdom", options: ["kingdom", "voyage", "mission", "claim"], answer: "kingdom",
+              why: "位在兩座山之間、裡面有城堡、有女王和國王，所以是小「王國」kingdom。" },
+            { no: 2, target: "be home to", options: ["is home to", "comes to light", "takes place", "makes sense"], answer: "is home to",
+              why: "後面接受詞 many rare birds，「森林是許多稀有鳥類的棲息地」用 be home to。其餘三個片語都是不及物，後面不能直接接受詞。" },
+            { no: 3, target: "talented", options: ["talented", "mysterious", "legendary", "assistant"], answer: "talented",
+              why: "說她對音樂、繪畫、詩都有天分，是「有才華的」talented。a 後面不能接以母音開頭的 assistant；legendary、mysterious 語意不符。" },
+            { no: 4, target: "assistant", options: ["assistant", "riches", "harm", "voyage"], answer: "assistant",
+              why: "女王選她當自己的「助手」，用 assistant。chose Mia as her … 後面要接可以指人的名詞。" },
+            { no: 5, target: "mission", options: ["mission", "kingdom", "harm", "riches"], answer: "mission",
+              why: "冒號後面說明的是「要去送信」這項任務，所以是 mission。" }
+          ]
+        },
+        {
+          id: "2026-11-01-p3",
+          title: "Are Online Games Really Bad?",
+          text: "Many parents {1} that online games do great {2} to teenagers' eyes and grades. However, a recent study found that this is not always true. Some games ask players to solve puzzles, so they give teens an {3} to practice thinking skills. In one game, players must open a {4} door in an old castle; no one knows what is behind it until all the clues are put together. Taiwan {5} many young game designers who hope to create such games.",
+          blanks: [
+            { no: 1, target: "claim", options: ["claim", "harm", "assistant", "expedition"], answer: "claim",
+              why: "claim that ⋯ 是「宣稱⋯⋯」，主詞 Many parents 後面接原形動詞 claim。harm 當動詞不能接 that 子句。" },
+            { no: 2, target: "harm", options: ["harm", "riches", "mission", "kingdom"], answer: "harm",
+              why: "do great harm to ⋯ 是「對⋯⋯造成很大傷害」，這裡 harm 當不可數名詞。" },
+            { no: 3, target: "opportunity", options: ["opportunity", "expedition", "illness", "island"], answer: "opportunity",
+              why: "give teens an opportunity to V 是「給青少年練習的機會」。an 後面接母音開頭；expedition、illness、island 都不能接 to practice。" },
+            { no: 4, target: "mysterious", options: ["mysterious", "talented", "harm", "voyage"], answer: "mysterious",
+              why: "沒有人知道門後是什麼，所以是「神祕的」門。talented 只能形容人，harm、voyage 是名詞。" },
+            { no: 5, target: "be home to", options: ["is home to", "comes to light", "takes place", "makes sense"], answer: "is home to",
+              why: "「台灣是許多年輕遊戲設計師的所在地」用 is home to，後面接 many young game designers。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-11-02",
+      label: "11/2",
+      words: [
+        { en: "various", kk: "ˋvɛrɪəs", pos: "a.", zh: "許多不同的，各式各樣的" },
+        { en: "vary", kk: "ˋvɛrɪ", pos: "vt. / vi.", zh: "改變；變化，相異，有不同之處" },
+        { en: "represent", kk: "͵rɛprɪˋzɛnt", pos: "vt.", zh: "代表；象徵" },
+        { en: "victory", kk: "ˋvɪktərɪ", pos: "n.", zh: "勝利" },
+        { en: "force", kk: "fors", pos: "vt. / n.", zh: "強迫；擠進，強行通過／武力，暴力；力" },
+        { en: "fortune", kk: "ˋfɔrtʃən", pos: "n.", zh: "命運（可數）；運氣（不可數）；財富" },
+        { en: "emperor", kk: "ˋɛmpərɚ", pos: "n.", zh: "皇帝" },
+        { en: "base", kk: "bes", pos: "n. / vt.", zh: "底部，基部；（軍事）基地；（棒球）壘／以⋯⋯為基礎" },
+        { en: "mystery", kk: "ˋmɪstərɪ", pos: "n.", zh: "神祕，神祕難解的事物" },
+        { en: "fantasy", kk: "ˋfæntəsɪ", pos: "n.", zh: "幻想；奇幻（小說／文學）", extra: true },
+        { en: "defeat", kk: "dɪˋfit", pos: "n. / vt.", zh: "失敗／擊敗，戰勝", extra: true },
+        { en: "furthermore", kk: "ˋfɝðɚˋmor", pos: "adv.", zh: "而且", extra: true },
+        { en: "explanation", kk: "͵ɛkspləˋneʃən", pos: "n.", zh: "解釋，說明", extra: true },
+        { en: "inspire", kk: "ɪnˋspaɪr", pos: "vt.", zh: "鼓舞，激勵，啟發", extra: true }
+      ],
+      phrases: [
+        { en: "vary between A and B", zh: "在 A 和 B 之間各異",
+          example: "The waiting time varies between 30 minutes and an hour.", exampleZh: "等候時間從三十分鐘到一小時不等。" },
+        { en: "base A on / upon B", zh: "A 根據 B 為基礎",
+          example: "The director based the movie on a true story.", exampleZh: "導演根據一個真實的故事拍這部片子。" }
+      ],
+      passages: [
+        {
+          id: "2026-11-02-p1",
+          title: "The Emperor's Army",
+          text: "Two thousand years ago, a powerful {1} ruled a huge land. His army was famous across the region, and under his command the soldiers won great {2} in many battles. When enemies tried to {3} him, he led his troops into battle himself. Once, a rival general tried to {4} the people of a small town to join his army, but the townspeople refused. The emperor built his main {5} on a hill, where his soldiers could see the enemy coming from far away.",
+          blanks: [
+            { no: 1, target: "emperor", options: ["emperor", "fantasy", "mystery", "fortune"], answer: "emperor",
+              why: "統治一大片土地、擁有軍隊的人是「皇帝」emperor；其餘三個都不是人。" },
+            { no: 2, target: "victory", options: ["victory", "explanation", "emperor", "base"], answer: "victory",
+              why: "在許多戰役中贏得「勝利」，用 win victory。explanation、emperor、base 都不能搭配 won great。" },
+            { no: 3, target: "defeat", options: ["defeat", "inspire", "represent", "vary"], answer: "defeat",
+              why: "敵人想要「擊敗」他，tried to defeat him。inspire（激勵）、represent（代表）、vary（改變）放進去語意都不對。" },
+            { no: 4, target: "force", options: ["force", "vary", "represent", "base"], answer: "force",
+              why: "force sb to V 是「強迫某人做某事」，townspeople 拒絕了，語意相符。其他三個動詞都沒有 force sb to V 的用法。" },
+            { no: 5, target: "base", options: ["base", "fantasy", "fortune", "victory"], answer: "base",
+              why: "軍隊蓋在山上、可以遠遠看見敵人的是「基地」base（軍事用語）。" }
+          ]
+        },
+        {
+          id: "2026-11-02-p2",
+          title: "Flags and Colors",
+          text: "Flags come in {1} shapes and colors. On many national flags, each color {2} a different idea. For example, red may stand for bravery, and white for peace. In size, flags {3} tiny paper ones and giant ones hung in stadiums. Many modern flag designs {4} old signs of royal families. In ancient times, soldiers raised flags to {5} tired friends to keep fighting.",
+          blanks: [
+            { no: 1, target: "various", options: ["various", "vary", "represent", "victory"], answer: "various",
+              why: "修飾複數名詞 shapes and colors，需要形容詞，various = 各式各樣的。vary 是動詞。" },
+            { no: 2, target: "represent", options: ["represents", "defeats", "forces", "fantasies"], answer: "represents",
+              why: "每種顏色「代表」一個不同的概念，主詞 each color 是第三人稱單數，用 represents。" },
+            { no: 3, target: "vary between A and B", options: ["vary between", "base on", "come to light", "be home to"], answer: "vary between",
+              why: "旗子的大小「在小紙旗和大旗之間各異」，用 vary between A and B。" },
+            { no: 4, target: "base A on / upon B", options: ["are based on", "vary between", "come to light", "are home to"], answer: "are based on",
+              why: "「設計是以古老的家徽為基礎」用被動語態 be based on。vary between 後面要有 A and B。" },
+            { no: 5, target: "inspire", options: ["inspire", "defeat", "vary", "fantasy"], answer: "inspire",
+              why: "inspire sb to V 是「激勵某人去做某事」，用來鼓舞疲憊的朋友繼續戰鬥。defeat 是擊敗，語意不通。" }
+          ]
+        },
+        {
+          id: "2026-11-02-p3",
+          title: "The Missing Pages",
+          text: "Mia loves reading {1} novels full of dragons, elves, and magic. Last week, she borrowed a book that was {2} on a true story from the library. Strangely, the final pages were missing, and the librarian had no {3} for it. It became a {4} that Mia wanted to solve. By good {5}, she found the missing pages in an old box. The pages were complete and in good condition. {6}, they revealed a secret that nobody expected.",
+          blanks: [
+            { no: 1, target: "fantasy", options: ["fantasy", "victory", "emperor", "explanation"], answer: "fantasy",
+              why: "充滿龍、精靈和魔法的小說是「奇幻小說」fantasy novels。" },
+            { no: 2, target: "base A on / upon B", options: ["based", "forced", "varied", "defeated"], answer: "based",
+              why: "a book (that was) based on a true story：「根據真實故事改編的書」，be based on 搭配 on。" },
+            { no: 3, target: "explanation", options: ["explanation", "victory", "emperor", "force"], answer: "explanation",
+              why: "館員對這件事「沒有任何解釋」had no explanation for it。" },
+            { no: 4, target: "mystery", options: ["mystery", "fantasy", "fortune", "defeat"], answer: "mystery",
+              why: "Mia 想要解開的是一個「謎」，用 mystery；solve a mystery 是固定搭配。" },
+            { no: 5, target: "fortune", options: ["fortune", "victory", "emperor", "mystery"], answer: "fortune",
+              why: "by good fortune 是「靠好運」。fortune 作「運氣」時是不可數名詞。" },
+            { no: 6, target: "furthermore", options: ["Furthermore", "Otherwise", "Instead", "Therefore"], answer: "Furthermore",
+              why: "前一句講頁面完整，這句再補充「而且還揭露了祕密」，是遞進關係，用 Furthermore。Otherwise（否則）、Instead（反而）、Therefore（因此）都不合邏輯。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-11-03",
+      label: "11/3",
+      words: [
+        { en: "theory", kk: "ˋθiərɪ", pos: "n.", zh: "學說；理論" },
+        { en: "calm", kk: "kɑm", pos: "vt. / vi. / adj. / n.", zh: "（使）鎮定／鎮定的／平靜；安靜" },
+        { en: "mental", kk: "ˋmɛntl", pos: "a.", zh: "心理的，精神的" },
+        { en: "release", kk: "rɪˋlis", pos: "vt. / n.", zh: "釋出，釋放（= let go of）；發行，發布" },
+        { en: "constant", kk: "ˋkɑnstənt", pos: "n. / a.", zh: "恆久不變的數量（常數）；持續（不斷）的；穩定的，持久不變的" },
+        { en: "demand", kk: "dɪˋmænd", pos: "vt. / n.", zh: "要求，請求；需求，需要" },
+        { en: "flow", kk: "flo", pos: "n. / vt. / vi.", zh: "流動（尤指資料傳輸、交換的過程；液體、氣體的流動）；（談話或思路）流暢地進行" },
+        { en: "creativity", kk: "͵krieˋtɪvətɪ", pos: "n.", zh: "創造力；創意", extra: true },
+        { en: "inspiration", kk: "͵ɪnspəˋreʃən", pos: "n.", zh: "靈感；鼓舞人心的人（或事物）", extra: true }
+      ],
+      phrases: [
+        { en: "leave little room for", zh: "幾乎沒有⋯⋯的餘地",
+          example: "Rita's busy schedule left little room for rest.", exampleZh: "麗塔的忙碌行程讓她幾乎沒有休息的餘地。" }
+      ],
+      passages: [
+        {
+          id: "2026-11-03-p1",
+          title: "Staying Calm Under Pressure",
+          text: "Exams can make anyone nervous. Doctors say that deep breathing can {1} your body and help you feel relaxed. Stress is not only a physical problem but also a {2} one, because it changes how we think and feel. A student who faces {3} pressure from school and parents every day may find it hard to sleep. Busy schedules {4} rest, so their energy runs out quickly. Writing worries on paper can help people {5} their stress.",
+          blanks: [
+            { no: 1, target: "calm", options: ["calm", "demand", "flow", "theory"], answer: "calm",
+              why: "深呼吸可以「使身體平靜」，後面接 your body 當受詞，calm 在這裡是及物動詞。" },
+            { no: 2, target: "mental", options: ["mental", "release", "demand", "theory"], answer: "mental",
+              why: "not only a physical problem but also a mental one：不只是生理問題，也是「心理」問題。" },
+            { no: 3, target: "constant", options: ["constant", "flow", "release", "inspiration"], answer: "constant",
+              why: "修飾 pressure 要用形容詞；「每天」承受的壓力是「持續不斷的」constant。其餘三個是名詞或動詞。" },
+            { no: 4, target: "leave little room for", options: ["leave little room for", "come to light", "take a walk", "do the trick"], answer: "leave little room for",
+              why: "忙碌的行程「幾乎沒有留餘地給休息」，主詞 Busy schedules 是複數，用 leave little room for。" },
+            { no: 5, target: "release", options: ["release", "demand", "flow", "creativity"], answer: "release",
+              why: "release one's stress 是「釋放壓力」。demand（要求）、flow（流動）都不能搭配 stress。" }
+          ]
+        },
+        {
+          id: "2026-11-03-p2",
+          title: "A Writer's Secret",
+          text: "Many people think that great stories come from a sudden flash of {1}. Some writers, however, believe in a different {2}: good ideas come from hard work, not luck. Author Jenny Lin says that new ideas {3} into her mind when she walks near the river each morning. Her {4} is so great that she wrote five books in three years. Her publisher will {5} her new book next spring, and her fans {6} more stories from her.",
+          blanks: [
+            { no: 1, target: "inspiration", options: ["inspiration", "theory", "demand", "release"], answer: "inspiration",
+              why: "a flash of inspiration 是「靈光一閃」。theory 前面不會用 flash 來修飾。" },
+            { no: 2, target: "theory", options: ["theory", "calm", "demand", "flow"], answer: "theory",
+              why: "冒號後說明他們相信的「想法／理論」：好點子來自努力而非運氣，用 theory。" },
+            { no: 3, target: "flow", options: ["flow", "demand", "release", "calm"], answer: "flow",
+              why: "新點子「流入」腦中，思路流暢進行用 flow（vi.），後面接 into。" },
+            { no: 4, target: "creativity", options: ["creativity", "theory", "calm", "release"], answer: "creativity",
+              why: "「創造力」so great that 她三年寫了五本書，用 creativity。" },
+            { no: 5, target: "release", options: ["release", "calm", "flow", "inspire"], answer: "release",
+              why: "出版社「發行」新書用 release（= 發行，發布）。" },
+            { no: 6, target: "demand", options: ["demand", "calm", "flow", "theory"], answer: "demand",
+              why: "粉絲「要求」更多故事，主詞 her fans 是複數，用原形 demand。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-11-04",
+      label: "11/4",
+      words: [
+        { en: "benefit", kk: "ˋbɛnəfɪt", pos: "n. / vt. / vi.", zh: "利益；益處／有益於；使受益／獲益（與介詞 from 並用）" },
+        { en: "stretching", kk: "ˈstrɛtʃɪŋ", pos: "n.", zh: "伸展（動作）" },
+        { en: "fountain", kk: "ˋfaʊntɪn", pos: "n.", zh: "噴泉，噴水池" },
+        { en: "ease", kk: "iz", pos: "vt. / vi. / n.", zh: "（使）緩和、減輕、減緩、降低；使放鬆緩和／舒適；容易（皆不可數）" },
+        { en: "achieve", kk: "əˋtʃiv", pos: "vt.", zh: "完成，達到（目標、任務等）" },
+        { en: "peace", kk: "pis", pos: "n.", zh: "（交戰等後的）和平；平靜（皆不可數）" },
+        { en: "equipment", kk: "ɪˋkwɪpmənt", pos: "n.", zh: "裝備，設備；器材，配備（集合名詞，不可數）", extra: true },
+        { en: "option", kk: "ˋɑpʃən", pos: "n.", zh: "選擇；選項", extra: true },
+        { en: "yoga", kk: "ˋjogə", pos: "n.", zh: "瑜珈", extra: true },
+        { en: "tension", kk: "ˋtɛnʃən", pos: "n.", zh: "緊張（局勢）", extra: true },
+        { en: "aquarium", kk: "əˋkwɛrɪəm", pos: "n.", zh: "水族館；水族箱", extra: true }
+      ],
+      phrases: [
+        { en: "take a walk", zh: "散步（= go for a walk = take a stroll = go for a stroll）",
+          example: "Let's take a walk after work.", exampleZh: "我們下班後去散步吧。" },
+        { en: "do the trick", zh: "使某事成功",
+          example: "The soup tastes a bit plain, but maybe a little more pepper will do the trick.", exampleZh: "這湯喝起來有點無味，但也許再加一點胡椒就會很美味了。" }
+      ],
+      passages: [
+        {
+          id: "2026-11-04-p1",
+          title: "Take a Break",
+          text: "Office workers sit at their desks for hours, so short breaks are important. After lunch, many people {1} in the park to clear their minds. Simple {2}, such as touching your toes, can {3} the pain in your back. Some companies even offer {4} classes to help workers relax. Workers who join them often {5} from better sleep and fewer headaches.",
+          blanks: [
+            { no: 1, target: "take a walk", options: ["take a walk", "do the trick", "leave little room", "come to light"], answer: "take a walk",
+              why: "在公園「散步」是 take a walk in the park，主詞 many people 後面接原形。" },
+            { no: 2, target: "stretching", options: ["stretching", "fountain", "tension", "aquarium"], answer: "stretching",
+              why: "such as touching your toes（例如用手摸腳趾）是「伸展」動作 stretching。" },
+            { no: 3, target: "ease", options: ["ease", "achieve", "benefit", "option"], answer: "ease",
+              why: "ease the pain 是「減輕疼痛」。achieve 是達成目標，benefit 當及物動詞是「使受益」，不接 pain。" },
+            { no: 4, target: "yoga", options: ["yoga", "peace", "equipment", "fountain"], answer: "yoga",
+              why: "幫助上班族放鬆的課程是「瑜珈課」yoga classes。" },
+            { no: 5, target: "benefit", options: ["benefit", "achieve", "ease", "release"], answer: "benefit",
+              why: "benefit from ⋯ 是「從⋯⋯獲益」，題目 from 就是提示。" }
+          ]
+        },
+        {
+          id: "2026-11-04-p2",
+          title: "The Water Garden",
+          text: "In the middle of the city park stands a beautiful {1}, where water jumps high into the air. Children love to run around it on hot days. Next to the park is an {2} where visitors can watch sea turtles and colorful fish. Visitors do not need any special {3}; they only need comfortable shoes. They leave feeling calm and happy, with a deep sense of {4}. Many people say the place helps them forget the {5} of work.",
+          blanks: [
+            { no: 1, target: "fountain", options: ["fountain", "aquarium", "option", "yoga"], answer: "fountain",
+              why: "水往空中高高噴出的是「噴泉」fountain；aquarium（水族館）裡的水不會噴向空中。" },
+            { no: 2, target: "aquarium", options: ["aquarium", "option", "equipment", "idea"], answer: "aquarium",
+              why: "可以看海龜和彩色魚的地方是「水族館」。an 後接母音開頭，equipment 是不可數名詞不能加 an。" },
+            { no: 3, target: "equipment", options: ["equipment", "tension", "fountain", "peace"], answer: "equipment",
+              why: "不需要任何特別的「裝備」，any special equipment；equipment 是不可數名詞，與 any 搭配。" },
+            { no: 4, target: "peace", options: ["peace", "aquarium", "option", "equipment"], answer: "peace",
+              why: "前面說離開時感到平靜又開心，所以是深深的「平靜」a sense of peace。" },
+            { no: 5, target: "tension", options: ["tension", "fountain", "yoga", "option"], answer: "tension",
+              why: "forget the tension of work 是「忘掉工作的緊張」，與上一題的 peace 相對。" }
+          ]
+        },
+        {
+          id: "2026-11-04-p3",
+          title: "Tom Gets Fit",
+          text: "Tom wants to get fit, but he does not know which sport to try. His mom gave him three {1}: swimming, running, or cycling. Tom asked his coach how to {2} his goal of losing five kilos. He felt a little {3} before the first practice because he was afraid of failing. The coach said, \"Just try your best.\" Those simple words {4}, and Tom soon felt more relaxed. The coach's kind voice also {5} his worry. A month later, he had lost two kilos and felt proud of himself.",
+          blanks: [
+            { no: 1, target: "option", options: ["options", "fountains", "tension", "equipment"], answer: "options",
+              why: "three 後面接可數複數名詞；游泳、跑步、騎車是三個「選擇」options。equipment 是不可數名詞，不能加 three。" },
+            { no: 2, target: "achieve", options: ["achieve", "ease", "benefit", "argue"], answer: "achieve",
+              why: "achieve one's goal 是「達成目標」。ease 要接痛苦、壓力；benefit 作及物動詞是使受益。" },
+            { no: 3, target: "tension", options: ["tension", "peace", "yoga", "aquarium"], answer: "tension",
+              why: "因為害怕失敗，所以練習前有一點「緊張」，a little tension；peace（平靜）和語意相反。" },
+            { no: 4, target: "do the trick", options: ["did the trick", "took a walk", "left little room", "came to light"], answer: "did the trick",
+              why: "這幾句簡單的話「奏效了」，用 do the trick 的過去式 did the trick；後面 Tom 變放鬆，表示有效。" },
+            { no: 5, target: "ease", options: ["eased", "achieved", "benefited", "forced"], answer: "eased",
+              why: "ease one's worry 是「減緩他的憂慮」，用過去式 eased。achieve 接目標，benefit 接人，force 要接 sb to V。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-12-07",
+      label: "12/7",
+      words: [
+        { en: "hallway", kk: "ˋhɔl͵we", pos: "n.", zh: "走廊" },
+        { en: "extra", kk: "ˋɛkstrə", pos: "n. / adv. / adj.", zh: "另外付點錢就可額外得到的東西，加購品／額外地／額外的" },
+        { en: "artist", kk: "ˋɑrtɪst", pos: "n.", zh: "藝術家；藝術表演者，藝人" },
+        { en: "vacation", kk: "veˋkeʃən", pos: "n. / vi.", zh: "假期〔美〕／度假〔美〕" },
+        { en: "local", kk: "ˋlokl", pos: "adj. / n.", zh: "當地的，本地的／當地人，本地人" },
+        { en: "together", kk: "təˋgɛðɚ", pos: "adv.", zh: "一起" }
+      ],
+      phrases: [
+        { en: "take in", zh: "將⋯⋯吸入（體內）；吸收⋯⋯",
+          example: "Milly loves to sit by the window and take in the view of the ocean.", exampleZh: "蜜莉喜歡坐在窗邊欣賞海景。",
+          example2: "Bella decided to go for a walk outside and take in the fresh air.", example2Zh: "貝拉決定到戶外走走，呼吸新鮮空氣。" },
+        { en: "these days", zh: "現今，這年頭",
+          example: "I used to be close to my sister. These days, we hardly talk to each other.", exampleZh: "我以前跟我妹妹很親近。如今，我們幾乎不講話了。" },
+        { en: "bring sb together", zh: "使某人相聚／聚在一起",
+          example: "The wedding brought old friends together.", exampleZh: "這場婚禮讓老朋友們相聚。" }
+      ],
+      passages: [
+        {
+          id: "2026-12-07-p1",
+          title: "A Museum in the School",
+          text: "Our school has a long {1} on the second floor. {2}, it looks like a small museum, because the walls are covered with paintings. Every month, a famous {3} comes to teach us how to paint. Last week, a {4} painter from our town showed us how to mix colors. During breaks, many students stop there to {5} the beautiful works.",
+          blanks: [
+            { no: 1, target: "hallway", options: ["vacation", "hallway", "artist", "extra"], answer: "hallway",
+              why: "在二樓的一條長「走廊」，用 hallway。vacation 是假期、artist 是人，都不能「位於二樓」。" },
+            { no: 2, target: "these days", options: ["These days", "By the way", "For example", "As a result"], answer: "These days",
+              why: "「現在，這裡看起來像一座小型博物館」用 These days（現今）。By the way、For example、As a result 與前後句邏輯不合。" },
+            { no: 3, target: "artist", options: ["artist", "hallway", "extra", "vacation"], answer: "artist",
+              why: "來教大家畫畫的是一位有名的「藝術家」artist。" },
+            { no: 4, target: "local", options: ["local", "together", "extra", "artist"], answer: "local",
+              why: "painter from our town（來自我們鎮上的畫家）是「當地的」local painter。together 是副詞，不能修飾名詞。" },
+            { no: 5, target: "take in", options: ["take in", "take a walk", "bring friends together", "be home to"], answer: "take in",
+              why: "停下來「欣賞／吸收」美麗的作品用 take in；take a walk 是不及物，不能接受詞。" }
+          ]
+        },
+        {
+          id: "2026-12-07-p2",
+          title: "Our Family Trip",
+          text: "My family goes on {1} every summer. This year, we visited the beach for a week. The hotel offered breakfast as an {2}, so we paid a little more. We spent the whole day {3}, swimming, building sand castles, and playing cards. Trips like this {4} and make our bonds stronger.",
+          blanks: [
+            { no: 1, target: "vacation", options: ["vacation", "hallway", "together", "local"], answer: "vacation",
+              why: "go on vacation 是「去度假」。" },
+            { no: 2, target: "extra", options: ["extra", "artist", "vacation", "hallway"], answer: "extra",
+              why: "付一點錢才有的早餐是「加購品」an extra，與後面 paid a little more 呼應。" },
+            { no: 3, target: "together", options: ["together", "extra", "local", "hallway"], answer: "together",
+              why: "全家整天「一起」游泳、堆沙堡，副詞 together 修飾動作。" },
+            { no: 4, target: "bring sb together", options: ["bring us together", "come to light", "take a walk", "be home to"], answer: "bring us together",
+              why: "這樣的旅行「讓我們聚在一起」，並讓感情更好；主詞 Trips like this 是複數，用 bring us together。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-12-08",
+      label: "12/8",
+      words: [
+        { en: "native", kk: "ˋnetɪv", pos: "n. / a.", zh: "本地人；土著／祖國的；本地的，土生的" },
+        { en: "tropical", kk: "ˋtrɑpɪkl", pos: "a.", zh: "熱帶的" },
+        { en: "harvest", kk: "ˋhɑrvɪst", pos: "vt. / n.", zh: "收穫；採收" },
+        { en: "slender", kk: "ˋslɛndɚ", pos: "a.", zh: "窈窕的，苗條的" },
+        { en: "spoil", kk: "spɔɪl", pos: "vt. / vi.", zh: "寵壞；破壞／（食物）腐敗" },
+        { en: "freeze", kk: "friz", pos: "vi. / n. / vt.", zh: "凍結，結冰，凝固，愣住，呆住／（暫時）停止／使停止、靜止不動" },
+        { en: "cell", kk: "sɛl", pos: "n.", zh: "細胞；單間牢房；手機" },
+        { en: "ingredient", kk: "ɪnˋgridɪənt", pos: "n.", zh: "食材；成分，原料；（成功的）要素", extra: true },
+        { en: "substance", kk: "ˋsʌbstəns", pos: "n.", zh: "物質", extra: true },
+        { en: "fiber", kk: "ˋfaɪbɚ", pos: "n.", zh: "纖維", extra: true },
+        { en: "nutrient", kk: "ˋn(j)utrɪənt", pos: "a. / n.", zh: "營養的，滋養的／養分，營養物", extra: true }
+      ],
+      phrases: [
+        { en: "be native to + 地方", zh: "是某地所獨有的",
+          example: "This kind of bird is native to that island.", exampleZh: "這種鳥是該島所獨有的。" },
+        { en: "be packed with", zh: "擠滿了⋯⋯；充滿⋯⋯（= pack up）",
+          example: "The stadium was packed with people to see the NBA final.", exampleZh: "那間體育館擠滿了要看 NBA 總決賽的人。",
+          example2: "The box is packed with toys.", example2Zh: "這個箱子裡充滿玩具。" }
+      ],
+      passages: [
+        {
+          id: "2026-12-08-p1",
+          title: "The King of Tropical Fruit",
+          text: "The mango is a {1} fruit that grows in hot, rainy places near the equator. It is {2} South Asia, but today it is grown in many countries. Farmers {3} the fruit by hand when it is ripe. Ripe mangoes {4} quickly in the heat, so they must be sold within days. To keep them for months, some people cut them into pieces and {5} them. In the markets, baskets are {6} colorful fruit.",
+          blanks: [
+            { no: 1, target: "tropical", options: ["tropical", "slender", "nutrient", "fiber"], answer: "tropical",
+              why: "生長在赤道附近炎熱多雨的地方，是「熱帶的」水果 tropical fruit。" },
+            { no: 2, target: "be native to + 地方", options: ["native to", "packed with", "home to", "based on"], answer: "native to",
+              why: "「芒果原產於南亞」用 be native to + 地方；後面 but today it is grown in many countries 也呼應「原本只在那裡」。" },
+            { no: 3, target: "harvest", options: ["harvest", "spoil", "freeze", "pour"], answer: "harvest",
+              why: "農夫在果實成熟時用手「採收」，用 harvest。" },
+            { no: 4, target: "spoil", options: ["spoil", "harvest", "freeze", "release"], answer: "spoil",
+              why: "熟透的芒果在高溫下很快「腐敗」，spoil 當不及物動詞指食物腐壞。" },
+            { no: 5, target: "freeze", options: ["freeze", "spoil", "harvest", "pour"], answer: "freeze",
+              why: "為了保存好幾個月而切塊「冷凍」，用 freeze；spoil 與「保存」語意相反。" },
+            { no: 6, target: "be packed with", options: ["packed with", "native to", "home to", "based on"], answer: "packed with",
+              why: "「籃子裡擠滿了色彩繽紛的水果」用 be packed with。" }
+          ]
+        },
+        {
+          id: "2026-12-08-p2",
+          title: "Eat Well, Live Well",
+          text: "Many people want to stay {1}, so they care about what they eat. Fruits and vegetables are {2} fiber, a natural {3} found only in plants. A diet with enough {4} helps the body digest food well. Another important {5} is vitamin C, which helps protect the tiny living {6} that make up our body. Cooking is not only about taste; every {7} you choose matters.",
+          blanks: [
+            { no: 1, target: "slender", options: ["slender", "tropical", "nutrient", "cell"], answer: "slender",
+              why: "stay slender 是「保持苗條」，所以他們才注意飲食。" },
+            { no: 2, target: "be packed with", options: ["packed with", "native to", "based on", "spoiled with"], answer: "packed with",
+              why: "蔬果「富含」纖維，用 be packed with。" },
+            { no: 3, target: "substance", options: ["substance", "hallway", "artist", "vacation"], answer: "substance",
+              why: "fiber 是一種植物中的天然「物質」，用 substance；其他選項都不是物質。" },
+            { no: 4, target: "fiber", options: ["fiber", "harvest", "hallway", "artist"], answer: "fiber",
+              why: "enough fiber（足夠的纖維）有助於消化，fiber 是不可數名詞。" },
+            { no: 5, target: "nutrient", options: ["nutrient", "cell", "fiber", "harvest"], answer: "nutrient",
+              why: "維生素 C 是一種重要的「養分」nutrient。" },
+            { no: 6, target: "cell", options: ["cells", "ingredients", "harvests", "hallways"], answer: "cells",
+              why: "組成我們身體的微小活體是「細胞」，用複數 cells。" },
+            { no: 7, target: "ingredient", options: ["ingredient", "cell", "hallway", "artist"], answer: "ingredient",
+              why: "烹飪時你所選擇的每一樣「食材」ingredient 都很重要。" }
+          ]
+        }
+      ]
+    },
+    {
+      id: "2026-12-09",
+      label: "12/9",
+      words: [
+        { en: "colorful", kk: "ˋkʌlɚfəl", pos: "a.", zh: "富有色彩的；生動的；色彩豐富的，顏色鮮豔的" },
+        { en: "snap", kk: "snæp", pos: "vt. / n. / vi.", zh: "（啪擦一聲）折斷；快速拍攝；拍攝（照片）／快照／啪地突然移動；突然動怒" },
+        { en: "fancy", kk: "ˋfænsɪ", pos: "a. / vt. / n.", zh: "別緻的；豪華的；很棒的；高檔的／想像／愛好；想像力" },
+        { en: "thick", kk: "θɪk", pos: "adj.", zh: "厚的；茂密的；濃稠的" },
+        { en: "thin", kk: "θɪn", pos: "adj.", zh: "薄的；瘦的；稀的；稀疏的" },
+        { en: "mixture", kk: "ˋmɪkstʃɚ", pos: "n.", zh: "混和；混和物" },
+        { en: "mix", kk: "mɪks", pos: "vt. / vi. / n.", zh: "（使）混合；打交道，結交／混合" },
+        { en: "pour", kk: "por", pos: "vt. / vi.", zh: "傾注；下大雨" },
+        { en: "give", kk: "gɪv", pos: "vt. / vi.", zh: "給予；捐贈" },
+        { en: "flavor", kk: "ˋflevɚ", pos: "n. / vt.", zh: "（食物的）口味，風味；味道／給⋯⋯調味" },
+        { en: "nutritional", kk: "njuˋtrɪʃənl", pos: "a.", zh: "營養的", extra: true },
+        { en: "yogurt", kk: "ˋjogɚt", pos: "n.", zh: "優格（= yoghurt）", extra: true },
+        { en: "texture", kk: "ˋtɛkstʃɚ", pos: "n. / vt.", zh: "（料子、紡織物的）質地，觸感；（食物、飲品的）口感／形成（不平滑、粗糙的）紋理", extra: true },
+        { en: "creamy", kk: "ˋkrimɪ", pos: "a.", zh: "口感滑順的；含奶油／乳脂的；似奶油的", extra: true }
+      ],
+      phrases: [
+        { en: "mix A with B", zh: "將 A 與 B 混合",
+          example: "Mix the flour with more water to make a soft dough.", exampleZh: "把麵粉混合更多的水，這樣就可做出柔軟的麵團了。" },
+        { en: "give... a try", zh: "試試看⋯⋯（= give it a try）",
+          example: "It isn't easy to master this game, but give it a try.", exampleZh: "這個遊戲不容易上手，不過試試看吧。" }
+      ],
+      passages: [
+        {
+          id: "2026-12-09-p1",
+          title: "Smoothie Bowls",
+          text: "Smoothie bowls are popular because they look so {1}: red strawberries, yellow mango, and green kiwi sit side by side. Many people {2} a picture before they eat. Some cafés sell very {3} bowls decorated with fruit flowers, and these bowls cost more. At home, you can {4} the fruit with yogurt in a blender and {5} the mixture into a bowl.",
+          blanks: [
+            { no: 1, target: "colorful", options: ["colorful", "thick", "thin", "creamy"], answer: "colorful",
+              why: "紅、黃、綠並排，看起來「色彩繽紛」colorful。" },
+            { no: 2, target: "snap", options: ["snap", "pour", "mix", "give"], answer: "snap",
+              why: "snap a picture 是「拍一張照片」。" },
+            { no: 3, target: "fancy", options: ["fancy", "thick", "nutritional", "creamy"], answer: "fancy",
+              why: "用水果做花朵裝飾、而且價錢比較高的是「別緻、高檔的」fancy bowls。" },
+            { no: 4, target: "mix", options: ["mix", "pour", "snap", "give"], answer: "mix",
+              why: "在果汁機裡把水果與優格「混合」，用 mix；pour the fruit with yogurt 的搭配不成立。" },
+            { no: 5, target: "pour", options: ["pour", "mix", "snap", "give"], answer: "pour",
+              why: "把混合物「倒進」碗裡，用 pour … into；前一個動作已經 mix 過了。" }
+          ]
+        },
+        {
+          id: "2026-12-09-p2",
+          title: "Why People Love Yogurt",
+          text: "{1} is a very {2} food because it contains protein, calcium, and good bacteria. It is made when a small amount of bacteria is added to warm milk. The {3} slowly turns into a smooth, {4} food that many people love. People enjoy its soft {5}. Greek yogurt is {6} and stays on the spoon, while drinking yogurt is {7}, almost like milk, so you can drink it through a straw. Fruit adds a sweet {8}.",
+          blanks: [
+            { no: 1, target: "yogurt", options: ["Yogurt", "Mixture", "Texture", "Flavor"], answer: "Yogurt",
+              why: "整段主角是「優格」，主詞用 Yogurt。" },
+            { no: 2, target: "nutritional", options: ["nutritional", "creamy", "fancy", "thin"], answer: "nutritional",
+              why: "因為含有蛋白質、鈣和益菌，所以是很「營養的」食物。" },
+            { no: 3, target: "mixture", options: ["mixture", "texture", "flavor", "pour"], answer: "mixture",
+              why: "加了細菌的溫牛奶是「混合物」mixture，慢慢變成滑順的食物。" },
+            { no: 4, target: "creamy", options: ["creamy", "tropical", "slender", "vacation"], answer: "creamy",
+              why: "smooth and creamy（滑順又濃郁）是形容優格口感的常見搭配。" },
+            { no: 5, target: "texture", options: ["texture", "flavor", "hallway", "fiber"], answer: "texture",
+              why: "soft（柔軟）形容的是「口感」texture，不是 flavor（味道）。" },
+            { no: 6, target: "thick", options: ["thick", "thin", "fancy", "colorful"], answer: "thick",
+              why: "希臘優格可以用湯匙舀、停留在湯匙上，是「濃稠的」thick。" },
+            { no: 7, target: "thin", options: ["thin", "thick", "creamy", "fancy"], answer: "thin",
+              why: "飲用優格幾乎像牛奶、可以用吸管喝，是「稀的」thin。" },
+            { no: 8, target: "flavor", options: ["flavor", "texture", "mixture", "fiber"], answer: "flavor",
+              why: "水果增添的是甜甜的「味道」flavor；sweet 形容的是味道。" }
+          ]
+        },
+        {
+          id: "2026-12-09-p3",
+          title: "An Easy Milkshake",
+          text: "Here is an easy way to make a milkshake. First, {1} milk with ice cream in a blender. Then {2} the shake into a tall glass, and {3} your guests a straw. If you have never made one, {4}!",
+          blanks: [
+            { no: 1, target: "mix A with B", options: ["mix", "pour", "snap", "give"], answer: "mix",
+              why: "mix A with B 是「把 A 與 B 混合」，這裡是把牛奶與冰淇淋混合。" },
+            { no: 2, target: "pour", options: ["pour", "mix", "snap", "fancy"], answer: "pour",
+              why: "把奶昔「倒進」高杯子，用 pour … into。" },
+            { no: 3, target: "give", options: ["give", "pour", "snap", "mix"], answer: "give",
+              why: "give sb sth 是「給某人某物」，把吸管給客人。" },
+            { no: 4, target: "give... a try", options: ["give it a try", "take a walk", "do the trick", "take in"], answer: "give it a try",
+              why: "「如果你從沒做過，就試試看吧！」用 give it a try。" }
+          ]
+        }
+      ]
+    }
+  ]
+};

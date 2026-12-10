@@ -20,7 +20,8 @@ const PAGES = {
   tutor: "tutor.html",
   dashboard: "dashboard.html",
   monthexam: "monthexam.html",
-  examarchive: "exam-archive.html"
+  examarchive: "exam-archive.html",
+  ivycloze: "ivy-cloze.html"
 };
 
 function fileUrl(pageKeyOrFile) {
