@@ -143,6 +143,8 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_2/questionbank.json", "docs/TeachingMaterials/materials/tm_28/questionbank.json",
     /* 2026-12-10 Stanley 要求（「先改國文」：正解偏最長選項）：tm_140～tm_143 共 115 題改寫錯誤選項，使其與正解長度相近；題幹、答案與詳解不變。 */
     "docs/TeachingMaterials/materials/tm_140/questionbank.json", "docs/TeachingMaterials/materials/tm_141/questionbank.json", "docs/TeachingMaterials/materials/tm_142/questionbank.json", "docs/TeachingMaterials/materials/tm_143/questionbank.json",
+    /* 2026-12-10 Stanley 要求（核對國文盲解分歧）：tm_143_q10「度」依課本注釋（p.216）讀音為ㄉㄨㄛˊ，原誤作ㄉㄨㄛˋ；題幹、答案位置與其餘內容不變。 */
+    "docs/TeachingMaterials/materials/tm_143/material.md", "docs/TeachingMaterials/materials/tm_143/summary.json",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
   try {
