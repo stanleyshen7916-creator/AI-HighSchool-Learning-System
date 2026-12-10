@@ -141,6 +141,8 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_109/knowledge.json", "docs/TeachingMaterials/materials/tm_109/report.md", "docs/TeachingMaterials/materials/tm_110/knowledge.json", "docs/TeachingMaterials/materials/tm_110/report.md",
     /* 2026-12-08 Project Owner 要求（題庫體檢後「先修錯題」）：tm_3_q15、tm_2_q13 更正答案與詳解；tm_28_q128 刪去題幹中洩漏的計算提示並補齊詳解；tm_28_q39 刪去與 (B) 重複的 (E)。tm_3 已列於上方。 */
     "docs/TeachingMaterials/materials/tm_2/questionbank.json", "docs/TeachingMaterials/materials/tm_28/questionbank.json",
+    /* 2026-12-10 Stanley 要求（核對國文盲解分歧）：tm_143_q10「度」依課本注釋（p.216）讀音為ㄉㄨㄛˊ，原誤作ㄉㄨㄛˋ；題幹、答案位置與其餘內容不變。 */
+    "docs/TeachingMaterials/materials/tm_143/questionbank.json", "docs/TeachingMaterials/materials/tm_143/material.md", "docs/TeachingMaterials/materials/tm_143/summary.json",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
   try {
