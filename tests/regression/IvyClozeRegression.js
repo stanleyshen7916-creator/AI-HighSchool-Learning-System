@@ -73,6 +73,7 @@ console.log("\n[2] 頁面");
   const icons = fs.readFileSync(path.join(REPO, "js/core/Icons.js"), "utf8");
   check("AppConfig nav、AppShell ROUTES、Icons 都有 ivycloze",
     /id: "ivycloze", label: "常春藤英文", icon: "ivycloze"/.test(cfg) && /ivycloze: "ivy-cloze\.html"/.test(shell) && /ivycloze: '/.test(icons));
+  check("手機底部導覽也有 ivycloze、monthexam、examarchive（側欄在 ≤1024px 隱藏）", ["ivycloze", "monthexam", "examarchive"].every((id) => cfg.slice(cfg.indexOf("bottomItems:")).split("]")[0].indexOf('id: "' + id + '"') !== -1));
 }
 
 console.log("\n[3] 元件");

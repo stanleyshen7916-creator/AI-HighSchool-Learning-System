@@ -71,7 +71,7 @@ console.log("\n[1] 試卷結構依考次區分");
   const tot = (n) => RT.blueprintTotal(RT.blueprintFor(n));
   check("m3：物理 12×5＋8×5＝100、多選註明應選幾項", tot("物理") === 100 && RT.blueprintFor("物理").style.countHint === true);
   check("m3：公民 43×2＋7×2＝100、歷史 50×2＝100", tot("公民與社會") === 100 && tot("歷史") === 100);
-  check("m3：國文 20×2＋7×4、英文 30＋20×2、生物 32×2＋11×2.4", tot("國文") === 68 && tot("英文") === 70 && Math.abs(tot("生物") - 90.4) < 1e-9);
+  check("m3：國文 27×2（多選暫缺）、英文 30＋20×2、生物 32×2＋11×2.4", tot("國文") === 54 && tot("英文") === 70 && Math.abs(tot("生物") - 90.4) < 1e-9);
   period = "m4";
   check("沒有該考次的結構時沿用原結構", RT.blueprintFor("地球科學").sections[0].count === 40);
 }
