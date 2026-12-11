@@ -1,0 +1,23 @@
+{
+  "materialId": "tm_147",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "數學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第二冊 4B 第3章 3-2 貝氏定理與主觀、客觀機率",
+  "unit": "第三次月考範圍：課本第139～159頁（貝氏定理、客觀與主觀機率、習題與總習題）",
+  "keywords": [
+    "貝氏定理",
+    "事前機率",
+    "事後機率",
+    "偽陽性",
+    "客觀機率",
+    "主觀機率"
+  ],
+  "difficulty": null,
+  "source": "課本",
+  "uploadDate": "2026-12-11T08:34:18.005Z",
+  "version": "1",
+  "materialType": "TEXTBOOK"
+}

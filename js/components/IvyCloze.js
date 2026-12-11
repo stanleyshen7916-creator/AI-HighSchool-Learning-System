@@ -61,10 +61,24 @@ AHS.IvyCloze = (function () {
     ]);
   }
 
+  /* ---- 全文逐句翻譯（對答案後才顯示；沒有翻譯的篇章不顯示） ---- */
+  function translationBlock(p) {
+    if (!p.sentences || !p.sentences.length) { return null; }
+    var box = el("section", { class: "ic-trans", "aria-label": "全文翻譯" }, [
+      el("h4", { class: "ic-trans__title", text: "全文翻譯（已填入正確答案）" })
+    ]);
+    p.sentences.forEach(function (s) {
+      box.appendChild(el("p", { class: "ic-trans__en", lang: "en", text: s.en }));
+      box.appendChild(el("p", { class: "ic-trans__zh", text: s.zh }));
+    });
+    box.hidden = true;
+    return box;
+  }
+
   /* ---- 一篇克漏字 ---- */
   function passageCard(p) {
     var card = el("article", { class: "ic-passage card", "aria-label": p.title });
-    var picks, done, chips, rows, note, score, submitBtn;
+    var picks, done, chips, rows, note, score, submitBtn, trans;
 
     function answered() { return p.blanks.filter(function (b) { return picks[b.no] != null; }).length; }
 
@@ -103,6 +117,7 @@ AHS.IvyCloze = (function () {
       });
       score.textContent = "答對 " + right + " / " + p.blanks.length + " 題";
       score.hidden = false;
+      if (trans) { trans.hidden = false; }
     }
 
     function submit() {
@@ -173,6 +188,8 @@ AHS.IvyCloze = (function () {
       card.appendChild(list);
       card.appendChild(el("div", { class: "ic-actions" }, [submitBtn, resetBtn, score]));
       card.appendChild(note);
+      trans = translationBlock(p);
+      if (trans) { card.appendChild(trans); }
       refresh();
     }
 
