@@ -1,0 +1,23 @@
+{
+  "materialId": "tm_146",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "數學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第二冊 4B 第3章 3-1 條件機率與獨立事件",
+  "unit": "第三次月考範圍：課本第124～139頁（條件機率、乘法原理、獨立事件、習題）",
+  "keywords": [
+    "條件機率",
+    "樣本空間縮小",
+    "互斥事件",
+    "獨立事件",
+    "相依事件",
+    "機率乘法原理"
+  ],
+  "difficulty": null,
+  "source": "課本",
+  "uploadDate": "2026-12-11T08:34:14.867Z",
+  "version": "1",
+  "materialType": "TEXTBOOK"
+}
