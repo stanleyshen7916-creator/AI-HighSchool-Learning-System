@@ -329,6 +329,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-07-p1",
           title: "A Museum in the School",
+          sentences: [
+            { en: "Our school has a long hallway on the second floor.", zh: "我們學校二樓有一條長長的走廊。" },
+            { en: "These days, it looks like a small museum, because the walls are covered with paintings.", zh: "最近它看起來像一座小型博物館，因為牆上掛滿了畫作。" },
+            { en: "Every month, a famous artist comes to teach us how to paint.", zh: "每個月都有一位知名藝術家來教我們畫畫。" },
+            { en: "Last week, a local painter from our town showed us how to mix colors.", zh: "上週，一位來自我們鎮上的在地畫家示範如何調色。" },
+            { en: "During breaks, many students stop there to take in the beautiful works.", zh: "下課時，許多學生會在那裡停下腳步，欣賞這些美麗的作品。" }
+          ],
           text: "Our school has a long {1} on the second floor. {2}, it looks like a small museum, because the walls are covered with paintings. Every month, a famous {3} comes to teach us how to paint. Last week, a {4} painter from our town showed us how to mix colors. During breaks, many students stop there to {5} the beautiful works.",
           blanks: [
             { no: 1, target: "hallway", options: ["vacation", "hallway", "artist", "extra"], answer: "hallway",
@@ -346,6 +353,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-07-p2",
           title: "Our Family Trip",
+          sentences: [
+            { en: "My family goes on vacation every summer.", zh: "我們家每年夏天都會去度假。" },
+            { en: "This year, we visited the beach for a week.", zh: "今年，我們去海邊玩了一個星期。" },
+            { en: "The hotel offered breakfast as an extra, so we paid a little more.", zh: "飯店的早餐是額外加購的，所以我們多付了一點錢。" },
+            { en: "We spent the whole day together, swimming, building sand castles, and playing cards.", zh: "我們整天待在一起，游泳、堆沙堡、玩牌。" },
+            { en: "Trips like this bring us together and make our bonds stronger.", zh: "這樣的旅行讓我們更親近，也讓我們的感情更緊密。" }
+          ],
           text: "My family goes on {1} every summer. This year, we visited the beach for a week. The hotel offered breakfast as an {2}, so we paid a little more. We spent the whole day {3}, swimming, building sand castles, and playing cards. Trips like this {4} and make our bonds stronger.",
           blanks: [
             { no: 1, target: "vacation", options: ["vacation", "hallway", "together", "local"], answer: "vacation",
@@ -387,6 +401,14 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-08-p1",
           title: "The King of Tropical Fruit",
+          sentences: [
+            { en: "The mango is a tropical fruit that grows in hot, rainy places near the equator.", zh: "芒果是一種熱帶水果，生長在赤道附近炎熱多雨的地方。" },
+            { en: "It is native to South Asia, but today it is grown in many countries.", zh: "它原產於南亞，但現在許多國家都有種植。" },
+            { en: "Farmers harvest the fruit by hand when it is ripe.", zh: "果實成熟時，農夫用手採收。" },
+            { en: "Ripe mangoes spoil quickly in the heat, so they must be sold within days.", zh: "成熟的芒果在高溫下很快就會壞掉，所以必須在幾天內賣出。" },
+            { en: "To keep them for months, some people cut them into pieces and freeze them.", zh: "為了保存好幾個月，有些人會把芒果切塊後冷凍起來。" },
+            { en: "In the markets, baskets are packed with colorful fruit.", zh: "在市場裡，籃子裡裝滿了色彩繽紛的水果。" }
+          ],
           text: "The mango is a {1} fruit that grows in hot, rainy places near the equator. It is {2} South Asia, but today it is grown in many countries. Farmers {3} the fruit by hand when it is ripe. Ripe mangoes {4} quickly in the heat, so they must be sold within days. To keep them for months, some people cut them into pieces and {5} them. In the markets, baskets are {6} colorful fruit.",
           blanks: [
             { no: 1, target: "tropical", options: ["tropical", "slender", "nutrient", "fiber"], answer: "tropical",
@@ -406,6 +428,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-08-p2",
           title: "Eat Well, Live Well",
+          sentences: [
+            { en: "Many people want to stay slender, so they care about what they eat.", zh: "許多人想保持苗條，所以很在意自己吃什麼。" },
+            { en: "Fruits and vegetables are packed with fiber, a natural substance found only in plants.", zh: "蔬果富含纖維，這是一種只存在於植物中的天然物質。" },
+            { en: "A diet with enough fiber helps the body digest food well.", zh: "攝取足夠纖維的飲食能幫助身體好好消化食物。" },
+            { en: "Another important nutrient is vitamin C, which helps protect the tiny living cells that make up our body.", zh: "另一種重要的營養素是維生素 C，它有助於保護構成我們身體的微小活細胞。" },
+            { en: "Cooking is not only about taste; every ingredient you choose matters.", zh: "烹飪不只關乎味道；你選的每一樣食材都很重要。" }
+          ],
           text: "Many people want to stay {1}, so they care about what they eat. Fruits and vegetables are {2} fiber, a natural {3} found only in plants. A diet with enough {4} helps the body digest food well. Another important {5} is vitamin C, which helps protect the tiny living {6} that make up our body. Cooking is not only about taste; every {7} you choose matters.",
           blanks: [
             { no: 1, target: "slender", options: ["slender", "tropical", "nutrient", "cell"], answer: "slender",
@@ -455,6 +484,12 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-09-p1",
           title: "Smoothie Bowls",
+          sentences: [
+            { en: "Smoothie bowls are popular because they look so colorful: red strawberries, yellow mango, and green kiwi sit side by side.", zh: "果昔碗很受歡迎，因為它們看起來色彩繽紛：紅色的草莓、黃色的芒果和綠色的奇異果並排在一起。" },
+            { en: "Many people snap a picture before they eat.", zh: "許多人吃之前會先拍張照。" },
+            { en: "Some cafés sell very fancy bowls decorated with fruit flowers, and these bowls cost more.", zh: "有些咖啡館賣用水果雕花裝飾的華麗果昔碗，這種碗價格比較高。" },
+            { en: "At home, you can mix the fruit with yogurt in a blender and pour the mixture into a bowl.", zh: "在家裡，你可以用果汁機把水果和優格混合，再把混合物倒進碗裡。" }
+          ],
           text: "Smoothie bowls are popular because they look so {1}: red strawberries, yellow mango, and green kiwi sit side by side. Many people {2} a picture before they eat. Some cafés sell very {3} bowls decorated with fruit flowers, and these bowls cost more. At home, you can {4} the fruit with yogurt in a blender and {5} the mixture into a bowl.",
           blanks: [
             { no: 1, target: "colorful", options: ["colorful", "thick", "thin", "creamy"], answer: "colorful",
@@ -472,6 +507,14 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-09-p2",
           title: "Why People Love Yogurt",
+          sentences: [
+            { en: "Yogurt is a very nutritional food because it contains protein, calcium, and good bacteria.", zh: "優格是很有營養的食物，因為它含有蛋白質、鈣和好菌。" },
+            { en: "It is made when a small amount of bacteria is added to warm milk.", zh: "它是把少量的細菌加進溫牛奶裡製成的。" },
+            { en: "The mixture slowly turns into a smooth, creamy food that many people love.", zh: "這個混合物會慢慢變成許多人喜愛的滑順、綿密食物。" },
+            { en: "People enjoy its soft texture.", zh: "人們喜歡它柔軟的口感。" },
+            { en: "Greek yogurt is thick and stays on the spoon, while drinking yogurt is thin, almost like milk, so you can drink it through a straw.", zh: "希臘優格很濃稠，會停留在湯匙上；而優酪乳很稀，幾乎像牛奶一樣，所以可以用吸管喝。" },
+            { en: "Fruit adds a sweet flavor.", zh: "水果能增添甜味。" }
+          ],
           text: "{1} is a very {2} food because it contains protein, calcium, and good bacteria. It is made when a small amount of bacteria is added to warm milk. The {3} slowly turns into a smooth, {4} food that many people love. People enjoy its soft {5}. Greek yogurt is {6} and stays on the spoon, while drinking yogurt is {7}, almost like milk, so you can drink it through a straw. Fruit adds a sweet {8}.",
           blanks: [
             { no: 1, target: "yogurt", options: ["Yogurt", "Mixture", "Texture", "Flavor"], answer: "Yogurt",
@@ -495,6 +538,12 @@ AHS.IvyClozeData = {
         {
           id: "2026-12-09-p3",
           title: "An Easy Milkshake",
+          sentences: [
+            { en: "Here is an easy way to make a milkshake.", zh: "這裡有一個做奶昔的簡單方法。" },
+            { en: "First, mix milk with ice cream in a blender.", zh: "首先，用果汁機把牛奶和冰淇淋混合。" },
+            { en: "Then pour the shake into a tall glass, and give your guests a straw.", zh: "接著把奶昔倒進高的玻璃杯裡，再給客人一根吸管。" },
+            { en: "If you have never made one, give it a try!", zh: "如果你從來沒做過，就試試看吧！" }
+          ],
           text: "Here is an easy way to make a milkshake. First, {1} milk with ice cream in a blender. Then {2} the shake into a tall glass, and {3} your guests a straw. If you have never made one, {4}!",
           blanks: [
             { no: 1, target: "mix A with B", options: ["mix", "pour", "snap", "give"], answer: "mix",
@@ -587,6 +636,15 @@ AHS.IvyClozeData = {
         {
           "id": "2026-12-10-p1",
           "title": "A Saturday Cleanup",
+          "sentences": [
+            { "en": "Every Saturday morning, Mia goes jogging in the park near her home.", "zh": "每個星期六早上，米亞都會到家附近的公園慢跑。" },
+            { "en": "Last week, on her way to the park, she noticed plastic bags and bottles lying along the riverside path.", "zh": "上週，在前往公園的途中，她注意到河邊步道上散落著塑膠袋和瓶子。" },
+            { "en": "She decided to organize a cleanup event and posted a message online.", "zh": "她決定辦一場清理活動，並在網路上貼文。" },
+            { "en": "To her surprise, more than thirty people from the community showed up.", "zh": "令她驚訝的是，社區裡有三十多人到場。" },
+            { "en": "Together, they picked up trash along the river and sorted it into paper, plastic, and metal cans.", "zh": "他們一起沿著河邊撿垃圾，並把垃圾分成紙類、塑膠和金屬罐。" },
+            { "en": "In just two hours, they managed to clean up the whole path.", "zh": "短短兩個小時，他們就把整條步道清理乾淨了。" },
+            { "en": "Mia was proud that her neighbors cared so much about the place they share.", "zh": "米亞很驕傲，她的鄰居們這麼在乎大家共同的地方。" }
+          ],
           "text": "Every Saturday morning, Mia goes {1} in the park near her home. Last week, {2} the park, she noticed plastic bags and bottles lying along the riverside path. She decided to organize a {3} event and posted a message online. To her surprise, more than thirty people from the {4} showed up. Together, they picked up {5} along the river and sorted it into paper, plastic, and {6} cans. In just two hours, they managed to {7} the whole path. Mia was proud that her neighbors cared so much about the place they share.",
           "blanks": [
             {
@@ -678,6 +736,16 @@ AHS.IvyClozeData = {
         {
           "id": "2026-12-10-p2",
           "title": "A Second Life for Old Jeans",
+          "sentences": [
+            { "en": "Tom loves his old jeans, but last month he tore them while climbing over a fence.", "zh": "湯姆很喜歡他的舊牛仔褲，但上個月他爬過圍籬時把褲子撕破了。" },
+            { "en": "There was a big tear near the knee.", "zh": "膝蓋附近有一個大裂口。" },
+            { "en": "Instead of throwing them away, his grandmother showed him how to fix them.", "zh": "奶奶沒有把褲子丟掉，而是教他怎麼修補。" },
+            { "en": "\"Good clothing like this shouldn't end up in the trash,\" she said.", "zh": "「像這樣的好衣服不該淪落到垃圾桶裡。」她說。" },
+            { "en": "She explained that denim is a sturdy material, so it can last for years.", "zh": "她解釋說，丹寧布是很堅韌的材質，所以可以穿好多年。" },
+            { "en": "First, Tom gave the jeans a good clean in warm water.", "zh": "首先，湯姆用溫水把牛仔褲好好清洗了一番。" },
+            { "en": "Then he sewed a colorful patch over the hole.", "zh": "接著他在破洞上縫了一塊彩色補丁。" },
+            { "en": "Now his jeans look even cooler than before, and Tom feels great about saving them.", "zh": "現在他的牛仔褲看起來比以前更酷了，湯姆也很高興能救回這條褲子。" }
+          ],
           "text": "Tom loves his old jeans, but last month he {1} them while climbing over a fence. There was a big {2} near the knee. Instead of throwing them away, his grandmother showed him how to fix them. \"Good {3} like this shouldn't end up in the trash,\" she said. She explained that denim is a {4} material, so it can last for years. First, Tom gave the jeans a good {5} in warm water. Then he sewed a colorful patch over the hole. Now his jeans look even cooler than before, and Tom feels great about saving them.",
           "blanks": [
             {
@@ -831,6 +899,16 @@ AHS.IvyClozeData = {
         {
           "id": "2026-12-11-p1",
           "title": "The Beach Cleanup Contest",
+          "sentences": [
+            { "en": "Last Sunday, our school held a beach cleanup competition.", "zh": "上個星期天，我們學校舉辦了一場淨灘比賽。" },
+            { "en": "Each team tried to collect the most trash in two hours.", "zh": "每一隊都想在兩個小時內收集到最多垃圾。" },
+            { "en": "More than eighty participants showed up early in the morning.", "zh": "八十多位參加者一大早就到場了。" },
+            { "en": "Plastic bottles, cans, and other litter covered the sand.", "zh": "塑膠瓶、罐子和其他垃圾覆蓋了沙灘。" },
+            { "en": "After picking it all up, we had to sort everything into different bags for recycling.", "zh": "把垃圾全部撿起來之後，我們還得把所有東西分類裝進不同的袋子以便回收。" },
+            { "en": "By noon, we had almost run out of bags because there was so much trash.", "zh": "到了中午，因為垃圾太多，我們的袋子幾乎用完了。" },
+            { "en": "In the end, our team's collection of trash weighed over fifty kilograms.", "zh": "最後，我們隊收集到的垃圾重達五十多公斤。" },
+            { "en": "Although we didn't win, we all felt proud of what we had done for the beach.", "zh": "雖然我們沒有贏，但大家都為自己替海灘所做的事感到驕傲。" }
+          ],
           "text": "Last Sunday, our school held a beach cleanup {1}. Each team tried to collect the most trash in two hours. More than eighty {2} showed up early in the morning. Plastic bottles, cans, and other {3} covered the sand. After picking it all up, we had to {4} everything into different bags for recycling. By noon, we had almost {5} bags because there was so much trash. In the end, our team's {6} of trash weighed over fifty kilograms. Although we didn't win, we all felt proud of what we had done for the beach.",
           "blanks": [
             {
@@ -910,6 +988,16 @@ AHS.IvyClozeData = {
         {
           "id": "2026-12-11-p2",
           "title": "A Summer at the Games",
+          "sentences": [
+            { "en": "This summer, Leo volunteered at an international sports event.", "zh": "今年夏天，里歐在一場國際運動賽事當志工。" },
+            { "en": "Athletes from more than thirty countries came to compete.", "zh": "來自三十多個國家的運動員前來參賽。" },
+            { "en": "Leo has always believed that playing sports is good for both the body and the mind, so he was excited to be there.", "zh": "里歐一直相信運動對身心都有好處，所以能到現場讓他很興奮。" },
+            { "en": "He was especially impressed by the swimmers.", "zh": "游泳選手特別讓他印象深刻。" },
+            { "en": "They were very competitive, and each of them wanted to win first place.", "zh": "她們都很有競爭心，每個人都想拿第一名。" },
+            { "en": "One swimmer told him that her success came from a combination of hard work and good coaching.", "zh": "一位游泳選手告訴他，她的成功來自努力與良好指導的結合。" },
+            { "en": "On the last day, the winners were awarded gold medals.", "zh": "最後一天，優勝者獲頒金牌。" },
+            { "en": "Leo realized that even small jobs, like handing out water, can make a difference to an event like this.", "zh": "里歐體會到，即使是發水這樣的小工作，也能對這樣的賽事產生影響。" }
+          ],
           "text": "This summer, Leo volunteered at an {1} sports event. Athletes from more than thirty countries came to compete. Leo has always believed that playing {2} is good for both the body and the mind, so he was excited to be there. He was especially impressed by the swimmers. They were very {3}, and each of them wanted to win first place. One swimmer told him that her success came from a {4} of hard work and good coaching. On the last day, the winners were {5} gold medals. Leo realized that even small jobs, like handing out water, can {6} an event like this.",
           "blanks": [
             {
