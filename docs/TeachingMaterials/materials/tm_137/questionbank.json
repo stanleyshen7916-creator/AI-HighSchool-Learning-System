@@ -166,7 +166,7 @@
       "options": [
         "Initially",
         "Automatically",
-        "However",
+        "Otherwise",
         "Moreover"
       ],
       "answer": "Moreover",
@@ -695,7 +695,7 @@
         "Because spoken words are always lies.",
         "Because they typically demonstrate our true feelings and what we're actually thinking.",
         "Because most people cannot speak clearly.",
-        "Because gestures mean the same thing in every country."
+        "Because hand gestures like the OK sign and the V sign mean exactly the same thing in every country in the world."
       ],
       "answer": "Because they typically demonstrate our true feelings and what we're actually thinking.",
       "explanation": "課文：for they typically demonstrate our true feelings and what we're actually thinking.（頁165）",
@@ -780,7 +780,7 @@
       "origin": "AI",
       "question": "According to the passage, what do people usually do when they are attracted to someone?",
       "options": [
-        "They exhibit fewer arm and hand gestures.",
+        "They exhibit fewer arm and hand gestures and keep their hands close to their bodies the whole time.",
         "They rub their eyes without being conscious of it.",
         "They copy the actions of that person, such as taking a sip of water when he or she does.",
         "They stand farther away from that person than from others."
@@ -959,7 +959,7 @@
         "Your body produces more of the chemicals that make you feel dominant.",
         "You feel less confident.",
         "You look small and weak.",
-        "Other people will copy your actions."
+        "Other people around you will automatically copy your actions and start to follow suit."
       ],
       "answer": "Your body produces more of the chemicals that make you feel dominant.",
       "explanation": "holding a high-power pose for two minutes can actually make your body produce more of the chemicals that make you feel dominant.（頁163）",
