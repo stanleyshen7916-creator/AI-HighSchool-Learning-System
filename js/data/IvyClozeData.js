@@ -7,6 +7,7 @@
    資料規則（tests/regression/IvyClozeRegression.js 會檢查）：
    - words／phrases 的每一項都要至少出現在一個空格的 target（確保每個單字都考到）；
    - passage.text 內的 {n} 與 blanks 的 no 一一對應；
+   - passage.sentences（選填）：逐句英中對照 [{en, zh}]，en 為填入正解後的完整句，逐句以空格接回須等於填入正解的 text；對答案後顯示；
    - 每個空格有四個不重複的選項，answer 必須是其中之一，且附中文解析 why；
    - 一個空格只能有一個合理答案：干擾項要在詞性、語意或搭配上明確不符。 */
 window.AHS = window.AHS || {};

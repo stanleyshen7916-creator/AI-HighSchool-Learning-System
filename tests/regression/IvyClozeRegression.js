@@ -125,5 +125,36 @@ console.log("\n[3] 元件");
   check("「全部」顯示所有日期", root.querySelectorAll(".ic-day").length === D.days.length);
 }
 
+/* ---- 全文逐句翻譯 ---- */
+{
+  const filled = (p) => p.blanks.reduce((t, b) => t.replace("{" + b.no + "}", b.answer), p.text);
+  const withTrans = D.days.reduce((a, d) => a.concat(d.passages), []).filter((p) => p.sentences);
+  check("翻譯資料：有翻譯的篇章，逐句 en 接回後等於填入正解的原文，且 zh 皆有內容",
+    withTrans.every((p) => p.sentences.length > 0 && p.sentences.map((x) => x.en).join(" ") === filled(p) &&
+      p.sentences.every((x) => typeof x.zh === "string" && /[\u4e00-\u9fff]/.test(x.zh))));
+
+  const p0 = D.days[0].passages[0];
+  const saved = p0.sentences;
+  p0.sentences = filled(p0).split(/(?<=[.!?])\s+/).map((en) => ({ en, zh: "譯文" }));
+  const root2 = AHS.IvyCloze.create();
+  document.body.appendChild(root2);
+  const tabs2 = root2.querySelectorAll(".ic-tab");
+  tabs2[0].click();
+  const c = root2.querySelector(".ic-passage");
+  const tr = c.querySelector(".ic-trans");
+  check("翻譯：作答前不顯示", !!tr && tr.hidden);
+  p0.blanks.forEach((b, i) => {
+    [...c.querySelectorAll(".ic-q")[i].querySelectorAll(".ic-opt")][0].click();
+  });
+  c.querySelector(".ic-btn--primary").click();
+  check("翻譯：對答案後顯示，逐句英中對照", !tr.hidden && tr.querySelectorAll(".ic-trans__en").length === p0.sentences.length &&
+    tr.querySelectorAll(".ic-trans__zh").length === p0.sentences.length);
+  c.querySelectorAll(".ic-btn")[1].click();
+  check("翻譯：重新作答後再度隱藏", root2.querySelector(".ic-passage .ic-trans").hidden);
+  p0.sentences = saved;
+  if (saved === undefined) { delete p0.sentences; }
+  document.body.removeChild(root2);
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
