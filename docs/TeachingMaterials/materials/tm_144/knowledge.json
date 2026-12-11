@@ -1,0 +1,36 @@
+{
+  "materialId": "tm_144",
+  "knowledgePoints": [
+    {
+      "name": "一、平面法向量與點法式",
+      "source": "question",
+      "refCount": 12
+    },
+    {
+      "name": "三、垂直平分面與垂線",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "二、三點求平面與截距式",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "五、點到平面的距離",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "六、綜合應用",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "四、兩平面夾角",
+      "source": "question",
+      "refCount": 8
+    }
+  ],
+  "generatedAt": "2026-12-11T08:46:06.285Z"
+}
