@@ -351,10 +351,11 @@
   display: flex;
   max-width: 640px;
   margin: 0 auto;
+  overflow-x: auto; /* 2026-12-10：超過 5 格時可左右滑動 */
 }
 
 .bottom-nav__item {
-  flex: 1 1 0;
+  flex: 1 0 64px;
   min-height: 64px;
   border: 0;
   background: transparent;

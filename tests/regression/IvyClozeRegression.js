@@ -34,7 +34,7 @@ console.log("IvyCloze Regression — 常春藤克漏字");
 
 console.log("\n[1] 資料");
 {
-  check("至少 7 天（11/1～11/4、12/7～12/9）", D.days.length >= 7);
+  check("至少 9 天（11/1～11/4、12/7～12/11）", D.days.length >= 9);
   check("日期 id 不重複且遞增", new Set(D.days.map((d) => d.id)).size === D.days.length &&
     D.days.every((d, i) => i === 0 || d.id > D.days[i - 1].id));
   const tokens = (s) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
@@ -73,6 +73,7 @@ console.log("\n[2] 頁面");
   const icons = fs.readFileSync(path.join(REPO, "js/core/Icons.js"), "utf8");
   check("AppConfig nav、AppShell ROUTES、Icons 都有 ivycloze",
     /id: "ivycloze", label: "常春藤英文", icon: "ivycloze"/.test(cfg) && /ivycloze: "ivy-cloze\.html"/.test(shell) && /ivycloze: '/.test(icons));
+  check("手機底部導覽也有 ivycloze、monthexam、examarchive（側欄在 ≤1024px 隱藏）", ["ivycloze", "monthexam", "examarchive"].every((id) => cfg.slice(cfg.indexOf("bottomItems:")).split("]")[0].indexOf('id: "' + id + '"') !== -1));
 }
 
 console.log("\n[3] 元件");
