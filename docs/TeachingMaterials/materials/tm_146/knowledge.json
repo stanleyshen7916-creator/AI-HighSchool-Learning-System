@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_146",
+  "knowledgePoints": [
+    {
+      "name": "一、條件機率",
+      "source": "question",
+      "refCount": 13
+    },
+    {
+      "name": "三、綜合應用",
+      "source": "question",
+      "refCount": 21
+    },
+    {
+      "name": "二、獨立事件",
+      "source": "question",
+      "refCount": 19
+    }
+  ],
+  "generatedAt": "2026-12-11T09:37:01.304Z"
+}
