@@ -109607,9 +109607,9 @@ AHS.TeachingMaterialData = [
           "隋煬帝之幸江都也",
           "今日多幸遇一妹",
           "寵幸",
-          "希望"
+          "幸勿推辭"
         ],
-        "answer": "希望",
+        "answer": "幸勿推辭",
         "explanation": "此處「幸」為希望；與「幸江都」（親臨）、「多幸」（幸運）不同。（注釋）",
         "questionSource": "AI_GENERATED",
         "origin": "AI",
