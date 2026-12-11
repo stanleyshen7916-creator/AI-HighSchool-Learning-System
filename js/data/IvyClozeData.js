@@ -7,6 +7,7 @@
    資料規則（tests/regression/IvyClozeRegression.js 會檢查）：
    - words／phrases 的每一項都要至少出現在一個空格的 target（確保每個單字都考到）；
    - passage.text 內的 {n} 與 blanks 的 no 一一對應；
+   - passage.sentences（選填）：逐句英中對照 [{en, zh}]，en 為填入正解後的完整句，逐句以空格接回須等於填入正解的 text；對答案後顯示；
    - 每個空格有四個不重複的選項，answer 必須是其中之一，且附中文解析 why；
    - 一個空格只能有一個合理答案：干擾項要在詞性、語意或搭配上明確不符。 */
 window.AHS = window.AHS || {};
@@ -40,6 +41,16 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-01-p1",
           title: "The Treasure of Captain Reed",
+          sentences: [
+            { en: "Captain Reed is a legendary pirate.", zh: "里德船長是一位傳奇海盜。" },
+            { en: "He was so famous that people have sung songs and written books about his adventures for three hundred years.", zh: "他名氣大到三百年來人們一直為他的冒險唱歌、寫書。" },
+            { en: "According to the stories, he gathered great riches from ships all over the world and hid them on a faraway island.", zh: "根據這些故事，他從世界各地的船隻搜刮了大量財富，並把它們藏在一座遙遠的島上。" },
+            { en: "Many people have tried to find them.", zh: "許多人都試著找出這些寶藏。" },
+            { en: "Last year, a team of scientists went on an expedition to the South Pacific.", zh: "去年，一支科學家團隊前往南太平洋探險。" },
+            { en: "The voyage took them almost two months, and they faced storms and strong winds on the way.", zh: "這趟航行花了他們將近兩個月，途中還遇上暴風雨和強風。" },
+            { en: "In the end, they did not find any gold.", zh: "最後，他們沒有找到任何黃金。" },
+            { en: "However, many people believe that the real story of Captain Reed will finally come to light.", zh: "然而，許多人相信里德船長的真實故事終將真相大白。" }
+          ],
           text: "Captain Reed is a {1} pirate. He was so famous that people have sung songs and written books about his adventures for three hundred years. According to the stories, he gathered great {2} from ships all over the world and hid them on a faraway island. Many people have tried to find them. Last year, a team of scientists went on an {3} to the South Pacific. The {4} took them almost two months, and they faced storms and strong winds on the way. In the end, they did not find any gold. However, many people believe that the real story of Captain Reed will finally {5}.",
           blanks: [
             { no: 1, target: "legendary", options: ["talented", "legendary", "kingdom", "voyage"], answer: "legendary",
@@ -57,6 +68,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-01-p2",
           title: "Mia and the Queen",
+          sentences: [
+            { en: "Once upon a time, a small kingdom lay between two tall mountains.", zh: "從前從前，有一個小王國位在兩座高山之間。" },
+            { en: "The forest around it is home to many rare birds.", zh: "王國周圍的森林是許多珍稀鳥類的家。" },
+            { en: "In the castle lived a talented young girl named Mia; everyone said she had a gift for music, painting, and poetry.", zh: "城堡裡住著一位名叫米亞、很有才華的年輕女孩；大家都說她在音樂、繪畫和詩歌方面很有天分。" },
+            { en: "One day, the queen chose Mia as her assistant because she was so clever.", zh: "有一天，王后因為米亞非常聰明，選她當自己的助手。" },
+            { en: "The queen gave her a secret mission: to carry a letter to the king of a faraway land.", zh: "王后交給她一項祕密任務：把一封信送去給遠方國度的國王。" }
+          ],
           text: "Once upon a time, a small {1} lay between two tall mountains. The forest around it {2} many rare birds. In the castle lived a {3} young girl named Mia; everyone said she had a gift for music, painting, and poetry. One day, the queen chose Mia as her {4} because she was so clever. The queen gave her a secret {5}: to carry a letter to the king of a faraway land.",
           blanks: [
             { no: 1, target: "kingdom", options: ["kingdom", "voyage", "mission", "claim"], answer: "kingdom",
@@ -74,6 +92,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-01-p3",
           title: "Are Online Games Really Bad?",
+          sentences: [
+            { en: "Many parents claim that online games do great harm to teenagers' eyes and grades.", zh: "許多家長聲稱線上遊戲對青少年的眼睛和成績有很大的傷害。" },
+            { en: "However, a recent study found that this is not always true.", zh: "然而，最近一項研究發現，事情並不總是如此。" },
+            { en: "Some games ask players to solve puzzles, so they give teens an opportunity to practice thinking skills.", zh: "有些遊戲要玩家解謎，所以它們給了青少年練習思考能力的機會。" },
+            { en: "In one game, players must open a mysterious door in an old castle; no one knows what is behind it until all the clues are put together.", zh: "在某款遊戲中，玩家必須打開古堡裡一扇神祕的門；在所有線索拼湊起來之前，沒有人知道門後有什麼。" },
+            { en: "Taiwan is home to many young game designers who hope to create such games.", zh: "臺灣有許多年輕的遊戲設計師，希望能創作出這樣的遊戲。" }
+          ],
           text: "Many parents {1} that online games do great {2} to teenagers' eyes and grades. However, a recent study found that this is not always true. Some games ask players to solve puzzles, so they give teens an {3} to practice thinking skills. In one game, players must open a {4} door in an old castle; no one knows what is behind it until all the clues are put together. Taiwan {5} many young game designers who hope to create such games.",
           blanks: [
             { no: 1, target: "claim", options: ["claim", "harm", "assistant", "expedition"], answer: "claim",
@@ -119,6 +144,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-02-p1",
           title: "The Emperor's Army",
+          sentences: [
+            { en: "Two thousand years ago, a powerful emperor ruled a huge land.", zh: "兩千年前，一位強大的皇帝統治著一片廣大的土地。" },
+            { en: "His army was famous across the region, and under his command the soldiers won great victory in many battles.", zh: "他的軍隊在整個地區赫赫有名，士兵們在他的指揮下，在許多戰役中贏得了重大勝利。" },
+            { en: "When enemies tried to defeat him, he led his troops into battle himself.", zh: "當敵人想打敗他時，他親自率領部隊上戰場。" },
+            { en: "Once, a rival general tried to force the people of a small town to join his army, but the townspeople refused.", zh: "有一次，一位敵對的將軍想強迫一座小鎮的居民加入他的軍隊，但鎮民們拒絕了。" },
+            { en: "The emperor built his main base on a hill, where his soldiers could see the enemy coming from far away.", zh: "皇帝把主要基地建在山丘上，他的士兵在那裡可以看見敵人從遠方而來。" }
+          ],
           text: "Two thousand years ago, a powerful {1} ruled a huge land. His army was famous across the region, and under his command the soldiers won great {2} in many battles. When enemies tried to {3} him, he led his troops into battle himself. Once, a rival general tried to {4} the people of a small town to join his army, but the townspeople refused. The emperor built his main {5} on a hill, where his soldiers could see the enemy coming from far away.",
           blanks: [
             { no: 1, target: "emperor", options: ["emperor", "fantasy", "mystery", "fortune"], answer: "emperor",
@@ -136,6 +168,14 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-02-p2",
           title: "Flags and Colors",
+          sentences: [
+            { en: "Flags come in various shapes and colors.", zh: "旗子有各式各樣的形狀和顏色。" },
+            { en: "On many national flags, each color represents a different idea.", zh: "在許多國旗上，每一種顏色都代表不同的意涵。" },
+            { en: "For example, red may stand for bravery, and white for peace.", zh: "例如，紅色可能代表勇敢，白色代表和平。" },
+            { en: "In size, flags vary between tiny paper ones and giant ones hung in stadiums.", zh: "在尺寸上，旗子從小小的紙旗到掛在體育場裡的巨型旗子都有。" },
+            { en: "Many modern flag designs are based on old signs of royal families.", zh: "許多現代旗幟的設計是以古代王室的標誌為基礎。" },
+            { en: "In ancient times, soldiers raised flags to inspire tired friends to keep fighting.", zh: "在古代，士兵們舉起旗子，激勵疲憊的同伴繼續作戰。" }
+          ],
           text: "Flags come in {1} shapes and colors. On many national flags, each color {2} a different idea. For example, red may stand for bravery, and white for peace. In size, flags {3} tiny paper ones and giant ones hung in stadiums. Many modern flag designs {4} old signs of royal families. In ancient times, soldiers raised flags to {5} tired friends to keep fighting.",
           blanks: [
             { no: 1, target: "various", options: ["various", "vary", "represent", "victory"], answer: "various",
@@ -153,6 +193,15 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-02-p3",
           title: "The Missing Pages",
+          sentences: [
+            { en: "Mia loves reading fantasy novels full of dragons, elves, and magic.", zh: "米亞喜歡讀充滿龍、精靈和魔法的奇幻小說。" },
+            { en: "Last week, she borrowed a book that was based on a true story from the library.", zh: "上週，她從圖書館借了一本根據真實故事改編的書。" },
+            { en: "Strangely, the final pages were missing, and the librarian had no explanation for it.", zh: "奇怪的是，最後幾頁不見了，圖書館員也無法解釋原因。" },
+            { en: "It became a mystery that Mia wanted to solve.", zh: "這成了米亞想解開的謎團。" },
+            { en: "By good fortune, she found the missing pages in an old box.", zh: "幸運的是，她在一個舊箱子裡找到了遺失的書頁。" },
+            { en: "The pages were complete and in good condition.", zh: "那些書頁完整無缺，保存狀況良好。" },
+            { en: "Furthermore, they revealed a secret that nobody expected.", zh: "此外，它們還揭露了一個沒有人料想得到的祕密。" }
+          ],
           text: "Mia loves reading {1} novels full of dragons, elves, and magic. Last week, she borrowed a book that was {2} on a true story from the library. Strangely, the final pages were missing, and the librarian had no {3} for it. It became a {4} that Mia wanted to solve. By good {5}, she found the missing pages in an old box. The pages were complete and in good condition. {6}, they revealed a secret that nobody expected.",
           blanks: [
             { no: 1, target: "fantasy", options: ["fantasy", "victory", "emperor", "explanation"], answer: "fantasy",
@@ -193,6 +242,14 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-03-p1",
           title: "Staying Calm Under Pressure",
+          sentences: [
+            { en: "Exams can make anyone nervous.", zh: "考試會讓任何人緊張。" },
+            { en: "Doctors say that deep breathing can calm your body and help you feel relaxed.", zh: "醫生說，深呼吸可以讓身體平靜下來，幫助你感到放鬆。" },
+            { en: "Stress is not only a physical problem but also a mental one, because it changes how we think and feel.", zh: "壓力不只是身體上的問題，也是心理上的問題，因為它會改變我們的想法和感受。" },
+            { en: "A student who faces constant pressure from school and parents every day may find it hard to sleep.", zh: "每天不斷面對來自學校和父母壓力的學生，可能會覺得很難入睡。" },
+            { en: "Busy schedules leave little room for rest, so their energy runs out quickly.", zh: "忙碌的行程幾乎沒有休息的空間，所以他們的精力很快就耗盡了。" },
+            { en: "Writing worries on paper can help people release their stress.", zh: "把煩惱寫在紙上，可以幫助人們釋放壓力。" }
+          ],
           text: "Exams can make anyone nervous. Doctors say that deep breathing can {1} your body and help you feel relaxed. Stress is not only a physical problem but also a {2} one, because it changes how we think and feel. A student who faces {3} pressure from school and parents every day may find it hard to sleep. Busy schedules {4} rest, so their energy runs out quickly. Writing worries on paper can help people {5} their stress.",
           blanks: [
             { no: 1, target: "calm", options: ["calm", "demand", "flow", "theory"], answer: "calm",
@@ -210,6 +267,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-03-p2",
           title: "A Writer's Secret",
+          sentences: [
+            { en: "Many people think that great stories come from a sudden flash of inspiration.", zh: "許多人認為，精彩的故事來自突然閃現的靈感。" },
+            { en: "Some writers, however, believe in a different theory: good ideas come from hard work, not luck.", zh: "然而，有些作家相信另一種理論：好點子來自努力，而不是運氣。" },
+            { en: "Author Jenny Lin says that new ideas flow into her mind when she walks near the river each morning.", zh: "作家林珍妮說，每天早上她在河邊散步時，新點子就會湧入她的腦海。" },
+            { en: "Her creativity is so great that she wrote five books in three years.", zh: "她的創造力非常驚人，三年內寫了五本書。" },
+            { en: "Her publisher will release her new book next spring, and her fans demand more stories from her.", zh: "她的出版社明年春天將發行她的新書，而她的書迷要求她寫更多故事。" }
+          ],
           text: "Many people think that great stories come from a sudden flash of {1}. Some writers, however, believe in a different {2}: good ideas come from hard work, not luck. Author Jenny Lin says that new ideas {3} into her mind when she walks near the river each morning. Her {4} is so great that she wrote five books in three years. Her publisher will {5} her new book next spring, and her fans {6} more stories from her.",
           blanks: [
             { no: 1, target: "inspiration", options: ["inspiration", "theory", "demand", "release"], answer: "inspiration",
@@ -254,6 +318,13 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-04-p1",
           title: "Take a Break",
+          sentences: [
+            { en: "Office workers sit at their desks for hours, so short breaks are important.", zh: "上班族一坐在辦公桌前就是好幾個小時，所以短暫的休息很重要。" },
+            { en: "After lunch, many people take a walk in the park to clear their minds.", zh: "午餐後，許多人會到公園散步，讓頭腦清醒一下。" },
+            { en: "Simple stretching, such as touching your toes, can ease the pain in your back.", zh: "簡單的伸展，例如用手碰腳趾，可以減輕背部的疼痛。" },
+            { en: "Some companies even offer yoga classes to help workers relax.", zh: "有些公司甚至提供瑜伽課，幫助員工放鬆。" },
+            { en: "Workers who join them often benefit from better sleep and fewer headaches.", zh: "參加的員工常常因此受益，睡得更好，頭痛也變少了。" }
+          ],
           text: "Office workers sit at their desks for hours, so short breaks are important. After lunch, many people {1} in the park to clear their minds. Simple {2}, such as touching your toes, can {3} the pain in your back. Some companies even offer {4} classes to help workers relax. Workers who join them often {5} from better sleep and fewer headaches.",
           blanks: [
             { no: 1, target: "take a walk", options: ["take a walk", "do the trick", "leave little room", "come to light"], answer: "take a walk",
@@ -271,6 +342,14 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-04-p2",
           title: "The Water Garden",
+          sentences: [
+            { en: "In the middle of the city park stands a beautiful fountain, where water jumps high into the air.", zh: "市立公園的中央有一座美麗的噴泉，水柱高高地噴向空中。" },
+            { en: "Children love to run around it on hot days.", zh: "天氣炎熱時，孩子們喜歡繞著它跑。" },
+            { en: "Next to the park is an aquarium where visitors can watch sea turtles and colorful fish.", zh: "公園旁邊有一座水族館，遊客可以在那裡觀賞海龜和色彩繽紛的魚。" },
+            { en: "Visitors do not need any special equipment; they only need comfortable shoes.", zh: "遊客不需要任何特別的裝備；只需要一雙舒服的鞋子。" },
+            { en: "They leave feeling calm and happy, with a deep sense of peace.", zh: "他們離開時感到平靜又快樂，心中充滿深深的安寧。" },
+            { en: "Many people say the place helps them forget the tension of work.", zh: "許多人說這個地方幫助他們忘記工作的緊張。" }
+          ],
           text: "In the middle of the city park stands a beautiful {1}, where water jumps high into the air. Children love to run around it on hot days. Next to the park is an {2} where visitors can watch sea turtles and colorful fish. Visitors do not need any special {3}; they only need comfortable shoes. They leave feeling calm and happy, with a deep sense of {4}. Many people say the place helps them forget the {5} of work.",
           blanks: [
             { no: 1, target: "fountain", options: ["fountain", "aquarium", "option", "yoga"], answer: "fountain",
@@ -288,6 +367,16 @@ AHS.IvyClozeData = {
         {
           id: "2026-11-04-p3",
           title: "Tom Gets Fit",
+          sentences: [
+            { en: "Tom wants to get fit, but he does not know which sport to try.", zh: "湯姆想要變健康，但他不知道該嘗試哪一種運動。" },
+            { en: "His mom gave him three options: swimming, running, or cycling.", zh: "他媽媽給了他三個選擇：游泳、跑步或騎腳踏車。" },
+            { en: "Tom asked his coach how to achieve his goal of losing five kilos.", zh: "湯姆問教練要怎麼達成減重五公斤的目標。" },
+            { en: "He felt a little tension before the first practice because he was afraid of failing.", zh: "第一次練習前他有點緊張，因為他害怕失敗。" },
+            { en: "The coach said, \"Just try your best.\"", zh: "教練說：「盡力就好。」" },
+            { en: "Those simple words did the trick, and Tom soon felt more relaxed.", zh: "這句簡單的話果然奏效，湯姆很快就覺得輕鬆多了。" },
+            { en: "The coach's kind voice also eased his worry.", zh: "教練親切的聲音也減輕了他的擔憂。" },
+            { en: "A month later, he had lost two kilos and felt proud of himself.", zh: "一個月後，他已經減了兩公斤，並為自己感到驕傲。" }
+          ],
           text: "Tom wants to get fit, but he does not know which sport to try. His mom gave him three {1}: swimming, running, or cycling. Tom asked his coach how to {2} his goal of losing five kilos. He felt a little {3} before the first practice because he was afraid of failing. The coach said, \"Just try your best.\" Those simple words {4}, and Tom soon felt more relaxed. The coach's kind voice also {5} his worry. A month later, he had lost two kilos and felt proud of himself.",
           blanks: [
             { no: 1, target: "option", options: ["options", "fountains", "tension", "equipment"], answer: "options",
