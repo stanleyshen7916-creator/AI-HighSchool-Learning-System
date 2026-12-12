@@ -45,6 +45,12 @@
 .xa-expl { border-top: 1px dashed var(--line-strong); padding-top: 8px; }
 .xa-expl summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); }
 .xa-expl__body { margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg); font-size: 14px; }
+.xa-expl__body .xa-text { white-space: pre-line; }
+.xa-hit { margin: 8px 0 0; font-weight: 700; line-height: 1.8; }
+.xa-similar__list { margin: 0; padding-left: 18px; line-height: 1.7; overflow-wrap: anywhere; }
+.xa-level { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--surface, #fff); }
+.xa-level--A { color: #18794e; }
+.xa-level--C { color: #b42318; }
 .xa-answer { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .xa-basis { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: var(--radius-pill); }
 .xa-basis--ok { background: #e7f6ec; color: #18794e; }

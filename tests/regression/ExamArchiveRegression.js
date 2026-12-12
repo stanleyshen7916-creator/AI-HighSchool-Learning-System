@@ -97,6 +97,13 @@ console.log("\n[3] 元件");
   check("地科第二次段考：共用題組文本與附圖都顯示", root.querySelectorAll(".xa-q--passage").length >= 6 && root.querySelectorAll(".xa-figure img").length >= 10);
   m2tabs[2].click();
   check("待補科目顯示「答案與解析整理中」，沒有解析區", root.querySelectorAll(".xa-pending").length === 27 && root.querySelectorAll(".xa-expl").length === 0);
+  /* 複習重點：注入一筆物理第 1 題的資料 */
+  window.AHS.ExamReviewData = { "115-1-m2": { physics: { "01": { answer: "(A)", basis: "推論", calc: true, explanation: "步驟一\n步驟二", page: "課本 p.85", level: "B", similar: [{ id: "tm_101_q1", kp: "向量的加減法", text: "範例題" }] } } } };
+  m2tabs[5].click();
+  const physics = root.textContent;
+  check("複習重點顯示詳解、課本頁碼、測驗中心同型題", /計算詳解/.test(physics) && /課本：課本 p\.85/.test(physics) && /同考點、多一層變化/.test(physics) && /【向量的加減法】範例題/.test(physics));
+  check("本科顯示命中統計", /測驗中心命中（1 題）/.test(physics));
+  check("沒整理到的題目仍顯示整理中", root.querySelectorAll(".xa-pending").length === 19);
   examTabs[1].click();
   const tabs = root.querySelectorAll(".xa-tab");
   check("第一次段考：六個科目分頁", tabs.length === 6);
