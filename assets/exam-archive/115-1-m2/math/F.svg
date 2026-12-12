@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="280" viewBox="0 0 150 140">
+<rect width="150" height="140" fill="#fff"/>
+<g stroke="#222" stroke-width="1.5" fill="none">
+<path d="M37 20 L18 120 L110 118 L129 86 L37 20 L110 118"/>
+<path d="M37 20 L37 87 L129 86 M37 87 L18 120 M37 87 L110 118" stroke-dasharray="5 3"/>
+<path d="M52 39 Q57 37 58 34" stroke-width="1"/>
+</g>
+<g font-family="Times New Roman,serif" font-style="italic" font-size="13" fill="#222">
+<text x="33" y="15">P</text><text x="41" y="83">B</text><text x="133" y="90">A</text><text x="8" y="132">C</text><text x="112" y="131">D</text><text x="65" y="55">θ</text>
+</g>
+</svg>
