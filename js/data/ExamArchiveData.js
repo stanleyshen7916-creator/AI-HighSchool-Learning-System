@@ -7,7 +7,8 @@
    每題欄位：no、type（single／multi／fill／essay）、stem、passageRef（共用文本，
    見該科 passages）、options、figure、table、answer、basis（確認＝原卷紅筆或可直接
    驗證；推論＝無官方解答，由解題推得）、confidence（"low"＝需人工確認）、
-   explanation、topic、lessonRef（"<圖解教材 lessonId>#<卡片 id>" 或 "gap:<缺口 id>"）。 */
+   explanation、topic、lessonRef（"<圖解教材 lessonId>#<卡片 id>" 或 "gap:<缺口 id>"）。
+   科目標 pending:true 表示只上了題目：這些題目沒有答案、解析與考點欄位。 */
 window.AHS = window.AHS || {};
 AHS.ExamArchiveData = {
   /* 新的考試放前面，月考資料頁預設顯示第一筆。 */
@@ -16,7 +17,7 @@ AHS.ExamArchiveData = {
       id: "115-1-m2",
       title: "115 學年度第一學期 高二第二次段考",
       school: "長榮中學",
-      note: "2026-12-02 考試當天拍攝的考卷，目前收化學（高二獨招）、地球科學兩科；其他科還沒有考卷。題目逐字照錄，附圖為裁切自考卷的單題附圖。沒有官方解答卷，答案由解題推得，標【推論】；圖看不清楚、或要靠圖判斷方位的題目標「信心較低，需向老師確認」。考卷上的手寫字跡一律不採用。"
+      note: "考試當天拍攝的考卷，九科都已上架。沒有官方解答卷，答案由解題推得，標【推論】；圖看不清楚、或要靠圖判斷方位的題目標「信心較低，需向老師確認」。每題展開可看答案與解析；整理過的科目另有課本頁碼與測驗中心同型題，尚未整理的題目標「整理中」。題目逐字照錄，附圖為裁切或重繪的單題附圖；考卷上的手寫字跡一律不採用。"
     },
     {
       id: "115-1-m1",
