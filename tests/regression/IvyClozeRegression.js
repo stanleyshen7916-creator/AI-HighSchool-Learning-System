@@ -34,7 +34,7 @@ console.log("IvyCloze Regression — 常春藤克漏字");
 
 console.log("\n[1] 資料");
 {
-  check("至少 9 天（11/1～11/4、12/7～12/11）", D.days.length >= 9);
+  check("至少 14 天（11/1～11/4、12/7～12/11、12/14～12/18）", D.days.length >= 14);
   check("日期 id 不重複且遞增", new Set(D.days.map((d) => d.id)).size === D.days.length &&
     D.days.every((d, i) => i === 0 || d.id > D.days[i - 1].id));
   const tokens = (s) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
