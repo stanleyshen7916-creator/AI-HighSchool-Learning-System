@@ -26,8 +26,8 @@ test("月考資料：六科題目、附圖與解析", async ({ page }) => {
   await expect(examTabs).toHaveCount(2);
   await expect(page.locator(".sidebar__item.is-active")).toContainText("月考資料");
 
-  /* 考試選單最新在前：第二次段考 2 科（預設），第一次段考 6 科 */
-  const subjectCounts = [2, 6];
+  /* 考試選單最新在前：第二次段考 9 科（預設），第一次段考 6 科 */
+  const subjectCounts = [9, 6];
   for (let k = 0; k < subjectCounts.length; k++) {
     if (k > 0) { await examTabs.nth(k).click(); }
     await expect(examTabs.nth(k)).toHaveAttribute("aria-selected", "true");

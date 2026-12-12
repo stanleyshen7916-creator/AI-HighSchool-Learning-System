@@ -64,6 +64,8 @@ AHS.ExamArchive = (function () {
   }
 
   function explain(q) {
+    /* 題目先上架、答案之後補：不顯示空的解析區，也不猜答案 */
+    if (!q.answer) { return el("p", { class: "xa-note xa-pending", text: "答案與解析整理中" }); }
     var tag = q.basis === "確認" ? "【確認】" : "【推論】";
     return el("details", { class: "xa-expl" }, [
       el("summary", { text: "看答案與解析" }),
