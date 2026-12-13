@@ -63,24 +63,65 @@ AHS.ExamArchive = (function () {
     ]);
   }
 
-  function explain(q) {
-    var tag = q.basis === "確認" ? "【確認】" : "【推論】";
+  var LEVEL = {
+    A: "有同型題",
+    B: "同考點、多一層變化",
+    C: "測驗中心沒出過"
+  };
+
+  /* 複習重點（AHS.ExamReviewData，由 scripts/maintenance/BuildExamReview.js 產生） */
+  function reviewOf(s) {
+    return (((AHS.ExamReviewData || {})[s.examId]) || {})[s.id] || {};
+  }
+
+  function similarBlock(r) {
+    if (!r.level) { return null; }
+    return el("div", { class: "xa-similar" }, [
+      el("p", { class: "xa-topic" }, ["測驗中心：", el("strong", { class: "xa-level xa-level--" + r.level, text: LEVEL[r.level] })]),
+      r.similar && r.similar.length ? el("ul", { class: "xa-similar__list" }, r.similar.map(function (x) {
+        return el("li", { text: (x.kp ? "【" + x.kp + "】" : "") + x.text });
+      })) : null
+    ]);
+  }
+
+  function explain(q, r) {
+    var answer = q.answer || r.answer;
+    /* 題目先上架、答案之後補：不顯示空的解析區，也不猜答案 */
+    if (!answer) { return el("p", { class: "xa-note xa-pending", text: "答案與解析整理中" }); }
+    var basis = q.basis || r.basis;
+    var tag = basis === "確認" ? "【確認】" : "【推論】";
+    var explanation = r.calc && r.explanation ? r.explanation : (q.explanation || r.explanation);
+    var topic = q.topic || r.topic;
     return el("details", { class: "xa-expl" }, [
       el("summary", { text: "看答案與解析" }),
       el("div", { class: "xa-expl__body" }, [
         el("p", { class: "xa-answer" }, [
-          el("strong", { text: "答案：" + q.answer }),
-          el("span", { class: "xa-basis xa-basis--" + (q.basis === "確認" ? "ok" : "infer"), text: tag }),
-          q.confidence === "low" ? el("span", { class: "xa-basis xa-basis--low", text: "信心較低，需向老師確認" }) : null
+          el("strong", { text: "答案：" + answer }),
+          el("span", { class: "xa-basis xa-basis--" + (basis === "確認" ? "ok" : "infer"), text: tag }),
+          (q.confidence || r.confidence) === "low" ? el("span", { class: "xa-basis xa-basis--low", text: "信心較低，需向老師確認" }) : null
         ]),
-        el("p", { class: "xa-text", text: q.explanation }),
-        el("p", { class: "xa-topic", text: "考點：" + q.topic }),
-        lessonLink(q.lessonRef)
+        r.calc ? el("p", { class: "xa-topic", text: "計算詳解" }) : null,
+        explanation ? el("p", { class: "xa-text", text: explanation }) : null,
+        topic ? el("p", { class: "xa-topic", text: "考點：" + topic }) : null,
+        r.page ? el("p", { class: "xa-topic xa-page", text: "課本：" + r.page }) : null,
+        q.lessonRef ? lessonLink(q.lessonRef) : null,
+        similarBlock(r)
       ])
     ]);
   }
 
-  function question(q) {
+  /* 本科命中統計：只有整理過複習重點的科目才顯示 */
+  function hitSummary(review) {
+    var keys = Object.keys(review);
+    if (!keys.length) { return null; }
+    var count = { A: 0, B: 0, C: 0 };
+    keys.forEach(function (k) { if (review[k].level) { count[review[k].level] += 1; } });
+    return el("p", { class: "xa-hit", text: "測驗中心命中（" + keys.length + " 題）：" + Object.keys(LEVEL).map(function (k) {
+      return LEVEL[k] + " " + count[k] + " 題";
+    }).join("、") });
+  }
+
+  function question(q, r) {
     return el("li", { class: "xa-q", id: "q-" + q.no }, [
       el("p", { class: "xa-q__head" }, [
         el("span", { class: "xa-q__no", text: q.no + "." }),
@@ -95,17 +136,23 @@ AHS.ExamArchive = (function () {
       note(q.tableNote),
       table(q.table2),
       q.options ? el("ul", { class: "xa-opts" }, q.options.map(function (o) { return el("li", { text: o }); })) : null,
-      explain(q)
+      explain(q, r)
     ]);
   }
 
+  var PENDING_NOTE = "答案與解析整理中，之後補上。";
+  var DONE_NOTE = "沒有官方解答卷，答案由解題推得，標【推論】。";
+
   function subjectView(s) {
     var shown = {};
+    var review = reviewOf(s);
+    var done = s.sections.every(function (sec) { return sec.questions.every(function (q) { return q.answer || (review[q.no] || {}).answer; }); });
     var body = [
       el("header", { class: "xa-paper card" }, [
         el("h2", { class: "xa-paper__title", text: s.title }),
         el("p", { class: "xa-paper__meta", text: [s.scope, s.credits].filter(Boolean).join("　") }),
-        s.notes.length ? el("ul", { class: "xa-paper__notes" }, s.notes.map(function (n) { return el("li", { text: n }); })) : null
+        s.notes.length ? el("ul", { class: "xa-paper__notes" }, s.notes.map(function (n) { return el("li", { text: done && n === PENDING_NOTE ? DONE_NOTE : n }); })) : null,
+        hitSummary(review)
       ])
     ];
     s.sections.forEach(function (sec) {
@@ -116,7 +163,7 @@ AHS.ExamArchive = (function () {
           shown[q.passageRef] = true;
           items.push(el("li", { class: "xa-q xa-q--passage" }, [passage(s.passages[q.passageRef])]));
         }
-        items.push(question(q));
+        items.push(question(q, review[q.no] || {}));
       });
       body.push(el("section", { class: "xa-section", "aria-label": sec.title }, [
         el("h3", { class: "xa-section__title", text: sec.title }),
