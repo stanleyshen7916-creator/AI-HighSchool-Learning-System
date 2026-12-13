@@ -1,0 +1,9 @@
+{
+  "materialId": "tm_123",
+  "related": [
+    {
+      "materialId": "tm_13",
+      "reason": "補充題庫：為 tm_13 擴充的 AI 練習題"
+    }
+  ]
+}

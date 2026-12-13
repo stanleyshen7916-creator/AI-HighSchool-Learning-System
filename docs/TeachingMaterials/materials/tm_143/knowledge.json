@@ -1,0 +1,36 @@
+{
+  "materialId": "tm_143",
+  "knowledgePoints": [
+    {
+      "name": "墨子思想與兼愛",
+      "source": "question",
+      "refCount": 16
+    },
+    {
+      "name": "字音字義",
+      "source": "question",
+      "refCount": 11
+    },
+    {
+      "name": "比較閱讀",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "猛狗社鼠",
+      "source": "both",
+      "refCount": 7
+    },
+    {
+      "name": "鄭人買履",
+      "source": "both",
+      "refCount": 4
+    },
+    {
+      "name": "韓非與法家",
+      "source": "question",
+      "refCount": 6
+    }
+  ],
+  "generatedAt": "2026-12-09T07:47:15.811Z"
+}

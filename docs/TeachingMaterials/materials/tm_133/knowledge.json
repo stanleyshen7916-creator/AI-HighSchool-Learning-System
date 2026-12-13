@@ -1,0 +1,66 @@
+{
+  "materialId": "tm_133",
+  "knowledgePoints": [
+    {
+      "name": "價格上限",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "價格上限的影響",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "價格下限",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "公平交易法",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "卡特爾",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "外部成本",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "外部成本對策",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "外部效益",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "最低工資",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "聯合行為",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "聯合行為要件",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "聯合行為規範",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.494Z"
+}

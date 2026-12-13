@@ -1,0 +1,106 @@
+{
+  "materialId": "tm_125",
+  "knowledgePoints": [
+    {
+      "name": "北極星",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "北極星仰角",
+      "source": "both",
+      "refCount": 5
+    },
+    {
+      "name": "周年運動",
+      "source": "both",
+      "refCount": 5
+    },
+    {
+      "name": "周日運動",
+      "source": "both",
+      "refCount": 4
+    },
+    {
+      "name": "周日運動（星跡）",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "哈伯定律",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "四季成因",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "大霹靂學說",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "天球",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "天球與黃道",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "太陽直射緯度",
+      "source": "both",
+      "refCount": 3
+    },
+    {
+      "name": "季節星座",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "宇宙學紅移",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "宇宙微波背景輻射",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "宇宙膨脹",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "恆星日與太陽日",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "恆星與行星的視運動",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "晝夜長短",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "正午太陽仰角",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "永晝與永夜",
+      "source": "question",
+      "refCount": 2
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.485Z"
+}

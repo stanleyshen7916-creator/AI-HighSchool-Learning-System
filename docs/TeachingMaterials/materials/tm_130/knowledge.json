@@ -1,0 +1,96 @@
+{
+  "materialId": "tm_130",
+  "knowledgePoints": [
+    {
+      "name": "光反應",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "光反應「充電」，固碳反應「做糖」",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "光反應電子傳遞",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "光合作用的發現",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "光合色素",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "光呼吸與C4植物",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "卡氏帶",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "固碳反應",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "壓力流假說",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "壓力流：糖從「供給部」流向「匯集部」",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "施肥過量",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "木質部運輸",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "根吸水：靠「裡面比外面濃」",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "根壓",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "根部橫向運輸",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "植物必需元素",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "氣孔開閉",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "葉子是綠色，因為「綠光沒被吃掉」",
+      "source": "question",
+      "refCount": 2
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.490Z"
+}

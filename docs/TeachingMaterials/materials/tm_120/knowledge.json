@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_120",
+  "knowledgePoints": [
+    {
+      "name": "4-2 種子的萌發與幼苗的生長",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "4-3 植物激素",
+      "source": "question",
+      "refCount": 18
+    },
+    {
+      "name": "4-4 植物體對環境刺激的反應",
+      "source": "question",
+      "refCount": 19
+    }
+  ],
+  "generatedAt": "2026-12-08T13:17:48.351Z"
+}

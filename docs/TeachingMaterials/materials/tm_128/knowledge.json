@@ -1,0 +1,46 @@
+{
+  "materialId": "tm_128",
+  "knowledgePoints": [
+    {
+      "name": "仰角 45° 最遠；互餘的兩個角一樣遠",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "切向與法向加速度",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "向量相加：x 加 x、y 加 y",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "平均速度與平均速率",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "斜向拋射",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "斜拋三公式：時間、最高、最遠",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "水平拋射",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "運動的獨立性",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.488Z"
+}

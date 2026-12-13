@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_135",
+  "knowledgePoints": [
+    {
+      "name": "全球化與多元文化",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "國際秩序的變局",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "大眾文化",
+      "source": "both",
+      "refCount": 5
+    },
+    {
+      "name": "現代性與現代文化",
+      "source": "question",
+      "refCount": 16
+    },
+    {
+      "name": "西方與反西方",
+      "source": "question",
+      "refCount": 12
+    }
+  ],
+  "generatedAt": "2026-12-08T14:35:01.418Z"
+}

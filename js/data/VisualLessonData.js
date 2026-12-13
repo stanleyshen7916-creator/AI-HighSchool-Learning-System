@@ -100,7 +100,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch3_PlaneMotion.html",
     title: "高二物理第3章 平面運動・圖解教材",
     subject: "物理",
-    materialIds: ["tm_101"],
+    materialIds: ["tm_101", "tm_128"],
     source: "長榮版物理第3章 平面運動（3-1 平面向量、3-2 平面運動的描述、3-3 水平拋射、3-4 斜向拋射），p.82～111",
     sections: [
       { id: "3-1", title: "3-1 平面向量" },
@@ -124,7 +124,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/PHY_H2_Ch4_Newton.html",
     title: "高二物理第4章 牛頓運動定律・圖解教材",
     subject: "物理",
-    materialIds: ["tm_102"],
+    materialIds: ["tm_102", "tm_129"],
     source: "長榮版物理第4章 牛頓運動定律（4-1 力的測量與性質、4-2 慣性與牛頓第一運動定律、4-3 牛頓第二運動定律、4-4 牛頓第三運動定律），p.114～165",
     sections: [
       { id: "4-1", title: "4-1 力的測量與性質" },
@@ -148,7 +148,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CHE_H2_Ch1_Stoichiometry.html",
     title: "第1章 化學計量與反應熱・圖解教材",
     subject: "化學",
-    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75"],
+    materialIds: ["tm_12", "tm_13", "tm_26", "tm_75", "tm_123"],
     source: "課本第9～52頁、講義 1-1、1-2、實驗活動1",
     sections: [
       { id: "1-0", title: "物質的特性與鑑定" },
@@ -220,7 +220,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/ESC_H2_EarthHistoryAstronomy.html",
     title: "地球的歷史與天文・圖解教材",
     subject: "地球科學",
-    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82"],
+    materialIds: ["tm_17", "tm_55", "tm_60", "tm_68", "tm_69", "tm_70", "tm_82", "tm_125"],
     source: "地球科學 主題 1～11（地球的歷史、恆星與宇宙、天球與四季）",
     sections: [
       { id: "1-2", title: "地球的起源與地質年代" },
@@ -308,7 +308,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/BIO_H2_Ch3_4.html",
     title: "高二生物第3章～4-1・圖解教材",
     subject: "生物",
-    materialIds: ["tm_106", "tm_107"],
+    materialIds: ["tm_106", "tm_107", "tm_130", "tm_131"],
     source: "長榮版生物第3章 植物體的物質吸收、合成與運輸（p.76～121）＋第4章 4-1 植物的生殖（p.122～134）",
     sections: [
       { id: "3-1", title: "3-1 水和礦物質的吸收與運輸" },
@@ -361,7 +361,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CIV_H2_Ch3_4_Market.html",
     title: "市場機能・政府管制與外部效果・圖解教材",
     subject: "公民與社會",
-    materialIds: ["tm_109", "tm_110"],
+    materialIds: ["tm_109", "tm_110", "tm_132", "tm_133"],
     source: "長榮版公民與社會 第3章 市場機能（p.56～81）、第4章 政府管制與外部效果（p.82～109）",
     sections: [
       { id: "3-1", title: "3-1 市場價格的決定" },
@@ -500,7 +500,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch3_Islam.html",
     title: "第3章 伊斯蘭與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_85"],
+    materialIds: ["tm_85", "tm_126"],
     source: "課本 第3章 伊斯蘭與世界（第1節 伊斯蘭文化的發展與擴張、第2節 伊斯蘭世界與西方的互動，p.72～93）",
     sections: [
       { id: "1", title: "伊斯蘭文化的發展與擴張" },
@@ -524,7 +524,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_Ch4_West.html",
     title: "第4章 西方與世界・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_86"],
+    materialIds: ["tm_86", "tm_127"],
     source: "課本 第4章 西方與世界（第1節 近代歐洲的擴張、第2節 兩次世界大戰、第3節 政治運動與反殖民運動興起，p.94～131）",
     sections: [
       { id: "1", title: "近代歐洲的擴張" },
@@ -549,7 +549,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/HIS_H2_EuropeEastAsia.html",
     title: "歐洲文化・自由與民主・東亞戰爭與冷戰・圖解教材",
     subject: "歷史",
-    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63"],
+    materialIds: ["tm_6", "tm_14", "tm_19", "tm_40", "tm_15", "tm_24", "tm_41", "tm_16", "tm_25", "tm_42", "tm_63", "tm_124"],
     source: "歷史 序篇、第1章 歐洲文化與基督教傳統、第2章 歐洲自由與民主的發展、第一課 東亞的戰爭與冷戰",
     sections: [
       { id: "1", title: "序篇與第1章 歐洲文化與基督教傳統" },
@@ -740,6 +740,1064 @@ AHS.VisualLessonData = [
       { id: "F7", section: "3", title: "積層製造：一層一層長出來", keywords: ["3D", "printing", "printed", "capable of", "enable", "make use of", "bionic", "prosthetic", "coral"] },
       { id: "F8", section: "4", title: "一字多義、搭配詞與同反義", keywords: ["award", "rough", "process", "vision", "comfort", "communicate", "aware", "run the risk", "burst", "cave in", "vanish", "temporary", "county"] },
       { id: "F9", section: "5", title: "段考文法：代名詞、介系詞與分詞構句", keywords: ["段考文法", "綜合測驗", "the other", "with + N + left", "despite", "not … until", "make + O + adj.", "keep + V-ing", "否定句 either"] },
+    ]
+  },
+    {
+      lessonId: "BIO_H2_Ch4_Growth",
+      href: "docs/TeachingMaterials/lessons/BIO_H2_Ch4_Growth.html",
+      title: "高二生物第4章（4-2～4-4）・圖解教材",
+      subject: "生物",
+      materialIds: ["tm_120"],
+      source: "長榮版生物第4章 4-2～4-4（p.135～165）",
+      sections: [
+        { id: "4-2", title: "4-2 種子的萌發與幼苗的生長" },
+        { id: "4-3", title: "4-3 植物激素" },
+        { id: "4-4", title: "4-4 植物體對環境刺激的反應" }
+      ],
+      cards: [
+        { id: "F1", section: "4-2", title: "種子萌發：便當放在哪裡", keywords: ["種子萌發過程","單子葉與雙子葉的萌發養分","影響萌發的外在因子","種子休眠原因","幼苗生長","玉米與菜豆","播得過深","對種子萌發的影響","果實中不萌發","寒帶植物的種子","下胚軸","玉米幼苗"] },
+        { id: "F2", section: "4-3", title: "生長素：頂芽說了算", keywords: ["植物激素特性","生長素作用機制","生長素濃度效應","頂芽優勢","生長素應用","人工合成生長素","植物激素的敘述","酸生長","生長素濃度","摘心","無子番茄","2,4-D"] },
+        { id: "F3", section: "4-3", title: "吉貝素：叫醒種子的鬧鐘", keywords: ["吉貝素發現","吉貝素與種子萌發","吉貝素與莖伸長","吉貝素應用","笨苗病","吉貝素"] },
+        { id: "F4", section: "4-3", title: "CK、離層酸、乙烯：看比例", keywords: ["激素拮抗作用","細胞分裂素","組織培養","離層酸","離層酸與休眠","乙烯","乙烯與離層","乙烯與果實成熟","側芽生長","切花","穗上即發芽","氣體狀態","葉片脫落","青香蕉","氣孔"] },
+        { id: "F5", section: "4-4", title: "向性和傾性：彎過去、合起來", keywords: ["向光性","向地性","平衡石","傾性運動","單側光","水平放置","含羞草"] },
+        { id: "F6", section: "4-4", title: "光敏素：最後一道光算數", keywords: ["光敏素與萌發","光敏素轉換","光敏素與幼苗發育","紅光","光敏素","黑暗中長出的幼苗"] },
+        { id: "F7", section: "4-4", title: "開花：數的是黑夜", keywords: ["臨界夜長","中斷黑暗期","光週期應用","開花素","光週期與春化","春化作用","每天給予14小時","菊花","光週期"] },
+        { id: "F8", section: "4-4", title: "逆境和防禦：植物不能逃", keywords: ["水分逆境","溫度逆境","物理與化學防禦","系統性防禦","茉莉酸","逆境","防禦","病原體","蛋白酶抑制物"] }
+      ]
+    },
+    {
+      "lessonId": "HIS_H2_Ch5_ColdWar",
+      "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch5_ColdWar.html",
+      "title": "高二歷史第5章・圖解教材",
+      "subject": "歷史",
+      "materialIds": [
+        "tm_134"
+      ],
+      "source": "長榮版歷史第5章（p.136～153）",
+      "sections": [
+        {
+          "id": "5-1",
+          "title": "5-1 冷戰的形成與衝突"
+        },
+        {
+          "id": "5-2",
+          "title": "5-2 冷戰的結束、統合與社會運動"
+        }
+      ],
+      "cards": [
+        {
+          "id": "F1",
+          "section": "5-1",
+          "title": "冷戰開場：歐洲被切成兩半",
+          "keywords": [
+            "冷戰局勢出現的標誌",
+            "鐵幕",
+            "附庸國",
+            "歐洲復興計畫",
+            "國旗設計",
+            "杜魯門主義",
+            "西柏林",
+            "柏林封鎖",
+            "兩個政權",
+            "北大西洋公約組織",
+            "華沙公約組織"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "5-1",
+          "title": "亞洲熱戰：韓戰和越戰",
+          "keywords": [
+            "構築反共防線",
+            "朝鮮半島",
+            "韓戰",
+            "鴨綠江",
+            "停戰協議",
+            "越南",
+            "越戰",
+            "骨牌效應",
+            "阮越清",
+            "所有戰爭都會打兩次"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "5-1",
+          "title": "古巴危機：差一點開打",
+          "keywords": [
+            "古巴",
+            "較和緩方式"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "5-1",
+          "title": "以阿衝突：一塊地、兩群人",
+          "keywords": [
+            "第 181 號決議",
+            "以色列自行宣布建國",
+            "封鎖以色列",
+            "No Gas",
+            "阿拉伯國家聯盟",
+            "加薩"
+          ]
+        },
+        {
+          "id": "F5",
+          "section": "5-2",
+          "title": "蘇聯倒下：冷戰結束",
+          "keywords": [
+            "蘇聯霸權受到挑戰",
+            "杜布切克",
+            "戈巴契夫",
+            "柏林圍牆",
+            "蘇聯解體",
+            "冷戰對各國社會"
+          ]
+        },
+        {
+          "id": "F6",
+          "section": "5-2",
+          "title": "第三世界與歐洲統合",
+          "keywords": [
+            "「第三世界」",
+            "不結盟運動",
+            "歐洲統合",
+            "歐洲煤鋼共同體",
+            "馬斯垂克",
+            "歐盟統合"
+          ]
+        },
+        {
+          "id": "F7",
+          "section": "5-2",
+          "title": "社會運動：權利越爭越多",
+          "keywords": [
+            "社會運動",
+            "權利不斷增加",
+            "金恩",
+            "女權運動"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "HIS_H2_Ch6_PostColdWar",
+      "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch6_PostColdWar.html",
+      "title": "高二歷史第6章・圖解教材",
+      "subject": "歷史",
+      "materialIds": [
+        "tm_135"
+      ],
+      "source": "長榮版歷史第6章（p.154～174）",
+      "sections": [
+        {
+          "id": "6-1",
+          "title": "6-1 現代文化與大眾文化"
+        },
+        {
+          "id": "6-2",
+          "title": "6-2 衝突、國際秩序與全球化"
+        }
+      ],
+      "cards": [
+        {
+          "id": "F1",
+          "section": "6-1",
+          "title": "現代性和現代主義",
+          "keywords": [
+            "古典、中古、現代",
+            "城市興起",
+            "「現代性」",
+            "現代主義",
+            "上帝已死"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "6-1",
+          "title": "看不懂的畫：流派對照",
+          "keywords": [
+            "看不懂",
+            "港口清晨",
+            "柏樹",
+            "多元視角",
+            "噴泉",
+            "菸斗",
+            "瑪麗蓮",
+            "超寫實主義"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "6-1",
+          "title": "文學與大眾文化",
+          "keywords": [
+            "甲蟲",
+            "老人與海",
+            "大眾文化",
+            "貓王",
+            "迪士尼"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "6-2",
+          "title": "伊斯蘭世界與西方",
+          "keywords": [
+            "鄂圖曼",
+            "阿拉伯民族",
+            "伊斯蘭復興運動",
+            "伊朗革命",
+            "大使館",
+            "何梅尼",
+            "兩伊戰爭",
+            "油價"
+          ]
+        },
+        {
+          "id": "F5",
+          "section": "6-2",
+          "title": "戰爭、反恐與新秩序",
+          "keywords": [
+            "波斯灣戰爭",
+            "科威特",
+            "九一一",
+            "伊拉克戰爭",
+            "蘇聯解體後",
+            "中、俄勢力",
+            "俄烏戰爭",
+            "克里米亞"
+          ]
+        },
+        {
+          "id": "F6",
+          "section": "6-2",
+          "title": "全球化的兩面",
+          "keywords": [
+            "「全球化」",
+            "加速全球化",
+            "手機的零件",
+            "非政府組織",
+            "全球化帶來"
+          ]
+        },
+        {
+          "id": "F7",
+          "section": "6-2",
+          "title": "在地化與多元文化",
+          "keywords": [
+            "威爾斯語",
+            "清真烤雞",
+            "反對全球化"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "ESC_H2_Unit4_Atmosphere",
+      "href": "docs/TeachingMaterials/lessons/ESC_H2_Unit4_Atmosphere.html",
+      "title": "高二地科單元4 大氣・圖解教材",
+      "subject": "地球科學",
+      "materialIds": [
+        "tm_136"
+      ],
+      "source": "長榮版地球科學單元4（p.104～119）",
+      "sections": [
+        {
+          "id": "主題15",
+          "title": "主題15 大氣的溫壓垂直結構"
+        },
+        {
+          "id": "主題16",
+          "title": "主題16 雲霧的產生"
+        },
+        {
+          "id": "主題17",
+          "title": "主題17 風向與風速"
+        }
+      ],
+      "cards": [
+        {
+          "id": "F1",
+          "section": "主題15",
+          "title": "空氣的成分和重量",
+          "keywords": [
+            "變動氣體",
+            "二氧化碳",
+            "氣懸膠體",
+            "百帕，相當於",
+            "氣壓隨高度遞減",
+            "大氣重量"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "主題15",
+          "title": "四層大氣：冷熱冷熱",
+          "keywords": [
+            "分層，由地面",
+            "探空氣球",
+            "對流層頂",
+            "平流層",
+            "中氣層",
+            "增溫層",
+            "氣溫最低",
+            "無線電",
+            "均勻層"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "主題16",
+          "title": "相對溼度和露點",
+          "keywords": [
+            "飽和水氣壓",
+            "相對溼度",
+            "露點",
+            "乾溼球",
+            "實際水氣壓",
+            "乾球溫度"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "主題16",
+          "title": "空氣上升就變冷：成雲",
+          "keywords": [
+            "缺少什麼",
+            "上升後溫度下降",
+            "未飽和空氣塊自地面上升",
+            "雲底",
+            "上升的主要方式",
+            "山頂",
+            "背風面",
+            "抬升",
+            "放出熱量"
+          ]
+        },
+        {
+          "id": "F5",
+          "section": "主題17",
+          "title": "推風的力、轉彎的力",
+          "keywords": [
+            "垂直運動",
+            "相鄰等壓線",
+            "氣壓梯度力的方向",
+            "科氏力最大",
+            "關於科氏力"
+          ]
+        },
+        {
+          "id": "F6",
+          "section": "主題17",
+          "title": "地轉風和地面風",
+          "keywords": [
+            "地轉風",
+            "近地面",
+            "海面與陸地",
+            "摩擦力如何",
+            "背對風"
+          ]
+        },
+        {
+          "id": "F7",
+          "section": "主題17",
+          "title": "高壓晴、低壓雨",
+          "keywords": [
+            "高壓中心附近",
+            "旋入"
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "ENG_H2_S3",
+      "href": "docs/TeachingMaterials/lessons/ENG_H2_S3.html",
+      "title": "高二英文 Lessons 7–9・圖解教材",
+      "subject": "英文",
+      "materialIds": [
+        "tm_137",
+        "tm_138",
+        "tm_139"
+      ],
+      "source": "長榮版英文 Lesson 7 Bodies Speak Louder Than Words、Lesson 8 Elephant Abuse、Lesson 9 Mazu Mania，p.162～229",
+      "sections": [
+        {
+          "id": "7",
+          "title": "Lesson 7 Bodies Speak Louder Than Words"
+        },
+        {
+          "id": "8",
+          "title": "Lesson 8 Elephant Abuse"
+        },
+        {
+          "id": "9",
+          "title": "Lesson 9 Mazu Mania"
+        }
+      ],
+      "cards": [
+        {
+          "id": "A1",
+          "section": "7",
+          "title": "核心單字：詞性與衍生字",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "A2",
+          "section": "7",
+          "title": "片語與句型：同位語子句、can't help",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "A3",
+          "section": "7",
+          "title": "閱讀：身體比嘴巴更誠實",
+          "keywords": [
+            "Bodies Speak Louder Than Words"
+          ]
+        },
+        {
+          "id": "A4",
+          "section": "7",
+          "title": "短文 Power Poses 與主要、次要細節",
+          "keywords": [
+            "Power Poses"
+          ]
+        },
+        {
+          "id": "B1",
+          "section": "8",
+          "title": "核心單字：易混字與動詞變化",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "B2",
+          "section": "8",
+          "title": "片語與句型：of which/whom、high time",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "B3",
+          "section": "8",
+          "title": "閱讀：大象觀光的黑暗面",
+          "keywords": [
+            "Elephant Abuse"
+          ]
+        },
+        {
+          "id": "B4",
+          "section": "8",
+          "title": "短文 Ivory 與作者目的 PIE",
+          "keywords": [
+            "Ivory"
+          ]
+        },
+        {
+          "id": "C1",
+          "section": "9",
+          "title": "核心單字：衍生字與不規則動詞",
+          "keywords": [
+            "字彙"
+          ]
+        },
+        {
+          "id": "C2",
+          "section": "9",
+          "title": "片語與句型：否定副詞倒裝",
+          "keywords": [
+            "片語與句型"
+          ]
+        },
+        {
+          "id": "C3",
+          "section": "9",
+          "title": "閱讀：大甲媽祖遶境",
+          "keywords": [
+            "Mazu Mania"
+          ]
+        },
+        {
+          "id": "C4",
+          "section": "9",
+          "title": "短文 The Hajj 與描述性文章",
+          "keywords": [
+            "The Hajj"
+          ]
+        }
+      ],
+      "materialCards": {
+        "tm_137": "A1",
+        "tm_138": "B1",
+        "tm_139": "C1"
+      }
+    },
+    {
+      "lessonId": "CHI_H2_S3",
+      "href": "docs/TeachingMaterials/lessons/CHI_H2_S3.html",
+      "title": "高二國文 第三次月考・圖解教材",
+      "subject": "國文",
+      "materialIds": [
+        "tm_140",
+        "tm_141",
+        "tm_142",
+        "tm_143"
+      ],
+      "source": "長榮版國文 虬髯客傳、現代詩選（坤伶、愛的辯證）、散戲，以及中華文化基本教材 墨韓選讀",
+      "sections": [
+        {
+          "id": "1",
+          "title": "虬髯客傳"
+        },
+        {
+          "id": "2",
+          "title": "現代詩選"
+        },
+        {
+          "id": "3",
+          "title": "散戲"
+        },
+        {
+          "id": "4",
+          "title": "墨韓選讀"
+        }
+      ],
+      "cards": [
+        {
+          "id": "D1",
+          "section": "1",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形",
+            "詞義"
+          ]
+        },
+        {
+          "id": "D2",
+          "section": "1",
+          "title": "句意與人物：風塵三俠",
+          "keywords": [
+            "句意與人物"
+          ]
+        },
+        {
+          "id": "D3",
+          "section": "1",
+          "title": "章旨與寫作手法：層層烘托",
+          "keywords": [
+            "章旨與寫作手法"
+          ]
+        },
+        {
+          "id": "D4",
+          "section": "1",
+          "title": "文學常識與比較閱讀",
+          "keywords": [
+            "文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "E1",
+          "section": "2",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形與詞義"
+          ]
+        },
+        {
+          "id": "E2",
+          "section": "2",
+          "title": "〈坤伶〉：流落與淒然",
+          "keywords": [
+            "坤伶"
+          ]
+        },
+        {
+          "id": "E3",
+          "section": "2",
+          "title": "〈愛的辯證〉：一題二式",
+          "keywords": [
+            "愛的辯證"
+          ]
+        },
+        {
+          "id": "E4",
+          "section": "2",
+          "title": "作家常識與比較閱讀",
+          "keywords": [
+            "作家與文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "F1",
+          "section": "3",
+          "title": "字音字形與詞義",
+          "keywords": [
+            "字音字形與詞義"
+          ]
+        },
+        {
+          "id": "F2",
+          "section": "3",
+          "title": "人物與情節",
+          "keywords": [
+            "人物與情節"
+          ]
+        },
+        {
+          "id": "F3",
+          "section": "3",
+          "title": "寫作手法與主旨",
+          "keywords": [
+            "寫作手法與主旨"
+          ]
+        },
+        {
+          "id": "F4",
+          "section": "3",
+          "title": "作者常識與比較閱讀",
+          "keywords": [
+            "作者與文學常識",
+            "比較閱讀"
+          ]
+        },
+        {
+          "id": "G1",
+          "section": "4",
+          "title": "字音字義",
+          "keywords": [
+            "字音字義"
+          ]
+        },
+        {
+          "id": "G2",
+          "section": "4",
+          "title": "墨子與〈兼愛〉",
+          "keywords": [
+            "墨子思想與兼愛"
+          ]
+        },
+        {
+          "id": "G3",
+          "section": "4",
+          "title": "韓非與法家：法、術、勢",
+          "keywords": [
+            "韓非與法家"
+          ]
+        },
+        {
+          "id": "G4",
+          "section": "4",
+          "title": "〈猛狗社鼠〉",
+          "keywords": [
+            "猛狗社鼠"
+          ]
+        },
+        {
+          "id": "G5",
+          "section": "4",
+          "title": "〈鄭人買履〉與比較閱讀",
+          "keywords": [
+            "鄭人買履",
+            "比較閱讀"
+          ]
+        }
+      ],
+      "materialCards": {
+        "tm_140": "D1",
+        "tm_141": "E1",
+        "tm_142": "F1",
+        "tm_143": "G1"
+      }
+    },
+  {
+    "lessonId": "CIV_H2_Ch5_6_IncomeTrade",
+    "href": "docs/TeachingMaterials/lessons/CIV_H2_Ch5_6_IncomeTrade.html",
+    "title": "國民所得與永續・國際貿易",
+    "subject": "公民與社會",
+    "materialIds": [
+      "tm_148",
+      "tm_149"
+    ],
+    "source": "長榮版高二公民與社會課本第5章、第6章（p.110～157）",
+    "sections": [
+      {
+        "id": "5-1",
+        "title": "國家經濟的衡量指標"
+      },
+      {
+        "id": "5-2",
+        "title": "經濟指標的意義與缺失"
+      },
+      {
+        "id": "5-3",
+        "title": "全球化與永續發展"
+      },
+      {
+        "id": "6-1",
+        "title": "進出口與自由貿易"
+      },
+      {
+        "id": "6-2",
+        "title": "貿易開放與管制"
+      },
+      {
+        "id": "6-3",
+        "title": "世界貿易組織"
+      }
+    ],
+    "cards": [
+      {
+        "id": "F1",
+        "section": "5-1",
+        "title": "GDP 的四個關卡",
+        "keywords": [
+          "GDP",
+          "國內生產毛額",
+          "中間產品",
+          "最終",
+          "5-1 國家經濟的衡量指標"
+        ]
+      },
+      {
+        "id": "F2",
+        "section": "5-1",
+        "title": "支出面：C＋I＋G＋(X－M)",
+        "keywords": [
+          "支出面",
+          "附加價值",
+          "所得面",
+          "民間消費",
+          "淨出口"
+        ]
+      },
+      {
+        "id": "F3",
+        "section": "5-1",
+        "title": "GDP → GNI → NI",
+        "keywords": [
+          "GNI",
+          "國民所得毛額",
+          "NI",
+          "常住居民",
+          "固定資本消耗"
+        ]
+      },
+      {
+        "id": "F4",
+        "section": "5-2",
+        "title": "人均與分配：平均數看不到的事",
+        "keywords": [
+          "人均",
+          "所得分配",
+          "差距倍數",
+          "5-2 經濟指標的意義與缺失"
+        ]
+      },
+      {
+        "id": "F5",
+        "section": "5-2",
+        "title": "GDP 的缺失與綠色 GDP",
+        "keywords": [
+          "綠色 GDP",
+          "缺失",
+          "非市場",
+          "環境品質",
+          "折耗"
+        ]
+      },
+      {
+        "id": "F6",
+        "section": "5-3",
+        "title": "全球化：遠方的事會影響本土",
+        "keywords": [
+          "全球化",
+          "黃牌",
+          "暖化",
+          "反全球化",
+          "5-3 全球化與永續發展"
+        ]
+      },
+      {
+        "id": "F7",
+        "section": "5-3",
+        "title": "永續發展與 SDGs",
+        "keywords": [
+          "永續發展",
+          "SDG",
+          "快時尚",
+          "公平貿易",
+          "全球公民"
+        ]
+      },
+      {
+        "id": "F8",
+        "section": "6-1",
+        "title": "比較利益：看機會成本，不看誰比較強",
+        "keywords": [
+          "比較利益",
+          "絕對利益",
+          "機會成本",
+          "專業分工",
+          "6-1 進出口與自由貿易"
+        ]
+      },
+      {
+        "id": "F9",
+        "section": "6-1",
+        "title": "自由貿易的利與弊",
+        "keywords": [
+          "自由貿易",
+          "貿易利得",
+          "交易成本",
+          "貿易自由化"
+        ]
+      },
+      {
+        "id": "F10",
+        "section": "6-2",
+        "title": "開放貿易：牛肉的例子",
+        "keywords": [
+          "開放貿易",
+          "消費者剩餘",
+          "生產者剩餘",
+          "社會福利",
+          "6-2 貿易開放與管制"
+        ]
+      },
+      {
+        "id": "F11",
+        "section": "6-2",
+        "title": "關稅、配額與貿易戰",
+        "keywords": [
+          "關稅",
+          "配額",
+          "貿易戰",
+          "非關稅",
+          "傾銷"
+        ]
+      },
+      {
+        "id": "F12",
+        "section": "6-3",
+        "title": "WTO：貿易的裁判",
+        "keywords": [
+          "WTO",
+          "世界貿易組織",
+          "GATT",
+          "最惠國",
+          "國民待遇",
+          "6-3 世界貿易組織"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonId": "MAT_H2_Ch2_PlaneLine",
+    "href": "docs/TeachingMaterials/lessons/MAT_H2_Ch2_PlaneLine.html",
+    "title": "空間中的平面與直線",
+    "subject": "數學",
+    "materialIds": [
+      "tm_144",
+      "tm_145"
+    ],
+    "source": "數學 4B 第2章 2-1 平面方程式、2-2 空間中的直線",
+    "sections": [
+      {
+        "id": "2-1",
+        "title": "平面方程式"
+      },
+      {
+        "id": "2-2",
+        "title": "空間中的直線"
+      }
+    ],
+    "cards": [
+      {
+        "id": "F1",
+        "section": "2-1",
+        "title": "法向量＋一點＝一個平面",
+        "keywords": [
+          "法向量",
+          "點法式",
+          "一、平面法向量與點法式"
+        ]
+      },
+      {
+        "id": "F2",
+        "section": "2-1",
+        "title": "三點決定平面與截距式",
+        "keywords": [
+          "截距",
+          "三點",
+          "二、三點求平面與截距式"
+        ]
+      },
+      {
+        "id": "F3",
+        "section": "2-1",
+        "title": "兩平面夾角＝法向量夾角",
+        "keywords": [
+          "夾角",
+          "四、兩平面夾角"
+        ]
+      },
+      {
+        "id": "F4",
+        "section": "2-1",
+        "title": "點到平面的距離",
+        "keywords": [
+          "點到平面",
+          "垂直平分面",
+          "垂線",
+          "五、點到平面的距離",
+          "三、垂直平分面與垂線",
+          "六、綜合應用"
+        ]
+      },
+      {
+        "id": "F5",
+        "section": "2-2",
+        "title": "直線的三種表示",
+        "keywords": [
+          "直線的方程式",
+          "參數式",
+          "比例式",
+          "一、直線的方程式"
+        ]
+      },
+      {
+        "id": "F6",
+        "section": "2-2",
+        "title": "兩平面的交線",
+        "keywords": [
+          "交線",
+          "二、兩平面的交線"
+        ]
+      },
+      {
+        "id": "F7",
+        "section": "2-2",
+        "title": "直線與平面的關係",
+        "keywords": [
+          "直線與平面",
+          "三、直線與平面的關係"
+        ]
+      },
+      {
+        "id": "F8",
+        "section": "2-2",
+        "title": "兩直線的四種關係",
+        "keywords": [
+          "兩直線",
+          "歪斜",
+          "決定平面",
+          "四、決定平面與兩直線的關係"
+        ]
+      },
+      {
+        "id": "F9",
+        "section": "2-2",
+        "title": "和直線有關的距離",
+        "keywords": [
+          "點到直線",
+          "與直線有關的距離",
+          "五、與直線有關的距離"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonId": "MAT_H2_Ch3_Probability",
+    "href": "docs/TeachingMaterials/lessons/MAT_H2_Ch3_Probability.html",
+    "title": "條件機率與貝氏定理",
+    "subject": "數學",
+    "materialIds": [
+      "tm_146",
+      "tm_147"
+    ],
+    "source": "數學 4B 第3章 3-1 條件機率與獨立事件、3-2 貝氏定理與主觀、客觀機率",
+    "sections": [
+      {
+        "id": "3-1",
+        "title": "條件機率與獨立事件"
+      },
+      {
+        "id": "3-2",
+        "title": "貝氏定理與主觀、客觀機率"
+      }
+    ],
+    "cards": [
+      {
+        "id": "F1",
+        "section": "3-1",
+        "title": "條件機率：把範圍縮小",
+        "keywords": [
+          "條件機率",
+          "一、條件機率"
+        ]
+      },
+      {
+        "id": "F2",
+        "section": "3-1",
+        "title": "乘法公式與樹狀圖",
+        "keywords": [
+          "乘法公式",
+          "樹狀圖",
+          "不放回",
+          "三、綜合應用"
+        ]
+      },
+      {
+        "id": "F3",
+        "section": "3-1",
+        "title": "獨立事件",
+        "keywords": [
+          "獨立",
+          "二、獨立事件"
+        ]
+      },
+      {
+        "id": "F4",
+        "section": "3-2",
+        "title": "全機率：把所有來源加起來",
+        "keywords": [
+          "全機率",
+          "不良率"
+        ]
+      },
+      {
+        "id": "F5",
+        "section": "3-2",
+        "title": "貝氏定理：由結果反推原因",
+        "keywords": [
+          "貝氏",
+          "事後機率",
+          "一、貝氏定理與事後機率"
+        ]
+      },
+      {
+        "id": "F6",
+        "section": "3-2",
+        "title": "客觀機率與主觀機率",
+        "keywords": [
+          "主觀機率",
+          "客觀機率",
+          "相對次數",
+          "二、客觀機率與主觀機率",
+          "三、客觀機率的計算"
+        ]
+      }
     ]
   }
 ];

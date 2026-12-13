@@ -1,0 +1,29 @@
+{
+  "materialId": "tm_125",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "地球科學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "天文（主題6、7、9～11）",
+  "unit": "補充題庫（補 tm_17）",
+  "keywords": [
+    "宇宙微波背景輻射",
+    "哈伯定律",
+    "宇宙膨脹",
+    "宇宙學紅移",
+    "大霹靂學說",
+    "天球與黃道",
+    "天球",
+    "恆星與行星的視運動",
+    "北極星",
+    "季節星座",
+    "周日運動",
+    "北極星仰角"
+  ],
+  "difficulty": null,
+  "source": "補充題庫",
+  "uploadDate": "2026-12-08T14:00:00Z",
+  "version": "1",
+  "materialType": "REFERENCE"
+}

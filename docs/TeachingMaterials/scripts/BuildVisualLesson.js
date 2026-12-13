@@ -33,6 +33,11 @@ function slider(wid, c) {
     '" data-k="' + c.k + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '"><output data-v="' + c.k + '"></output></label>';
 }
 
+function figs(c) {
+  if (!c.figs || !c.figs.length) return "";
+  return '<div class="figs">' + c.figs.map((f) => '<figure><a href="' + f.src + '" target="_blank" rel="noopener"><img src="' + f.src + '" alt="' + esc(f.cap) + '" loading="lazy"></a><figcaption>' + f.cap + "</figcaption></figure>").join("") + "</div>" + String.fromCharCode(10) + "      ";
+}
+
 function card(spec, sec, c, n) {
   const w = c.widget, q = c.quiz;
   const ctl = (w.controls || []).map((x) => "          " + slider(w.id, x)).join("\n") +
@@ -46,7 +51,7 @@ function card(spec, sec, c, n) {
     <article class="card" id="${c.id}" data-ahs-formula="${spec.unit}-${sec.id}-${c.id}" data-ahs-source="${esc(c.page || "")}">
       <div class="card-h"><span class="code">${sec.id} · ${c.id}</span><h3>${c.title}</h3>${c.page ? '<span class="pg">' + c.page + "</span>" : ""}${(c.tags || ["src"]).map((t) => TAG[t]).join("")}</div>
       <div class="say"><span class="who">老師說</span><p>${c.say}</p></div>
-      <div class="formula">${c.formula}</div>
+      ${figs(c)}<div class="formula">${c.formula}</div>
       <div class="viz" id="${w.id}">
         <div class="cv"><canvas aria-label="${esc(w.aria)}"></canvas></div>
         <div class="ctl">

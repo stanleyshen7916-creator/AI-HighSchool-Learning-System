@@ -529,6 +529,12 @@ AHS.QuizParts = AHS.QuizParts || {};
     return el("div", { class: "quiz-practice__cloze" }, [card, el("div", { class: "quiz-practice__options" }, [confirm]), resultBanner, answerSlot]);
   }
 
+  /* 2026-12-09：真實段考的多選題題幹都註明「應選 N 項」（化學、物理），練習題比照；題幹原本就有時不重複加。 */
+  function multiCountHint(q, kind) {
+    var n = kind === "multi" ? String(q.correctAnswer || "").length : 0;
+    return n > 1 && !/應選\s*\d+\s*項/.test(String(q.text || "")) ? "（應選 " + n + " 項）" : "";
+  }
+
   /* renderRealQuestionBody(q, onAnswered) — Sprint AI-122 AI-122-02/03's
      buildRealPracticeQuestionView, reworked by Sprint AI-123 AI-123-01/08
      the same way renderLegacyQuestionBody() above was: body-only (no
@@ -667,7 +673,7 @@ AHS.QuizParts = AHS.QuizParts || {};
     if (q.knowledgePoint) { metaBits.push("考點：" + q.knowledgePoint); }
 
     return el("section", { class: "card quiz-practice__question", "aria-label": "練習題" }, [
-      el("p", { class: "quiz-practice__q-text", text: q.text }),
+      el("p", { class: "quiz-practice__q-text", text: q.text + multiCountHint(q, kind) }),
       q.figureSvg ? el("div", { class: "qcard__figure", html: q.figureSvg }) : null,
       (window.AHS && AHS.QuestionReference ? AHS.QuestionReference.node(q) : null),
       metaBits.length ? el("p", { class: "quiz-practice__meta", text: metaBits.join("　") }) : null,

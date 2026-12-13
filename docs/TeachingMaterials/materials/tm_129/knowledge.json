@@ -1,0 +1,81 @@
+{
+  "materialId": "tm_129",
+  "knowledgePoints": [
+    {
+      "name": "力的合成與分解：把斜的力拆成橫的和直的",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "力的種類",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "多物體系統",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "彈簧張力",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "接觸力",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "摩擦係數",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "摩擦力",
+      "source": "both",
+      "refCount": 2
+    },
+    {
+      "name": "正向力",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "牛頓第三運動定律",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "牛頓第二運動定律",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "虎克定律",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "視重",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "質量的測定",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "質量與重量",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "阿特午機",
+      "source": "both",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-08T13:51:41.489Z"
+}

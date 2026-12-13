@@ -1,0 +1,23 @@
+{
+  "materialId": "tm_144",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "數學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第二冊 4B 第2章 2-1 平面方程式",
+  "unit": "第三次月考範圍：課本第78～95頁（法向量、點法式、一般式、截距式、夾角、距離、習題）",
+  "keywords": [
+    "平面法向量",
+    "點法式",
+    "一般式",
+    "截距式",
+    "垂直平分面",
+    "柏拉圖立體"
+  ],
+  "difficulty": null,
+  "source": "課本",
+  "uploadDate": "2026-12-11T08:34:08.411Z",
+  "version": "1",
+  "materialType": "TEXTBOOK"
+}

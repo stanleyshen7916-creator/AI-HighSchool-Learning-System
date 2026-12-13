@@ -518,9 +518,10 @@ AHS.WrongBook = (function () {
       searchInput
     ]);
 
-    function select(label, options, onChange) {
+    function select(label, options, onChange, value) {
       var sel = el("select", { class: "wb-select__control", "aria-label": label },
         options.map(function (o) { return el("option", { text: o }); }));
+      if (value && options.indexOf(value) !== -1) { sel.value = value; }
       if (onChange) { sel.addEventListener("change", function () { onChange(sel.value); }); }
       return el("label", { class: "wb-select" }, [
         el("span", { class: "wb-select__label", text: label }),
@@ -556,7 +557,8 @@ AHS.WrongBook = (function () {
         select("難易度", data.difficultyOptions, handlers.onDifficulty),
         select("狀態", data.statusOptions, handlers.onStatus),
         /* 2026-11-01 月考範圍（第一次／第二次月考）：只有目前學校／學期有設定時才出現 */
-        periodLabels.length > 1 ? select("月考範圍", ["全部月考範圍"].concat(periodLabels), handlers.onPeriod) : null,
+        periodLabels.length > 1 ? select("月考範圍", ["全部月考範圍"].concat(periodLabels), handlers.onPeriod,
+          AHS.ExamPeriod.scopeOption() ? AHS.ExamPeriod.scopeOption().label : null) : null,
         select("排序", SORT_OPTIONS, handlers.onSort),
         favToggle,
         clearBtn
@@ -1732,7 +1734,8 @@ AHS.WrongBook = (function () {
     var knowledgeFilter = "all";
     var difficultyFilter = "all";
     var statusFilter = "all";
-    var periodFilter = "all"; /* 2026-11-01 月考範圍：all 或「第二次月考」等標籤 */
+    var scoped = AHS.ExamPeriod ? AHS.ExamPeriod.scopeOption() : null;
+    var periodFilter = scoped ? scoped.label : "all"; /* 2026-11-01 月考範圍：all 或「第二次月考」等標籤 */
     var searchText = "";
     var sortKey = "最新錯誤";
     var favoriteOnly = false;

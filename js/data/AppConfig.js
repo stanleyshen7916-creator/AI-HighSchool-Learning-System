@@ -131,6 +131,8 @@ AHS.AppConfig = {
       { id: "monthexam", label: "模擬月考", icon: "monthexam" },
       /* 2026-10-27：月考資料（js/components/ExamArchive.js）——歷次段考題目與解析 */
       { id: "examarchive", label: "月考資料", icon: "examarchive" },
+      /* 2026-12-09：常春藤克漏字（js/components/IvyCloze.js）——依日期的單字與克漏字練習 */
+      { id: "ivycloze", label: "常春藤英文", icon: "ivycloze" },
       { id: "wrongbook", label: "知識弱點", icon: "wrong" },
       /* 2026-09-30：Sprint AI-138 因「尚未串接真實 AI」而隱藏此入口；改為
          只根據教材回答的「學習助教」後恢復（PO 同意）。 */
@@ -151,6 +153,10 @@ AHS.AppConfig = {
       { id: "materials", label: "教材", icon: "book" },
       { id: "summary", label: "總結", icon: "summary" },
       { id: "quiz", label: "測驗", icon: "quiz" },
+      { id: "monthexam", label: "模擬月考", icon: "monthexam" },
+      { id: "examarchive", label: "月考資料", icon: "examarchive" },
+      /* 2026-12-10：手機／平板（≤1024px）側欄隱藏，常春藤英文只有側欄入口會找不到，底部導覽加為一格（模擬月考、月考資料同樣補上；共 8 格，底部導覽改為可左右滑動） */
+      { id: "ivycloze", label: "常春藤英文", icon: "ivycloze" },
       { id: "wrongbook", label: "知識弱點", icon: "wrong" }
     ]
   },

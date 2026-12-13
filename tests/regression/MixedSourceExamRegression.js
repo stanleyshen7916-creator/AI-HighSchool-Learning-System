@@ -71,7 +71,7 @@ function checkMerged(label, workspace, rowText, sourceRe) {
   return s1;
 }
 
-const s1 = checkMerged("tm_1（數學 正弦定理）", undefined, "正弦定理", /^tm_(1|18|27)_q/);
+const s1 = checkMerged("tm_1（數學 正弦定理）", undefined, "正弦定理", /^tm_(1|18|27|121)_q/);
 check("測驗帶有科目（數學）", s1.subject === "math");
 checkMerged("tm_29（竹圍 化學 氣體）", { studentId: "student_c", schoolId: "zwsh", semesterIds: ["g2s1"] }, "第二章：氣體", /^tm_(29|30|31|32)_q/);
 checkMerged("tm_7（長榮 數學 三角函數）", { studentId: "student_a", schoolId: "cjsh", semesterIds: ["g2s1"] }, "第1章：三角函數", null);

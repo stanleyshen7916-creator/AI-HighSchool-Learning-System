@@ -1,0 +1,29 @@
+{
+  "materialId": "tm_129",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "物理",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第4章 牛頓運動定律",
+  "unit": "補充題庫（補 tm_102）",
+  "keywords": [
+    "力的種類",
+    "力的合成與分解：把斜的力拆成橫的和直的",
+    "正向力",
+    "虎克定律",
+    "摩擦力",
+    "摩擦係數",
+    "接觸力",
+    "牛頓第二運動定律",
+    "質量與重量",
+    "質量的測定",
+    "阿特午機",
+    "多物體系統"
+  ],
+  "difficulty": null,
+  "source": "補充題庫",
+  "uploadDate": "2026-12-08T14:00:00Z",
+  "version": "1",
+  "materialType": "REFERENCE"
+}

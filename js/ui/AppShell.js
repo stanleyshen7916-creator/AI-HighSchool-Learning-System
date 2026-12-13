@@ -15,6 +15,7 @@ AHS.AppShell = (function () {
     quiz: "quiz.html",
     monthexam: "monthexam.html",
     examarchive: "exam-archive.html",
+    ivycloze: "ivy-cloze.html",
     wrongbook: "wrongbook.html",
     summary: "summary.html",
     review: "review.html",
@@ -135,7 +136,28 @@ AHS.AppShell = (function () {
     return el("div", { class: "profile-menu", role: "menu", "aria-label": "使用者選單", hidden: "hidden" }, [list]);
   }
 
-  function topbar(model, onGlobalSearch, openSettings) {
+  /* 2026-12-09 月考範圍選單：只放在內容會跟著挑選的頁面 */
+  var SCOPE_PAGES = ["home", "materials", "quiz", "wrongbook", "monthexam", "summary", "review", "learning"];
+
+  function examScopeSelect(active) {
+    var ep = AHS.ExamPeriod;
+    if (!ep || SCOPE_PAGES.indexOf(active) === -1) { return null; }
+    var options = ep.workspaceOptions();
+    if (options.length < 2) { return null; }
+    var current = ep.scope();
+    var sel = el("select", { class: "topbar__scope-select", "aria-label": "複習的月考範圍" },
+      [{ id: "all", label: "全部月考" }].concat(options).map(function (o) {
+        return el("option", { value: o.id, text: o.label });
+      }));
+    sel.value = current;
+    sel.addEventListener("change", function () {
+      ep.setScope(sel.value);
+      window.location.reload();
+    });
+    return el("label", { class: "topbar__scope" + (current === "all" ? "" : " is-active") }, [sel]);
+  }
+
+  function topbar(model, onGlobalSearch, openSettings, active) {
     var searchInput = el("input", {
       class: "topbar__search-input",
       type: "search",
@@ -337,6 +359,7 @@ AHS.AppShell = (function () {
       search,
       el("div", { class: "topbar__tools" }, [
         wsChip ? el("div", { class: "topbar__menu-slot" }, [wsChip, wsPanel]) : null,
+        examScopeSelect(active),
         el("div", { class: "topbar__menu-slot" }, [bellBtn, notifPanel]),
         el("div", { class: "topbar__menu-slot" }, [userBtn, profMenu])
       ].filter(Boolean))
@@ -429,6 +452,11 @@ AHS.AppShell = (function () {
       }
       inner.appendChild(node);
     });
+    var activeNode = inner.querySelector(".is-active");
+    if (activeNode && typeof activeNode.scrollIntoView === "function") {
+      /* 項目超過螢幕寬度時，把目前所在頁的那格捲到可見（等掛上 DOM 後再捲） */
+      setTimeout(function () { activeNode.scrollIntoView({ block: "nearest", inline: "center" }); }, 0);
+    }
     return el("nav", {
       class: "bottom-nav", role: "navigation", "aria-label": "底部導覽"
     }, [inner]);
@@ -478,7 +506,7 @@ AHS.AppShell = (function () {
     var openSettings = settingsPanel ? settingsPanel.open : function () {};
 
     var root = el("div", { class: "shell" }, [
-      topbar(model, options.onGlobalSearch, openSettings),
+      topbar(model, options.onGlobalSearch, openSettings, active),
       el("div", { class: "shell__body" }, [
         sidebar(nav, active, onNavigate, openSettings),
         main

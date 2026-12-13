@@ -180,14 +180,14 @@ VL.progress = {key:KEY, get:loadP};
   if(!r.classList.contains('is-embed')||window.parent===window) return;
   /* 教材中心閱讀畫面：回報目前位置與完成進度，接收「跳到公式」 */
   if(!id){
-    var cards=[].slice.call(document.querySelectorAll('article.card[id^=F]')), act=null, tick=0;
+    var cards=[].slice.call(document.querySelectorAll('article.card[id]')), act=null, tick=0;
     function state(){ var a=cards[0]&&cards[0].id; cards.forEach(function(c){ if(c.getBoundingClientRect().top<=140) a=c.id; });
       if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4&&cards.length) a=cards[cards.length-1].id;
       var p=loadP(), done=cards.map(function(c){return c.id;}).filter(function(k){return p[k];});
       try{ window.parent.postMessage({type:'ahs-visual-lesson:state',active:a,done:done},'*'); }catch(e){} act=a; }
     window.addEventListener('scroll',function(){ if(tick) return; tick=requestAnimationFrame(function(){ tick=0; state(); }); },{passive:true});
     boxes.forEach(function(b){ b.addEventListener('change',state); });
-    window.addEventListener('message',function(ev){ var d=ev&&ev.data; if(!d||d.type!=='ahs-visual-lesson:goto') return; var c=document.getElementById(d.card); if(c&&/^F\d+$/.test(d.card)) c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); });
+    window.addEventListener('message',function(ev){ var d=ev&&ev.data; if(!d||d.type!=='ahs-visual-lesson:goto') return; var c=document.getElementById(d.card); if(c&&/^[A-Z]\d+$/.test(d.card)) c.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); });
     if(location.hash){ var h=document.getElementById(location.hash.slice(1)); if(h) h.scrollIntoView(); }
     window.addEventListener('load',state); setTimeout(state,200);
   }

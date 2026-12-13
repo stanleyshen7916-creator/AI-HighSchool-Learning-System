@@ -45,9 +45,10 @@ AHS.MaterialFilter = (function () {
     return opts;
   }
 
-  function select(labelText, options, onChange) {
+  function select(labelText, options, onChange, value) {
     var selectEl = el("select", { class: "mat-filter__control", "aria-label": labelText },
       options.map(function (o) { return el("option", { value: o.id, text: o.label }); }));
+    if (value) { selectEl.value = value; }
     selectEl.addEventListener("change", function () { onChange(selectEl.value); });
     return el("label", { class: "mat-filter__field" }, [
       el("span", { class: "mat-filter__field-label", text: labelText }),
@@ -61,7 +62,7 @@ AHS.MaterialFilter = (function () {
      of nesting/overlaying. onApply({subject,grade,status}) fires on any
      select change. Panel starts closed; toggled by the button. */
   function create(data, onApply) {
-    var state = { subject: "all", grade: "all", status: "all", period: "all" };
+    var state = { subject: "all", grade: "all", status: "all", period: AHS.ExamPeriod ? AHS.ExamPeriod.scope() : "all" };
     /* 2026-11-01 月考範圍（第一次／第二次月考）：只有目前學校／學期有設定時才出現 */
     var periodOptions = AHS.ExamPeriod ? AHS.ExamPeriod.workspaceOptions() : [];
 
@@ -74,7 +75,7 @@ AHS.MaterialFilter = (function () {
       ), function (v) { state.grade = v; onApply(state); }),
       select("狀態", STATUS_OPTIONS, function (v) { state.status = v; onApply(state); }),
       periodOptions.length > 1 ? select("月考範圍", [{ id: "all", label: "全部月考範圍" }].concat(periodOptions),
-        function (v) { state.period = v; onApply(state); }) : null
+        function (v) { state.period = v; onApply(state); }, state.period) : null
     ]);
 
     var btn = el("button", {

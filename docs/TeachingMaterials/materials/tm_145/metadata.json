@@ -1,0 +1,23 @@
+{
+  "materialId": "tm_145",
+  "school": "cjsh",
+  "semester": "g2s1",
+  "subject": "數學",
+  "grade": "高二",
+  "publisher": null,
+  "chapter": "第二冊 4B 第2章 2-2 空間中的直線",
+  "unit": "第三次月考範圍：課本第96～119頁（直線方程式、線面關係、投影與對稱、距離、習題與總習題）",
+  "keywords": [
+    "方向向量",
+    "參數式",
+    "比例式",
+    "兩面式",
+    "歪斜線",
+    "公垂線"
+  ],
+  "difficulty": null,
+  "source": "課本",
+  "uploadDate": "2026-12-11T08:34:11.794Z",
+  "version": "1",
+  "materialType": "TEXTBOOK"
+}

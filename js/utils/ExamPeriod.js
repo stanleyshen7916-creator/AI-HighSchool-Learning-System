@@ -117,7 +117,34 @@ AHS.ExamPeriod = (function () {
     return ws ? currentFor(ws.schoolId, ws.semesterIds || []) : null;
   }
 
+  /* 2026-12-09 全站月考範圍：頂列選一次，各頁的複習內容都依它挑選。
+     "all"＝不限；目前學校／學期沒有該次月考時一律視為 "all"。 */
+  var SCOPE_KEY = "examScope";
+
+  function scopeOption() {
+    var pa = AHS.PersistenceAdapter;
+    var id = pa && typeof pa.load === "function" ? pa.load(SCOPE_KEY) : null;
+    return workspaceOptions().filter(function (o) { return o.id === id; })[0] || null;
+  }
+
+  function scope() {
+    var o = scopeOption();
+    return o ? o.id : "all";
+  }
+
+  function setScope(id) {
+    if (AHS.PersistenceAdapter) { AHS.PersistenceAdapter.save(SCOPE_KEY, id); }
+  }
+
+  /* 依全站月考範圍篩選清單；periodOf(item) 回傳該筆的 { id } 或 null */
+  function inScope(list, periodOf) {
+    var id = scope();
+    if (id === "all") { return list; }
+    return list.filter(function (item) { var p = periodOf(item); return !!p && p.id === id; });
+  }
+
   return {
+    scope: scope, scopeOption: scopeOption, setScope: setScope, inScope: inScope,
     of: of, ofMaterialId: ofMaterialId, ofQuestionId: ofQuestionId,
     ofRuntimeMaterial: ofRuntimeMaterial, ofWrongItem: ofWrongItem,
     options: options, currentFor: currentFor,

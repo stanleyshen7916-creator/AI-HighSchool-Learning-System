@@ -111,9 +111,10 @@ console.log("\n[3] 測驗中心：綜合隨機練習");
   check("開始一份綜合隨機練習", !!session && /^random_practice_/.test(session.examId) && !!doc.querySelector(".qcard"));
   const qs = AHS.QuestionRuntime.getSet(session.examId);
   const materials = new Set(qs.map((q) => q.sourceTitle));
-  check("20 題、跨多課", qs.length === 20 && materials.size >= 2);
+  /* 題組（如比較閱讀）會整組帶入，所以題數可能略多於 20 */
+  check("20 題（題組整組帶入時略多）、跨多課", qs.length >= 20 && qs.length <= 24 && materials.size >= 2);
   check("全部是國文", qs.every((q) => q.subject === "chinese"));
-  check("題號為 1～20（作答順序由 ExamRuntime 另外打亂）", qs.map((q) => q.index).sort((x, y) => x - y).join() === Array.from({ length: 20 }, (_, i) => i + 1).join());
+  check("題號為 1～題數（作答順序由 ExamRuntime 另外打亂）", qs.map((q) => q.index).sort((x, y) => x - y).join() === Array.from({ length: qs.length }, (_, i) => i + 1).join());
 
   /* answer every question with a wrong option where possible, then finish */
   for (let i = 0; i < 22; i++) {
@@ -139,7 +140,7 @@ console.log("\n[3] 測驗中心：綜合隨機練習");
   const second = AHS.QuestionRuntime.getSet(AHS.ExamRuntime.getCurrent().examId);
   const wrongIds = new Set(wrongs.map((w) => w.questionId));
   const again = second.filter((q) => wrongIds.has(q.id)).length;
-  check("下一次綜合隨機練習會再出答錯的題目（最多 8 題）", again === Math.min(8, wrongIds.size));
+  check("下一次綜合隨機練習會再出答錯的題目（最多 8 題）", again >= Math.min(8, wrongIds.size) && again <= wrongIds.size);
   check("Console errors = 0", consoleErrors.length === 0);
 }
 

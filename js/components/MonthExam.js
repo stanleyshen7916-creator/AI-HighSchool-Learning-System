@@ -131,7 +131,7 @@ AHS.MonthExam = (function () {
 
       srcText.textContent = range.source === "admin" ? "範圍：老師設定的本次月考範圍"
         : range.source === "student" ? "範圍：你自行調整"
-        : range.source === "period" ? "範圍：" + range.periodLabel + "的教材（目前要準備的月考）"
+        : range.source === "period" ? "範圍：" + range.periodLabel + (AHS.ExamPeriod && AHS.ExamPeriod.scope() !== "all" ? "的教材（你在上方選的月考）" : "的教材（目前要準備的月考）")
         : "範圍：全部課次（尚未設定月考範圍）";
       /* AHS-EXAM-TOPIC：有設定主題時註明只出哪些主題。 */
       var tr = RT().topicRule ? RT().topicRule(s.subject) : null;
@@ -209,7 +209,10 @@ AHS.MonthExam = (function () {
         var q = RT().findQuestion(it.qid);
         if (!q) { return null; }
         var sec = session.sections && it.section != null ? session.sections[it.section] : null;
-        var head = el("p", { class: "mx-q__text", text: (idx + 1) + ". " + (it.multi ? multiHint(sec) : "") + q.question });
+        /* 2026-12-02：真實考卷的多選題都註明「應選 N 項」；題幹原本就有時不重複加。 */
+        var countHint = it.multi && sec && sec.countHint && !/應選\s*\d+\s*項/.test(q.question) && RT().multiCount(q)
+          ? "（應選 " + RT().multiCount(q) + " 項）" : "";
+        var head = el("p", { class: "mx-q__text", text: (idx + 1) + ". " + (it.multi ? multiHint(sec) : "") + q.question + countHint });
         /* 2026-11-16 短文式克漏字：整篇短文只在該篇第一格印一次，每格只列「第 n 格」與選項。 */
         if (window.AHS.ClozeGroup && AHS.ClozeGroup.isCloze(q)) {
           var cz = AHS.ClozeGroup.parse(q);

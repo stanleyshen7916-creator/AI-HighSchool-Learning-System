@@ -133,6 +133,8 @@ describe('PackageBuilder', () => {
     expect(draft.questions[0]).toMatchObject({ questionSource: 'AI_GENERATED', origin: 'AI', type: 'single_choice', answer: '150°', page: null });
     expect(draft.metadata).toMatchObject({ school: 'cjsh', semester: 'g2s1', subject: '數學', materialType: 'TEXTBOOK' });
     expect(draft.sourceFiles).toEqual(['長榮高中_高二_數學_測試單元_課本_Final.md']);
+    // 原始檔不進公開儲存庫，只有說明檔列出檔名
+    expect(fs.readFileSync(path.join(materialDir(draftId), 'source', 'README.md'), 'utf8')).toContain('長榮高中_高二_數學_測試單元_課本_Final.md');
     expect(fs.readFileSync(path.join(materialDir(draftId), 'material.md'), 'utf8')).toContain('Quality Gate：PASS');
     expect(existingPackagesHash()).toEqual(BASELINE);
   });
