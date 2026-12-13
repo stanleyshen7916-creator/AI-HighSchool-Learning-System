@@ -4,7 +4,7 @@
  *   node scripts/maintenance/ImportM3Rewrite.js "<定稿資料夾>" --import   驗證後，把 PASS 的科目建成新教材包
  *
  * 只輸出每科 PASS／FAIL 與錯誤清單（檔名、題號、原因），不印任何題目內容。
- * 匯入一律建立新的 tm_* 教材包，不修改既有教材包；要在乾淨的分支／worktree 上跑。
+ * 匯入建立新的 tm_* 教材包；匯入成功的科目，舊包標記 archived 下架（內容不動、不刪檔）；要在乾淨的分支／worktree 上跑。
  */
 "use strict";
 
@@ -162,6 +162,26 @@ function importFile(builder, item) {
   return newId;
 }
 
+/* 下架舊包（Stanley 2026-12-13 決定）：只下架改寫版已匯入成功的科目。
+   用 manifest.archived 旗標（可還原：拿掉旗標重跑產生器），教材包檔案不刪。
+   模擬月考預設組合與圖解教材改指向新編號。 */
+function retire(pairs) {
+  pairs.forEach(({ oldId }) => {
+    const file = path.join(MATERIALS, oldId, "manifest.json");
+    fs.writeFileSync(file, JSON.stringify(Object.assign(readJson(file), { archived: true }), null, 2) + "\n", "utf8");
+  });
+  const lessonSrc = path.join(ROOT, "docs/TeachingMaterials/lessons/src");
+  const refs = ["js/data/MonthExamConfig.js", "js/data/VisualLessonData.js"].map((f) => path.join(ROOT, f))
+    .concat(fs.readdirSync(lessonSrc).map((f) => path.join(lessonSrc, f)))
+    .concat(path.join(ROOT, "tests/regression/ExamPeriodRegression.js"));  /* 寫死了教材編號 */
+  refs.forEach((file) => {
+    const before = fs.readFileSync(file, "utf8");
+    const after = pairs.reduce((text, { oldId, newId }) => text.replace(new RegExp(`(["'])${oldId}\\1`, "g"), `$1${newId}$1`), before);
+    if (after !== before) fs.writeFileSync(file, after, "utf8");
+  });
+  require(path.join(ROOT, "docs/TeachingMaterials/scripts/GenerateTeachingMaterialData.js")).generate();
+}
+
 function main() {
   const dir = process.argv[2];
   if (!dir || !fs.existsSync(dir)) {
@@ -181,8 +201,9 @@ function main() {
     const builder = createPackageBuilder({ platformRoot: ROOT, dataDir });
     results.filter((r) => !r.errors.length).forEach((r) => {
       try {
-        const made = r.files.map((item) => `tm_${item.id}→${importFile(builder, item)}`);
-        console.log(`匯入 PASS  ${r.subject.name}：${made.join("、")}`);
+        const pairs = r.files.map((item) => ({ oldId: `tm_${item.id}`, newId: importFile(builder, item) }));
+        retire(pairs);
+        console.log(`匯入 PASS  ${r.subject.name}（舊包已下架）：${pairs.map((p) => `${p.oldId}→${p.newId}`).join("、")}`);
       } catch (error) {
         failed += 1;
         console.log(`匯入 FAIL  ${r.subject.name}：${error.message}`);
