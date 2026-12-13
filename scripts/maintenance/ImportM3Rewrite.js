@@ -17,16 +17,17 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const { parseFinal } = require(path.join(ROOT, "ai-engine/council/platform/FinalParser.js"));
 const MATERIALS = path.join(ROOT, "docs/TeachingMaterials/materials");
 
-/* 科目 → 原教材包、改寫帳號；交叉檢查一律由另一個帳號做。 */
+/* 科目 → 原教材包。改寫與交叉檢查都由 cloud-A 做（Stanley 2026-12-13），檢查要另開新對話盲解。 */
 const SUBJECTS = [
-  { name: "數學", writer: "cloud-A", ids: [144, 145, 146, 147] },
-  { name: "國文", writer: "cloud-A", ids: [140, 141, 142, 143] },
-  { name: "生物", writer: "cloud-A", ids: [120] },
-  { name: "英文", writer: "cloud-B", ids: [137, 138, 139] },
-  { name: "地科", writer: "cloud-B", ids: [84, 136] },
-  { name: "歷史", writer: "cloud-B", ids: [134, 135] },
-  { name: "公民", writer: "cloud-B", ids: [148, 149] },
+  { name: "數學", ids: [144, 145, 146, 147] },
+  { name: "國文", ids: [140, 141, 142, 143] },
+  { name: "生物", ids: [120] },
+  { name: "英文", ids: [137, 138, 139] },
+  { name: "地科", ids: [84, 136] },
+  { name: "歷史", ids: [134, 135] },
+  { name: "公民", ids: [148, 149] },
 ];
+const REVIEWER = "cloud-A";
 const LETTERS = "ABCDE";
 const MAX_LONGEST_RATIO = 0.4;  /* 單選：正解是「唯一最長選項」的比例上限 */
 const MAX_LETTER_RATIO = 0.4;   /* 單選：正解集中在同一個代號的比例上限 */
@@ -56,16 +57,15 @@ function blocksOf(text) {
 }
 
 /* 驗證一份定稿，回傳 { errors, multi: Map<題號, "(A)(C)"> } */
-function checkFile(file, subject, id, seenStems) {
+function checkFile(file, id, seenStems) {
   const errors = [];
   const multi = new Map();
   const text = fs.readFileSync(file, "utf8").replace(/^﻿/, "");
   const err = (q, message) => errors.push(`${path.basename(file)}${q ? " Q" + q : ""}：${message}`);
 
-  const reviewer = subject.writer === "cloud-A" ? "cloud-B" : "cloud-A";
   const source = /^來源：\s*(\S+)/m.exec(text);
   if (!source || source[1] !== "tm_" + id) err(0, `缺少「來源：tm_${id}」`);
-  if (!new RegExp(`^交叉檢查：\\s*${reviewer}\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：${reviewer} PASS」`);
+  if (!new RegExp(`^交叉檢查：\\s*${REVIEWER}\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：${REVIEWER} PASS」`);
   if (!/^盲解不一致：\s*\d+\s*$/m.test(text)) err(0, "缺少「盲解不一致：N」（交叉檢查先盲解、再對答案的紀錄）");
   const declared = /^題數：\s*(\d+)/m.exec(text);
 
@@ -126,7 +126,7 @@ function checkSubject(dir, subject) {
   subject.ids.forEach((id) => {
     const file = path.join(dir, `tm_${id}.md`);
     if (!fs.existsSync(file)) { errors.push(`tm_${id}.md：定稿資料夾裡沒有這個檔`); return; }
-    const result = checkFile(file, subject, id, seenStems);
+    const result = checkFile(file, id, seenStems);
     errors.push(...result.errors);
     files.push({ id, file, multi: result.multi });
   });
