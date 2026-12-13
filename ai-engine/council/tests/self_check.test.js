@@ -58,3 +58,8 @@ test('findRedFlags：詳解自稱設計錯誤或湊「最接近」的題目要�
   const bad = ['**Q2.** 題幹 2', '(A) 甲　(B) 乙　(C) 丙　(D) 丁', '答案：B', '詳解：此題設計錯誤，故選最接近的。'].join('\n');
   expect(findRedFlags([item('Q', 1, 'A'), bad].join('\n\n'), 'Q')).toEqual([{ id: 'Q2', phrase: '設計錯誤' }]);
 });
+
+test('parseQuestions：選項內含括號不可被截斷（√(70)）', () => {
+  const qs = parseQuestions(['**Q1.** 求長度', '(A) √(70)　(B) √(68)', '(C) √(AB² + 1)', '(D) 2（公分）', '答案：A'].join('\n'), 'Q');
+  expect(qs[0].options).toEqual({ A: '√(70)', B: '√(68)', C: '√(AB² + 1)', D: '2（公分）' });
+});
