@@ -1163,6 +1163,1584 @@ AHS.IvyClozeData = {
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-14",
+      "label": "12/14",
+      "words": [
+        {
+          "en": "decorate",
+          "kk": "ˋdɛkə͵ret",
+          "pos": "vt.",
+          "zh": "裝飾"
+        },
+        {
+          "en": "decoration",
+          "kk": "͵dɛkəˋreʃən",
+          "pos": "n.",
+          "zh": "裝飾（不可數）；裝飾物（可數）"
+        },
+        {
+          "en": "miss",
+          "kk": "mɪs",
+          "pos": "vt. / n.",
+          "zh": "vt. 錯過；想念；n. 未擊中"
+        },
+        {
+          "en": "wonder",
+          "kk": "ˋwʌndɚ",
+          "pos": "vt. / vi. / n.",
+          "zh": "vt. & vi. 想知道，納悶；n. 驚奇；奇觀，奇事，奇妙／美好的事物（= marvel）"
+        },
+        {
+          "en": "pole",
+          "kk": "pol",
+          "pos": "n.",
+          "zh": "極，磁極；竿子"
+        },
+        {
+          "en": "imagine",
+          "kk": "ɪˋmædʒɪn",
+          "pos": "vt.",
+          "zh": "想像"
+        },
+        {
+          "en": "ornament",
+          "kk": "ˋɔrnəmənt",
+          "pos": "n. / vt.",
+          "zh": "n. 裝飾品（= decoration）；vt. 裝飾（= decorate）",
+          "extra": true
+        },
+        {
+          "en": "costume",
+          "kk": "ˋkɑstjum",
+          "pos": "n. / vt.",
+          "zh": "n. （節慶、戲劇、化裝舞會等的）特別服裝；vt. 給⋯⋯穿上戲服",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "be (right/just) around the corner",
+          "zh": "即將來臨（= be fast approaching = be near at hand = be coming soon = be drawing near）",
+          "example": "Christmas is around the corner.",
+          "exampleZh": "聖誕節快到了。",
+          "example2": "Spring is around the corner, so the flowers will soon begin to bloom.",
+          "example2Zh": "春天即將到來，所以花朵很快就會開始綻放。"
+        },
+        {
+          "en": "by the way",
+          "zh": "順帶一提",
+          "example": "My lemon pie is only made with fresh lemons, by the way.",
+          "exampleZh": "順帶一提,我的檸檬派只用新鮮檸檬做。"
+        },
+        {
+          "en": "speaking of",
+          "zh": "說到⋯⋯",
+          "example": "Speaking of your brother, what is he studying in college?",
+          "exampleZh": "說到你弟弟，他在大學讀什麼呢？"
+        },
+        {
+          "en": "the North Pole / South Pole",
+          "zh": "北極 / 南極",
+          "example": "Fiona would love to visit the North Pole one day.",
+          "exampleZh": "費歐娜希望有一天能去北極看看。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-14-p1",
+          "title": "Getting Ready for Christmas",
+          "sentences": [
+            {
+              "en": "Christmas is right around the corner, so Amy and her little brother spent Saturday afternoon getting the house ready.",
+              "zh": "聖誕節即將來臨，所以艾咪和她的弟弟花了星期六下午把家裡布置好。"
+            },
+            {
+              "en": "First, they decorated the living room with colorful lights.",
+              "zh": "首先，他們用彩色燈泡裝飾客廳。"
+            },
+            {
+              "en": "Then they hung shiny glass ornaments on the tree, being careful not to break any.",
+              "zh": "接著他們把閃亮的玻璃裝飾品掛到樹上，小心翼翼不打破任何一個。"
+            },
+            {
+              "en": "Meanwhile, their mother cut out paper stars, snowflakes, and other decorations for the windows.",
+              "zh": "同時，媽媽剪了紙星星、雪花和其他裝飾物來貼窗戶。"
+            },
+            {
+              "en": "Looking at the tree, Amy said, \"I can't imagine Christmas without a tree like this.\"",
+              "zh": "艾咪看著聖誕樹說：「我無法想像沒有這樣一棵樹的聖誕節。」"
+            },
+            {
+              "en": "Her brother nodded and then asked, \"By the way, did you remember to buy a gift for Grandma?\"",
+              "zh": "弟弟點點頭，接著問：「順帶一提，妳記得買禮物給奶奶了嗎？」"
+            },
+            {
+              "en": "Amy laughed.",
+              "zh": "艾咪笑了。"
+            },
+            {
+              "en": "She had almost forgotten.",
+              "zh": "她差點就忘了。"
+            }
+          ],
+          "text": "Christmas is {1}, so Amy and her little brother spent Saturday afternoon getting the house ready. First, they {2} the living room with colorful lights. Then they hung shiny glass {3} on the tree, being careful not to break any. Meanwhile, their mother cut out paper stars, snowflakes, and other {4} for the windows. Looking at the tree, Amy said, \"I can't {5} Christmas without a tree like this.\" Her brother nodded and then asked, \"{6}, did you remember to buy a gift for Grandma?\" Amy laughed. She had almost forgotten.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "be (right/just) around the corner",
+              "options": [
+                "right around the corner",
+                "by the way",
+                "poles apart",
+                "a miss"
+              ],
+              "answer": "right around the corner",
+              "why": "聖誕節「即將來臨」，所以姊弟倆開始布置家裡，be right around the corner。by the way（順帶一提）不能當 is 的補語；poles apart（截然不同）要比較兩樣東西；a miss（未擊中）與聖誕節無關。"
+            },
+            {
+              "no": 2,
+              "target": "decorate",
+              "options": [
+                "decorated",
+                "missed",
+                "wondered",
+                "costumed"
+              ],
+              "answer": "decorated",
+              "why": "decorate A with B 是「用 B 裝飾 A」，用彩燈布置客廳。missed the living room（錯過／想念客廳）與彩燈不合；wonder 後面不直接接地點當受詞；costume 是給人穿戲服，不能用在客廳。"
+            },
+            {
+              "no": 3,
+              "target": "ornament",
+              "options": [
+                "ornaments",
+                "costumes",
+                "poles",
+                "wonders"
+              ],
+              "answer": "ornaments",
+              "why": "掛在聖誕樹上、怕打破的玻璃「裝飾品」是 ornaments。costumes（戲服）不會是玻璃做的；poles（竿子）掛不上樹；wonders（奇觀）不能掛。"
+            },
+            {
+              "no": 4,
+              "target": "decoration",
+              "options": [
+                "decorations",
+                "costumes",
+                "wonders",
+                "poles"
+              ],
+              "answer": "decorations",
+              "why": "paper stars, snowflakes, and other decorations：紙星星、雪花都是貼在窗上的「裝飾物」，other 後面接同類的名詞。costumes、wonders、poles 都和紙星星不同類。"
+            },
+            {
+              "no": 5,
+              "target": "imagine",
+              "options": [
+                "imagine",
+                "decorate",
+                "miss",
+                "wonder"
+              ],
+              "answer": "imagine",
+              "why": "I can't imagine A without B 是「無法想像沒有 B 的 A」，表示聖誕樹不可或缺。decorate Christmas（裝飾聖誕節）不合理；I can't miss Christmas without a tree 語意不通；wonder 不接 Christmas without... 這種結構。"
+            },
+            {
+              "no": 6,
+              "target": "by the way",
+              "options": [
+                "By the way",
+                "Speaking of",
+                "Around the corner",
+                "No wonder"
+              ],
+              "answer": "By the way",
+              "why": "弟弟突然換話題問禮物的事，用 By the way（順帶一提）。Speaking of 後面要接名詞（說到……），這裡直接接逗號不完整；Around the corner（即將來臨）、No wonder（難怪）都不能用來轉換話題提問。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-14-p2",
+          "title": "Stories from the Top of the World",
+          "sentences": [
+            {
+              "en": "Last winter, Ken's uncle traveled to the North Pole, the northernmost point on Earth.",
+              "zh": "去年冬天，肯的叔叔去了北極，也就是地球的最北端。"
+            },
+            {
+              "en": "When he came home, Ken listened to his stories with wonder in his eyes.",
+              "zh": "他回家後，肯眼中帶著驚奇聽他講故事。"
+            },
+            {
+              "en": "His uncle described the endless ice and the strange silence.",
+              "zh": "叔叔描述了無邊無際的冰原和奇特的寂靜。"
+            },
+            {
+              "en": "When Ken asked about the night sky, his uncle smiled.",
+              "zh": "肯問起夜空時，叔叔笑了。"
+            },
+            {
+              "en": "\"Speaking of the night sky, you have to see the northern lights once in your life,\" he said.",
+              "zh": "「說到夜空，你這輩子一定要看一次北極光。」他說。"
+            },
+            {
+              "en": "He also showed Ken a photo of a local man fishing through a hole in the ice with a long pole.",
+              "zh": "他還給肯看了一張照片，照片裡一位當地人拿著長長的竿子在冰洞裡釣魚。"
+            },
+            {
+              "en": "The trip was amazing, but his uncle admitted that he missed his family badly while he was away.",
+              "zh": "這趟旅行很棒，但叔叔承認，他不在家的時候非常想念家人。"
+            },
+            {
+              "en": "Now Ken plans to wear a polar bear costume to the school party next week.",
+              "zh": "現在肯打算下週穿北極熊的服裝去參加學校派對。"
+            }
+          ],
+          "text": "Last winter, Ken's uncle traveled to the {1}, the northernmost point on Earth. When he came home, Ken listened to his stories with {2} in his eyes. His uncle described the endless ice and the strange silence. When Ken asked about the night sky, his uncle smiled. \"{3} the night sky, you have to see the northern lights once in your life,\" he said. He also showed Ken a photo of a local man fishing through a hole in the ice with a long {4}. The trip was amazing, but his uncle admitted that he {5} his family badly while he was away. Now Ken plans to wear a polar bear {6} to the school party next week.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "the North Pole / South Pole",
+              "options": [
+                "North Pole",
+                "South Pole",
+                "decoration",
+                "costume"
+              ],
+              "answer": "North Pole",
+              "why": "the northernmost point on Earth（地球最北端）就是「北極」the North Pole。South Pole 是最南端，與線索相反；decoration、costume 不是地點。"
+            },
+            {
+              "no": 2,
+              "target": "wonder",
+              "options": [
+                "wonder",
+                "costume",
+                "decoration",
+                "miss"
+              ],
+              "answer": "wonder",
+              "why": "with wonder in his eyes 是「眼中充滿驚奇」，Ken 聽北極的故事聽得入迷。costume、decoration 不會在眼睛裡；miss（未擊中）語意不通。"
+            },
+            {
+              "no": 3,
+              "target": "speaking of",
+              "options": [
+                "Speaking of",
+                "By the way",
+                "Around the corner",
+                "No wonder"
+              ],
+              "answer": "Speaking of",
+              "why": "Ken 問到夜空，叔叔接著說「說到夜空……」，Speaking of + 名詞 接續對方剛提的話題。By the way 是轉換新話題，且不直接接 the night sky；Around the corner、No wonder 後面也不能接名詞片語當開頭。"
+            },
+            {
+              "no": 4,
+              "target": "pole",
+              "options": [
+                "pole",
+                "ornament",
+                "costume",
+                "decoration"
+              ],
+              "answer": "pole",
+              "why": "在冰洞釣魚要用長長的「釣竿」，a long pole（fishing pole）。ornament、decoration 是裝飾品，costume 是服裝，都不能拿來釣魚。"
+            },
+            {
+              "no": 5,
+              "target": "miss",
+              "options": [
+                "missed",
+                "decorated",
+                "imagined",
+                "wondered"
+              ],
+              "answer": "missed",
+              "why": "出門在外時很「想念」家人，miss sb badly，與講義例句 Annie missed her parents badly 同義。decorated his family（裝飾家人）不合理；imagined his family badly 語意怪；wonder 不直接接人當受詞表示想念。"
+            },
+            {
+              "no": 6,
+              "target": "costume",
+              "options": [
+                "costume",
+                "ornament",
+                "decoration",
+                "pole"
+              ],
+              "answer": "costume",
+              "why": "去派對穿的北極熊「裝扮服」是 a polar bear costume，wear 的受詞要是能穿的衣物。ornament、decoration 是擺設用的裝飾品，pole 是竿子，都不能 wear。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15",
+      "label": "12/15",
+      "words": [
+        {
+          "en": "resist",
+          "kk": "rɪˋzɪst",
+          "pos": "vi.",
+          "zh": "抗拒"
+        },
+        {
+          "en": "grab",
+          "kk": "græb",
+          "pos": "vt. / n.",
+          "zh": "vt. 拿，抓取、匆忙地做某事（如吃東西、睡覺等）；n. 攫取，搶奪"
+        },
+        {
+          "en": "operate",
+          "kk": "ˋɑpə͵ret",
+          "pos": "vt. / vi.",
+          "zh": "vt. 操作；營運，經營；vi. 運轉；動手術"
+        },
+        {
+          "en": "operator",
+          "kk": "ˋɑpə͵retɚ",
+          "pos": "n.",
+          "zh": "操作人員；接線生，總機"
+        },
+        {
+          "en": "replace",
+          "kk": "rɪˋples",
+          "pos": "vt.",
+          "zh": "替換，取代"
+        },
+        {
+          "en": "electronic",
+          "kk": "ɪlɛkˋtrɑnɪk",
+          "pos": "a.",
+          "zh": "電子的"
+        },
+        {
+          "en": "culture",
+          "kk": "ˋkʌltʃɚ",
+          "pos": "n.",
+          "zh": "文化"
+        },
+        {
+          "en": "grip",
+          "kk": "grɪp",
+          "pos": "vt. / n.",
+          "zh": "vt. 緊握；吸引（注意力）；n. 緊握；理解",
+          "extra": true
+        },
+        {
+          "en": "mechanical",
+          "kk": "məˋkænɪkl",
+          "pos": "a.",
+          "zh": "機械的；機械性的",
+          "extra": true
+        },
+        {
+          "en": "amusement",
+          "kk": "əˋmjuzmənt",
+          "pos": "n.",
+          "zh": "娛樂；消遣，娛樂活動",
+          "extra": true
+        },
+        {
+          "en": "inspire",
+          "kk": "ɪnˋspaɪr",
+          "pos": "vt.",
+          "zh": "鼓舞，激勵，啟發",
+          "extra": true
+        },
+        {
+          "en": "carnival",
+          "kk": "ˋkɑrnəvl",
+          "pos": "n.",
+          "zh": "嘉年華，園遊會",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "an amusement park",
+          "zh": "遊樂園，兒童樂園",
+          "example": "The children are looking forward to going to the amusement park.",
+          "exampleZh": "孩子們期待著去遊樂園。"
+        },
+        {
+          "en": "be traced back to + 明確的時間／時期",
+          "zh": "回溯至⋯(某時)；追溯到⋯(來源)",
+          "example": "Henry's fear of dogs could be traced back to an experience in his childhood.",
+          "exampleZh": "亨利對狗的恐懼可追溯到他孩童時期的一次經驗。"
+        },
+        {
+          "en": "replace A with B",
+          "zh": "以 B 取代 A，把 A 換成 B",
+          "example": "I'm considering replacing my old PC with a notebook.",
+          "exampleZh": "我正考慮把舊的個人電腦換成一臺新的筆記型電腦。",
+          "example2": "Jack decided to replace his old laptop with a newer model.",
+          "example2Zh": "傑克決定用較新款的筆電取代舊的。"
+        },
+        {
+          "en": "be replaced by / with",
+          "zh": "被⋯⋯取代",
+          "example": "The seriously ill actor was replaced by another one.",
+          "exampleZh": "這位重病的演員被另一個人取代了。"
+        },
+        {
+          "en": "a stuffed animal",
+          "zh": "填充動物玩偶",
+          "example": "Sarah has a shelf full of stuffed animals.",
+          "exampleZh": "莎拉有一整個架子的絨毛玩具。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-15-p1",
+          "title": "Lily and the Claw Machine",
+          "sentences": [
+            {
+              "en": "Whenever Lily walks past a claw machine, she can't resist trying her luck.",
+              "zh": "每當莉莉經過夾娃娃機，她總是抗拒不了試試手氣。"
+            },
+            {
+              "en": "The goal is simple: move the claw and grab a prize before time runs out.",
+              "zh": "目標很簡單：移動爪子，在時間結束前抓取一個獎品。"
+            },
+            {
+              "en": "Her bedroom shelf is full of stuffed animals that she has won, from pink bunnies to tiny brown bears.",
+              "zh": "她臥室的架子上擺滿了她夾到的填充動物玩偶，從粉紅色兔子到棕色小熊都有。"
+            },
+            {
+              "en": "However, winning is not easy.",
+              "zh": "然而，要夾到並不容易。"
+            },
+            {
+              "en": "Often the claw does not grip the toy firmly enough, and the toy drops just before it reaches the hole.",
+              "zh": "爪子常常沒有把玩具緊握住，玩具就在快到洞口前掉了下去。"
+            },
+            {
+              "en": "Lily's older brother believes the machine's mechanical arm is set up to be weak on purpose, but Lily keeps playing anyway.",
+              "zh": "莉莉的哥哥認為，機器的機械手臂是故意被設定得很無力，但莉莉還是照玩不誤。"
+            }
+          ],
+          "text": "Whenever Lily walks past a claw machine, she can't {1} trying her luck. The goal is simple: move the claw and {2} a prize before time runs out. Her bedroom shelf is full of {3} that she has won, from pink bunnies to tiny brown bears. However, winning is not easy. Often the claw does not {4} the toy firmly enough, and the toy drops just before it reaches the hole. Lily's older brother believes the machine's {5} arm is set up to be weak on purpose, but Lily keeps playing anyway.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "resist",
+              "options": [
+                "resist",
+                "operate",
+                "inspire",
+                "replace"
+              ],
+              "answer": "resist",
+              "why": "can't resist + V-ing 是「忍不住去做某事」，經過夾娃娃機就忍不住試手氣。operate、inspire、replace 後面都不接 trying her luck 這種動名詞，語意也不通。"
+            },
+            {
+              "no": 2,
+              "target": "grab",
+              "options": [
+                "grab",
+                "resist",
+                "inspire",
+                "replace"
+              ],
+              "answer": "grab",
+              "why": "移動爪子「抓取」獎品，grab a prize。resist a prize（抗拒獎品）與遊戲目標相反；inspire（啟發）的受詞要是人；replace a prize（替換獎品）不是玩家的目標。"
+            },
+            {
+              "no": 3,
+              "target": "a stuffed animal",
+              "options": [
+                "stuffed animals",
+                "operators",
+                "carnivals",
+                "cultures"
+              ],
+              "answer": "stuffed animals",
+              "why": "粉紅兔子、棕色小熊都是「絨毛玩偶」stuffed animals，可以擺滿架子。operators（操作人員）、carnivals（嘉年華）、cultures（文化）都不能擺在架子上。"
+            },
+            {
+              "no": 4,
+              "target": "grip",
+              "options": [
+                "grip",
+                "resist",
+                "inspire",
+                "operate"
+              ],
+              "answer": "grip",
+              "why": "爪子沒有把玩具「緊緊抓住」所以掉下來，grip the toy firmly。resist the toy（抗拒玩具）、inspire the toy（啟發玩具）不合理；operate the toy（操作玩具）與玩具掉落無關。"
+            },
+            {
+              "no": 5,
+              "target": "mechanical",
+              "options": [
+                "mechanical",
+                "carnival",
+                "culture",
+                "amusement"
+              ],
+              "answer": "mechanical",
+              "why": "夾娃娃機的爪臂是「機械的」mechanical arm，形容詞修飾 arm。carnival、culture、amusement 是名詞，放在 machine's 與 arm 之間都不成詞組。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-p2",
+          "title": "A Game with a Long History",
+          "sentences": [
+            {
+              "en": "Claw machines are not a new invention.",
+              "zh": "夾娃娃機並不是新發明。"
+            },
+            {
+              "en": "Their history can be traced back to the early 1900s in the United States.",
+              "zh": "它的歷史可以追溯到 1900 年代初期的美國。"
+            },
+            {
+              "en": "Back then, the machines were not electronic; players turned a handle by hand to move the claw.",
+              "zh": "當時，機器不是電子的；玩家要用手轉動把手來移動爪子。"
+            },
+            {
+              "en": "Later, many of the old handles were replaced by buttons and joysticks.",
+              "zh": "後來，許多舊把手被按鈕和搖桿取代了。"
+            },
+            {
+              "en": "Today, claw machines have become an important part of youth culture in Japan and Taiwan, and new claw machine shops open almost every month.",
+              "zh": "如今，夾娃娃機已成為日本和臺灣年輕人文化的重要一部分，幾乎每個月都有新的夾娃娃店開張。"
+            },
+            {
+              "en": "In some shops, an operator stands nearby to help players and to refill the machines with new prizes.",
+              "zh": "在有些店裡，會有一位操作人員站在旁邊幫忙玩家，並替機器補上新獎品。"
+            }
+          ],
+          "text": "Claw machines are not a new invention. Their history can {1} the early 1900s in the United States. Back then, the machines were not {2}; players turned a handle by hand to move the claw. Later, many of the old handles {3} buttons and joysticks. Today, claw machines have become an important part of youth {4} in Japan and Taiwan, and new claw machine shops open almost every month. In some shops, an {5} stands nearby to help players and to refill the machines with new prizes.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "be traced back to + 明確的時間／時期",
+              "options": [
+                "be traced back to",
+                "be replaced by",
+                "grab",
+                "inspire"
+              ],
+              "answer": "be traced back to",
+              "why": "夾娃娃機的歷史可「追溯到」1900 年代初期，be traced back to + 時期。be replaced by the early 1900s（被 1900 年代取代）說不通；grab、inspire 的受詞不能是時代。"
+            },
+            {
+              "no": 2,
+              "target": "electronic",
+              "options": [
+                "electronic",
+                "culture",
+                "carnival",
+                "operator"
+              ],
+              "answer": "electronic",
+              "why": "分號後說玩家要用手轉把手，可見當時的機器不是「電子的」，were not electronic。culture、carnival、operator 是可數或不可數名詞，不能直接當 were not 的形容詞補語。"
+            },
+            {
+              "no": 3,
+              "target": "be replaced by / with",
+              "options": [
+                "were replaced by",
+                "were traced back to",
+                "grabbed",
+                "resisted"
+              ],
+              "answer": "were replaced by",
+              "why": "Later（後來）舊把手「被按鈕和搖桿取代」，be replaced by，主詞 handles 是複數、過去式用 were。were traced back to buttons（追溯到按鈕）不合時序；handles grabbed／resisted buttons（把手抓／抗拒按鈕）不合理。"
+            },
+            {
+              "no": 4,
+              "target": "culture",
+              "options": [
+                "culture",
+                "operator",
+                "carnival",
+                "grip"
+              ],
+              "answer": "culture",
+              "why": "youth culture 是「年輕人文化」，夾娃娃成為日本與臺灣年輕人文化的一部分。operator（操作員）、carnival（嘉年華）、grip（緊握）都不能和 youth 組成這個意思。"
+            },
+            {
+              "no": 5,
+              "target": "operator",
+              "options": [
+                "operator",
+                "culture",
+                "amusement",
+                "carnival"
+              ],
+              "answer": "operator",
+              "why": "站在旁邊幫忙玩家、補充獎品的是「店員、操作人員」operator，主詞要是人。culture、amusement、carnival 都不是人，不能 stand nearby to help players。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-15-p3",
+          "title": "Handmade Prizes at the Carnival",
+          "sentences": [
+            {
+              "en": "Every spring, our town holds a carnival with games, live music, and food stands.",
+              "zh": "每年春天，我們鎮上都會舉辦一場有遊戲、現場音樂和小吃攤的嘉年華。"
+            },
+            {
+              "en": "It is much smaller than an amusement park, but it feels just as exciting.",
+              "zh": "它比遊樂園小得多，但感覺一樣刺激。"
+            },
+            {
+              "en": "This year, Mr. Lin, who operates the popular claw machine booth, tried something new.",
+              "zh": "今年，經營熱門夾娃娃攤位的林先生嘗試了新做法。"
+            },
+            {
+              "en": "He decided to replace the usual plastic prizes with handmade toys made by local children.",
+              "zh": "他決定以當地孩子做的手作玩具取代平常的塑膠獎品。"
+            },
+            {
+              "en": "Players loved the idea, and the booth had the longest line all weekend.",
+              "zh": "玩家們很喜歡這個點子，整個週末那個攤位都大排長龍。"
+            },
+            {
+              "en": "The children's toys were so cute that they inspired many other kids to start making toys of their own.",
+              "zh": "孩子們的玩具可愛到啟發了許多其他孩子也開始自己做玩具。"
+            }
+          ],
+          "text": "Every spring, our town holds a {1} with games, live music, and food stands. It is much smaller than {2}, but it feels just as exciting. This year, Mr. Lin, who {3} the popular claw machine booth, tried something new. He decided to {4} the usual plastic prizes with handmade toys made by local children. Players loved the idea, and the booth had the longest line all weekend. The children's toys were so cute that they {5} many other kids to start making toys of their own.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "carnival",
+              "options": [
+                "carnival",
+                "culture",
+                "operator",
+                "grip"
+              ],
+              "answer": "carnival",
+              "why": "有遊戲、現場音樂和小吃攤的活動是「嘉年華、園遊會」carnival，可以被 hold（舉辦）。culture（文化）、operator（操作員）、grip（緊握）都不能被舉辦，也不會有小吃攤。"
+            },
+            {
+              "no": 2,
+              "target": "an amusement park",
+              "options": [
+                "an amusement park",
+                "a stuffed animal",
+                "an operator",
+                "a culture"
+              ],
+              "answer": "an amusement park",
+              "why": "園遊會比「遊樂園」小得多，但一樣刺激，拿來比較的要是同類的遊玩場所。a stuffed animal（絨毛玩偶）、an operator（操作員）比園遊會小得多，比較沒有意義；a culture 不能比大小。"
+            },
+            {
+              "no": 3,
+              "target": "operate",
+              "options": [
+                "operates",
+                "resists",
+                "inspires",
+                "replaces"
+              ],
+              "answer": "operates",
+              "why": "林先生是「經營」夾娃娃攤位的人，operate a booth；主詞 who 指 Mr. Lin，用第三人稱單數 operates。resists／inspires the booth（抗拒／啟發攤位）不合理；replaces the booth 與後文他在攤位上試新做法矛盾。"
+            },
+            {
+              "no": 4,
+              "target": "replace A with B",
+              "options": [
+                "replace",
+                "resist",
+                "grab",
+                "operate"
+              ],
+              "answer": "replace",
+              "why": "replace A with B 是「把 A 換成 B」，把塑膠獎品換成孩子們的手作玩具，後面的 with 是線索。resist、grab、operate 都不能和 with 構成「以 B 取代 A」的意思。"
+            },
+            {
+              "no": 5,
+              "target": "inspire",
+              "options": [
+                "inspired",
+                "resisted",
+                "operated",
+                "replaced"
+              ],
+              "answer": "inspired",
+              "why": "inspire sb to V 是「激勵某人去做某事」，可愛的玩具激勵其他孩子也開始做玩具。resisted、operated、replaced 都不能接「人 + to V」表示激勵。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16",
+      "label": "12/16",
+      "words": [
+        {
+          "en": "press",
+          "kk": "prɛs",
+          "pos": "vt. / vi. / n.",
+          "zh": "vt. & vi. 按，（擠）壓；按（按鈕等）；n. 新聞界，記者（集合名詞，不可數）；vt. 熨平；竭力勸說，催促"
+        },
+        {
+          "en": "attempt",
+          "kk": "əˋtɛmpt",
+          "pos": "n. / vt.",
+          "zh": "n. & vt. 企圖，嘗試"
+        },
+        {
+          "en": "position",
+          "kk": "pəˋzɪʃən",
+          "pos": "n. / vt.",
+          "zh": "n. 位置；姿勢；地位；立場；職務；vt. 放置；定位（某產品）"
+        },
+        {
+          "en": "program",
+          "kk": "ˋprogræm",
+          "pos": "vt. / n.",
+          "zh": "vt. 為（電腦）設計程式〔美〕；n. 節目；（電腦）程式"
+        },
+        {
+          "en": "tightly",
+          "kk": "ˋtaɪtlɪ",
+          "pos": "adv.",
+          "zh": "牢固地，緊緊地"
+        },
+        {
+          "en": "encourage",
+          "kk": "ɪnˋkɝɪdʒ",
+          "pos": "vt.",
+          "zh": "鼓勵；助長，促進"
+        },
+        {
+          "en": "desirable",
+          "kk": "dɪˋzaɪrəbl",
+          "pos": "a.",
+          "zh": "適合的，妥當的；值得嚮往的，合意的"
+        },
+        {
+          "en": "psychological",
+          "kk": "͵saɪkəˋlɑdʒɪkl",
+          "pos": "a.",
+          "zh": "心理（上）的，心理學的",
+          "extra": true
+        },
+        {
+          "en": "reward",
+          "kk": "rɪˋwɔrd",
+          "pos": "n. / vt.",
+          "zh": "n. 報答，報償，回報；報酬；vt. 報答，獎賞",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "be in one´s hands",
+          "zh": "在某人的掌控之中",
+          "example": "The final decision is in Fred’s hands.",
+          "exampleZh": "最後的決定掌握在弗瑞德的手中。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-16-p1",
+          "title": "Why Is It So Hard to Stop?",
+          "sentences": [
+            {
+              "en": "Why do people keep playing claw machines even when they rarely win?",
+              "zh": "為什麼人們很少夾到，卻還是一直玩夾娃娃機？"
+            },
+            {
+              "en": "Experts say the main reason is psychological.",
+              "zh": "專家說，主要原因是心理上的。"
+            },
+            {
+              "en": "Each time players almost win, their brains get excited, and this feeling encourages them to try one more time.",
+              "zh": "每次玩家差一點就夾到時，大腦就會興奮起來，而這種感覺鼓勵他們再試一次。"
+            },
+            {
+              "en": "The machines also show desirable prizes, such as popular toys and the latest gadgets, right behind the glass, so players can see exactly what they might take home.",
+              "zh": "機器還把令人嚮往的獎品，例如熱門玩具和最新的小玩意，擺在玻璃後面，讓玩家清楚看到自己可能帶回家的東西。"
+            },
+            {
+              "en": "When a player finally succeeds after many failed attempts, the reward feels even sweeter, and the player often comes back the next day.",
+              "zh": "當玩家經過多次失敗的嘗試終於成功時，那份回報感覺更加甜美，而這位玩家常常隔天又會回來。"
+            }
+          ],
+          "text": "Why do people keep playing claw machines even when they rarely win? Experts say the main reason is {1}. Each time players almost win, their brains get excited, and this feeling {2} them to try one more time. The machines also show {3} prizes, such as popular toys and the latest gadgets, right behind the glass, so players can see exactly what they might take home. When a player finally succeeds after many failed {4}, the {5} feels even sweeter, and the player often comes back the next day.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "psychological",
+              "options": [
+                "psychological",
+                "tightly",
+                "pressed",
+                "positioned"
+              ],
+              "answer": "psychological",
+              "why": "下一句說大腦感到興奮，可見主因是「心理上的」，the main reason is psychological。tightly 是副詞，不能當 is 的補語；pressed、positioned 當補語會變成「理由被按壓／被放置」，說不通。"
+            },
+            {
+              "no": 2,
+              "target": "encourage",
+              "options": [
+                "encourages",
+                "programs",
+                "positions",
+                "rewards"
+              ],
+              "answer": "encourages",
+              "why": "encourage sb to V 是「鼓勵某人做某事」，興奮感促使玩家再試一次；主詞 this feeling 用第三人稱單數。reward 的用法是 reward sb for sth，不接 to V；programs、positions them to try 語意不通。"
+            },
+            {
+              "no": 3,
+              "target": "desirable",
+              "options": [
+                "desirable",
+                "psychological",
+                "tightly",
+                "attempted"
+              ],
+              "answer": "desirable",
+              "why": "熱門玩具和最新的小玩意是「令人想要的」獎品，desirable prizes。psychological prizes（心理的獎品）不合理；tightly 是副詞，不能修飾名詞；attempted prizes（被嘗試的獎品）說不通。"
+            },
+            {
+              "no": 4,
+              "target": "attempt",
+              "options": [
+                "attempts",
+                "rewards",
+                "programs",
+                "positions"
+              ],
+              "answer": "attempts",
+              "why": "after many failed attempts 是「經過多次失敗的嘗試」。failed rewards（失敗的報酬）、failed positions（失敗的位置）不合理；failed programs 是「失敗的計畫或程式」，與玩家夾娃娃無關。"
+            },
+            {
+              "no": 5,
+              "target": "reward",
+              "options": [
+                "reward",
+                "program",
+                "position",
+                "press"
+              ],
+              "answer": "reward",
+              "why": "努力很多次後終於成功，這份「回報」感覺格外甜美，the reward feels sweeter。the program、the position、the press（新聞界）都不會「感覺甜美」。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-16-p2",
+          "title": "Ryan's Claw Machine Game",
+          "sentences": [
+            {
+              "en": "For his computer class project, Ryan decided to program a simple claw machine game.",
+              "zh": "為了電腦課的作業，萊恩決定為一款簡單的夾娃娃機遊戲設計程式。"
+            },
+            {
+              "en": "In his game, players use the arrow keys to move the claw to the right position above a prize.",
+              "zh": "在他的遊戲裡，玩家用方向鍵把爪子移到獎品上方的正確位置。"
+            },
+            {
+              "en": "Then they press the space bar to drop the claw.",
+              "zh": "接著他們按下空白鍵讓爪子落下。"
+            },
+            {
+              "en": "If the claw holds the prize tightly enough, it carries the prize to the exit and the player scores a point.",
+              "zh": "如果爪子把獎品抓得夠緊，就會把獎品送到出口，玩家得一分。"
+            },
+            {
+              "en": "Ryan is proud that, unlike in many real machines, the result is in the players' hands: players win because of their skill, not because of luck.",
+              "zh": "萊恩很自豪的是，和許多真的機器不同，結果掌握在玩家手中：玩家贏靠的是技術，不是運氣。"
+            }
+          ],
+          "text": "For his computer class project, Ryan decided to {1} a simple claw machine game. In his game, players use the arrow keys to move the claw to the right {2} above a prize. Then they {3} the space bar to drop the claw. If the claw holds the prize {4} enough, it carries the prize to the exit and the player scores a point. Ryan is proud that, unlike in many real machines, the result is {5}: players win because of their skill, not because of luck.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "program",
+              "options": [
+                "program",
+                "encourage",
+                "reward",
+                "press"
+              ],
+              "answer": "program",
+              "why": "電腦課作業要「寫程式做出」一個遊戲，program a game。encourage a game（鼓勵遊戲）、reward a game（獎賞遊戲）不合理；press a game（按壓遊戲）也說不通。"
+            },
+            {
+              "no": 2,
+              "target": "position",
+              "options": [
+                "position",
+                "reward",
+                "program",
+                "attempt"
+              ],
+              "answer": "position",
+              "why": "用方向鍵把爪子移到獎品上方的正確「位置」，the right position。the right reward／program／attempt above a prize 都不是爪子能移動到的地方。"
+            },
+            {
+              "no": 3,
+              "target": "press",
+              "options": [
+                "press",
+                "encourage",
+                "reward",
+                "attempt"
+              ],
+              "answer": "press",
+              "why": "按下空白鍵讓爪子落下，press the space bar。encourage、reward 的受詞要是人；attempt the space bar（嘗試空白鍵）說不通。"
+            },
+            {
+              "no": 4,
+              "target": "tightly",
+              "options": [
+                "tightly",
+                "desirable",
+                "psychological",
+                "attempted"
+              ],
+              "answer": "tightly",
+              "why": "動詞 holds 要用副詞修飾，爪子把獎品抓得夠「緊」，holds the prize tightly enough。desirable、psychological 是形容詞，不能修飾動詞；attempted 是動詞過去分詞，放這裡不通。"
+            },
+            {
+              "no": 5,
+              "target": "be in one´s hands",
+              "options": [
+                "in the players' hands",
+                "around the corner",
+                "by the way",
+                "poles apart"
+              ],
+              "answer": "in the players' hands",
+              "why": "冒號後說輸贏靠技術不靠運氣，表示結果「掌握在玩家手中」，be in one's hands。around the corner（即將來臨）、by the way（順帶一提）、poles apart（截然不同）都不符合冒號後的說明。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17",
+      "label": "12/17",
+      "words": [
+        {
+          "en": "border",
+          "kk": "ˋbɔrdɚ",
+          "pos": "n. / vt. / vi.",
+          "zh": "n. 邊 / 國界；（裝飾的）邊框；vt. & vi. 與……有共同邊界，與……接壤"
+        },
+        {
+          "en": "geography",
+          "kk": "dʒɪˋɑgrəfɪ",
+          "pos": "n.",
+          "zh": "地理"
+        },
+        {
+          "en": "process",
+          "kk": "ˋprɑsɛs",
+          "pos": "vt. / n.",
+          "zh": "vt. 消化，處理（艱難、悲傷的事情）；n. 過程"
+        },
+        {
+          "en": "printing",
+          "kk": "ˈprɪntɪŋ",
+          "pos": "n.",
+          "zh": "印刷（術）"
+        },
+        {
+          "en": "detailed",
+          "kk": "ˋdiˋteld",
+          "pos": "a.",
+          "zh": "詳盡的"
+        },
+        {
+          "en": "relaxation",
+          "kk": "͵rilæksˋeʃən",
+          "pos": "n.",
+          "zh": "放鬆"
+        },
+        {
+          "en": "surprisingly",
+          "kk": "səˋpraɪzɪŋlɪ",
+          "pos": "adv.",
+          "zh": "出乎意料地，令人驚訝地",
+          "extra": true
+        },
+        {
+          "en": "cardboard",
+          "kk": "ˋkɑrd͵bord",
+          "pos": "n.",
+          "zh": "硬紙板",
+          "extra": true
+        },
+        {
+          "en": "masterpiece",
+          "kk": "ˋmæstɚ͵pis",
+          "pos": "n.",
+          "zh": "名作；傑作",
+          "extra": true
+        },
+        {
+          "en": "pastime",
+          "kk": "ˋpæs͵taɪm",
+          "pos": "n.",
+          "zh": "消遣",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "pass the time",
+          "zh": "打發時間",
+          "example": "On the train to Hualien, Bob and Mark passed the time by playing cards.",
+          "exampleZh": "在往花蓮的火車上,鮑勃和馬克玩牌殺時間。"
+        },
+        {
+          "en": "go back + 一段時間",
+          "zh": "往前回溯若干時間",
+          "example": "The festival goes back at least 100 years.",
+          "exampleZh": "這個節日至少可以追溯至一百年前。"
+        },
+        {
+          "en": "in the process",
+          "zh": "在過程中",
+          "example": "Although Emma made a few mistakes in the process, she still finished the project.",
+          "exampleZh": "雖然艾瑪在過程中犯了一些錯誤，但她最終還是完成了專案。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-17-p1",
+          "title": "The Story of Jigsaw Puzzles",
+          "sentences": [
+            {
+              "en": "The history of jigsaw puzzles goes back about 250 years.",
+              "zh": "拼圖的歷史可以往前回溯大約 250 年。"
+            },
+            {
+              "en": "In the 1760s, a London mapmaker glued a map onto a thin piece of wood and cut it into pieces along the borders of each country.",
+              "zh": "1760 年代，一位倫敦的地圖製作師把地圖黏在一塊薄木板上，再沿著各國的國界切成小塊。"
+            },
+            {
+              "en": "Teachers used his puzzles to help students learn geography.",
+              "zh": "老師們用他的拼圖幫助學生學地理。"
+            },
+            {
+              "en": "Later, as printing became cheaper, puzzles with all kinds of pictures appeared.",
+              "zh": "後來，隨著印刷變得便宜，各式各樣圖案的拼圖就出現了。"
+            },
+            {
+              "en": "In the 1930s, companies began making puzzles from cardboard instead of wood, so almost every family could afford one.",
+              "zh": "1930 年代，公司開始用硬紙板取代木頭來做拼圖，所以幾乎家家戶戶都買得起。"
+            },
+            {
+              "en": "Today, some puzzles have thousands of pieces and show detailed copies of famous paintings.",
+              "zh": "如今，有些拼圖有數千片，呈現名畫詳盡的複製圖。"
+            },
+            {
+              "en": "Finishing one can feel like creating a masterpiece of your own.",
+              "zh": "拼完一幅，感覺就像創作出一件屬於自己的傑作。"
+            }
+          ],
+          "text": "The history of jigsaw puzzles {1} about 250 years. In the 1760s, a London mapmaker glued a map onto a thin piece of wood and cut it into pieces along the {2} of each country. Teachers used his puzzles to help students learn {3}. Later, as {4} became cheaper, puzzles with all kinds of pictures appeared. In the 1930s, companies began making puzzles from {5} instead of wood, so almost every family could afford one. Today, some puzzles have thousands of pieces and show {6} copies of famous paintings. Finishing one can feel like creating a {7} of your own.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "go back + 一段時間",
+              "options": [
+                "goes back",
+                "passes the time",
+                "processes",
+                "borders"
+              ],
+              "answer": "goes back",
+              "why": "go back + 一段時間 是「往前回溯若干時間」，拼圖的歷史可回溯約 250 年，主詞 history 用 goes。passes the time（打發時間）的主詞要是人；processes、borders about 250 years 都不成義。"
+            },
+            {
+              "no": 2,
+              "target": "border",
+              "options": [
+                "borders",
+                "pastimes",
+                "masterpieces",
+                "printings"
+              ],
+              "answer": "borders",
+              "why": "把地圖沿著各國的「國界」切成小塊，along the borders of each country。pastimes（消遣）、masterpieces（傑作）、printings（印刷）都不能沿著它切地圖。"
+            },
+            {
+              "no": 3,
+              "target": "geography",
+              "options": [
+                "geography",
+                "relaxation",
+                "cardboard",
+                "pastime"
+              ],
+              "answer": "geography",
+              "why": "用拼成的地圖幫學生學「地理」，前文的 mapmaker、map、country 都是線索。relaxation（放鬆）、cardboard（硬紙板）、pastime（消遣）都不是學科。"
+            },
+            {
+              "no": 4,
+              "target": "printing",
+              "options": [
+                "printing",
+                "geography",
+                "relaxation",
+                "border"
+              ],
+              "answer": "printing",
+              "why": "「印刷」變便宜後，才出現各式圖案的拼圖，as printing became cheaper。geography、relaxation 無所謂便宜；border（邊界）變便宜說不通。"
+            },
+            {
+              "no": 5,
+              "target": "cardboard",
+              "options": [
+                "cardboard",
+                "geography",
+                "relaxation",
+                "masterpiece"
+              ],
+              "answer": "cardboard",
+              "why": "instead of wood 表示換成另一種材料，「硬紙板」比木頭便宜，所以家家戶戶買得起。geography、relaxation 不是材料；masterpiece 是可數名詞且不是材料。"
+            },
+            {
+              "no": 6,
+              "target": "detailed",
+              "options": [
+                "detailed",
+                "surprisingly",
+                "geography",
+                "relaxation"
+              ],
+              "answer": "detailed",
+              "why": "幾千片的拼圖可以呈現名畫「細緻詳盡的」複製圖，detailed copies，形容詞修飾名詞。surprisingly 是副詞，不能直接修飾 copies；geography、relaxation 與 copies 不成詞組。"
+            },
+            {
+              "no": 7,
+              "target": "masterpiece",
+              "options": [
+                "masterpiece",
+                "geography",
+                "relaxation",
+                "border"
+              ],
+              "answer": "masterpiece",
+              "why": "完成一幅名畫拼圖，感覺像創作了自己的「傑作」，a masterpiece of your own，呼應前句的 famous paintings。geography、relaxation 是不可數名詞，不用 a；a border of your own（自己的邊界）不合文意。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-17-p2",
+          "title": "My Grandmother's Favorite Hobby",
+          "sentences": [
+            {
+              "en": "For my grandmother, doing jigsaw puzzles is more than just a pastime.",
+              "zh": "對我奶奶來說，拼拼圖不只是一種消遣。"
+            },
+            {
+              "en": "She started during a long, snowy winter, when she was stuck at home and needed something to pass the time.",
+              "zh": "她是在一個漫長下雪的冬天開始的，那時她被困在家裡，需要做點事來打發時間。"
+            },
+            {
+              "en": "Now she says that puzzles bring her deep relaxation after a busy day.",
+              "zh": "現在她說，忙碌了一天之後，拼圖能帶給她深深的放鬆。"
+            },
+            {
+              "en": "Surprisingly, she can finish a 1,000-piece puzzle in less than a week.",
+              "zh": "出乎意料地，她不到一週就能拼完一幅一千片的拼圖。"
+            },
+            {
+              "en": "Last year, after her best friend moved abroad, puzzles helped her slowly process her loneliness.",
+              "zh": "去年她最好的朋友搬到國外後，拼圖幫助她慢慢消化了孤單的感覺。"
+            },
+            {
+              "en": "She also joined a local puzzle club and made many new friends in the process.",
+              "zh": "她還加入了當地的拼圖社，在過程中交到了許多新朋友。"
+            }
+          ],
+          "text": "For my grandmother, doing jigsaw puzzles is more than just a {1}. She started during a long, snowy winter, when she was stuck at home and needed something to {2}. Now she says that puzzles bring her deep {3} after a busy day. {4}, she can finish a 1,000-piece puzzle in less than a week. Last year, after her best friend moved abroad, puzzles helped her slowly {5} her loneliness. She also joined a local puzzle club and made many new friends {6}.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "pastime",
+              "options": [
+                "pastime",
+                "border",
+                "printing",
+                "geography"
+              ],
+              "answer": "pastime",
+              "why": "more than just a pastime 是「不只是消遣」，doing puzzles 是一種活動。a border、a printing、a geography 都不能用來描述拼圖這項嗜好。"
+            },
+            {
+              "no": 2,
+              "target": "pass the time",
+              "options": [
+                "pass the time",
+                "go back",
+                "in the process",
+                "surprisingly"
+              ],
+              "answer": "pass the time",
+              "why": "大雪天被困在家，需要做點事來「打發時間」，something to pass the time。something to go back 說不通；in the process、surprisingly 不能接在不定詞 to 後面。"
+            },
+            {
+              "no": 3,
+              "target": "relaxation",
+              "options": [
+                "relaxation",
+                "geography",
+                "printing",
+                "cardboard"
+              ],
+              "answer": "relaxation",
+              "why": "忙碌一天後，拼圖帶給她深深的「放鬆」，deep relaxation。geography、printing、cardboard 都不是能被「帶給」人的感受。"
+            },
+            {
+              "no": 4,
+              "target": "surprisingly",
+              "options": [
+                "Surprisingly",
+                "Detailed",
+                "Masterpiece",
+                "Cardboard"
+              ],
+              "answer": "Surprisingly",
+              "why": "一週內拼完一千片快得驚人，句首用副詞 Surprisingly（令人驚訝地）修飾整句。Detailed 是形容詞，Masterpiece、Cardboard 是名詞，都不能單獨放在句首加逗號修飾整句。"
+            },
+            {
+              "no": 5,
+              "target": "process",
+              "options": [
+                "process",
+                "border",
+                "cardboard",
+                "pastime"
+              ],
+              "answer": "process",
+              "why": "process 當動詞是「消化、處理（難過的情緒）」，拼圖幫她慢慢消化孤單感。border 當動詞是「與……接壤」，不能接 loneliness；cardboard、pastime 是名詞，不能接在 helped her slowly 後面當動詞。"
+            },
+            {
+              "no": 6,
+              "target": "in the process",
+              "options": [
+                "in the process",
+                "around the corner",
+                "poles apart",
+                "go back"
+              ],
+              "answer": "in the process",
+              "why": "參加拼圖社，「在過程中」還交到許多新朋友，in the process 放句尾。around the corner（即將來臨）、poles apart（截然不同）不能修飾 made friends；go back 是動詞片語，不能放句尾。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-18",
+      "label": "12/18",
+      "words": [
+        {
+          "en": "sharp",
+          "kk": "ʃɑrp",
+          "pos": "adv. / adj.",
+          "zh": "adv. （時間）整；adj. 銳利的；敏銳的；（疼痛）劇烈的；（衣著）時髦的；清晰的"
+        },
+        {
+          "en": "focus",
+          "kk": "ˋfokəs",
+          "pos": "vt. / vi. / n.",
+          "zh": "vt. & vi. （使）集中；n. 焦點，重點"
+        },
+        {
+          "en": "strategy",
+          "kk": "ˋstrætədʒɪ",
+          "pos": "n.",
+          "zh": "策略，謀略"
+        },
+        {
+          "en": "occupy",
+          "kk": "ˋɑkjə͵paɪ",
+          "pos": "vt.",
+          "zh": "擁有（某職務）；占據，占用；使忙碌"
+        },
+        {
+          "en": "fit",
+          "kk": "fɪt",
+          "pos": "adj. / adv. / n. / vt. / vi.",
+          "zh": "adj. 健康的；合適的；adv. 充滿，非常；n. 合適 / 身；vt. & vi. 適合；vi. 合身"
+        },
+        {
+          "en": "satisfaction",
+          "kk": "͵sætɪsˋfækʃən",
+          "pos": "n.",
+          "zh": "滿足，滿意",
+          "extra": true
+        },
+        {
+          "en": "achievement",
+          "kk": "əˋtʃivmənt",
+          "pos": "n.",
+          "zh": "成就",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "put together... / put... together",
+          "zh": "組裝／裝配⋯⋯；整理／湊成⋯⋯",
+          "example": "My little brother is good at putting together model cars.",
+          "exampleZh": "我家小弟很會組裝模型玩具車。",
+          "example2": "Lucy put together all her notes for the exam.",
+          "example2Zh": "露西整理了她所有的考試筆記。"
+        },
+        {
+          "en": "come together",
+          "zh": "聚集",
+          "example": "My friends and family came together on the day of our wedding.",
+          "exampleZh": "在我們婚禮當天,親友們都齊聚一堂。"
+        },
+        {
+          "en": "stay focused",
+          "zh": "保持專注",
+          "example": "Ian tried to stay focused during the meeting.",
+          "exampleZh": "伊恩試圖在會議中保持專注。"
+        },
+        {
+          "en": "search for sth",
+          "zh": "尋找某事物",
+          "example": "The police have been searching for the missing child for nearly two weeks.",
+          "exampleZh": "警方尋找那名失蹤兒童已經將近 2 星期了。"
+        },
+        {
+          "en": "switch from A to B",
+          "zh": "從 A 轉換到 B",
+          "example": "Ella switched from a small apartment to a larger one.",
+          "exampleZh": "艾拉從小公寓搬到較大的公寓。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-18-p1",
+          "title": "Friday Puzzle Night",
+          "sentences": [
+            {
+              "en": "Every Friday at seven o'clock sharp, my whole family comes together in the living room for puzzle night.",
+              "zh": "每個星期五七點整，我們全家都會聚集在客廳舉辦拼圖之夜。"
+            },
+            {
+              "en": "Last week, we put together a 500-piece puzzle of a mountain lake.",
+              "zh": "上週，我們組裝了一幅 500 片的山中湖泊拼圖。"
+            },
+            {
+              "en": "My older sister has a clever strategy: she always finds all the edge pieces first.",
+              "zh": "我姊姊有個聰明的策略：她總是先把所有邊緣的拼片找出來。"
+            },
+            {
+              "en": "My dad likes to search for pieces of the same color, like the blue sky or the green trees.",
+              "zh": "爸爸喜歡尋找相同顏色的拼片，像是藍天或綠樹。"
+            },
+            {
+              "en": "Whenever two pieces fit perfectly, my little brother cheers so loudly that our dog starts barking.",
+              "zh": "每當兩片拼圖完美吻合，我弟弟就會大聲歡呼，吵得我們家的狗開始吠叫。"
+            },
+            {
+              "en": "By ten o'clock, the lake is usually finished, and we are all ready for bed.",
+              "zh": "到了十點，湖泊通常已經拼完，我們也都準備去睡覺了。"
+            }
+          ],
+          "text": "Every Friday at seven o'clock {1}, my whole family {2} in the living room for puzzle night. Last week, we {3} a 500-piece puzzle of a mountain lake. My older sister has a clever {4}: she always finds all the edge pieces first. My dad likes to {5} pieces of the same color, like the blue sky or the green trees. Whenever two pieces {6} perfectly, my little brother cheers so loudly that our dog starts barking. By ten o'clock, the lake is usually finished, and we are all ready for bed.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "sharp",
+              "options": [
+                "sharp",
+                "fit",
+                "together",
+                "occupied"
+              ],
+              "answer": "sharp",
+              "why": "sharp 當副詞放在時間後面表示「（時間）整」，seven o'clock sharp 是七點整。fit、together、occupied 放在時間後面都不成義。"
+            },
+            {
+              "no": 2,
+              "target": "come together",
+              "options": [
+                "comes together",
+                "puts together",
+                "searches for",
+                "switches from"
+              ],
+              "answer": "comes together",
+              "why": "全家人在客廳「聚集」玩拼圖，come together；主詞 family 視為一個整體用 comes。puts together、searches for、switches from 後面都必須接受詞，這裡直接接 in the living room，不完整。"
+            },
+            {
+              "no": 3,
+              "target": "put together... / put... together",
+              "options": [
+                "put together",
+                "came together",
+                "occupied",
+                "switched from"
+              ],
+              "answer": "put together",
+              "why": "put together a puzzle 是「拼好一幅拼圖」（組裝、湊成）。came together 是不及物，不接 a puzzle；occupied a puzzle（占據拼圖）不合理；switched from a puzzle 缺 to B，語意也不完整。"
+            },
+            {
+              "no": 4,
+              "target": "strategy",
+              "options": [
+                "strategy",
+                "satisfaction",
+                "achievement",
+                "fit"
+              ],
+              "answer": "strategy",
+              "why": "冒號後說明她「總是先找邊框的拼片」，這是一種做法，也就是「策略」，a clever strategy。satisfaction（滿足）、achievement（成就）不是做法；a clever fit 說不通。"
+            },
+            {
+              "no": 5,
+              "target": "search for sth",
+              "options": [
+                "search for",
+                "come together",
+                "switch from",
+                "stay focused"
+              ],
+              "answer": "search for",
+              "why": "爸爸喜歡「尋找」同顏色的拼片，search for + 受詞。come together、stay focused 不接受詞；switch from pieces 缺 to B，語意不完整。"
+            },
+            {
+              "no": 6,
+              "target": "fit",
+              "options": [
+                "fit",
+                "occupy",
+                "focus",
+                "sharp"
+              ],
+              "answer": "fit",
+              "why": "兩片拼圖完美「吻合」，fit 當不及物動詞是「合適、吻合」，主詞 two pieces 用原形。occupy 是及物動詞，後面要有受詞；pieces focus perfectly（拼片集中）不成義；sharp 不是動詞。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-18-p2",
+          "title": "Why Puzzles Are Good for You",
+          "sentences": [
+            {
+              "en": "Doing jigsaw puzzles is a great way to train your brain.",
+              "zh": "拼拼圖是訓練大腦的好方法。"
+            },
+            {
+              "en": "To finish one, you need to focus on tiny details such as shapes and colors.",
+              "zh": "要拼完一幅，你必須把注意力集中在形狀和顏色這類微小的細節上。"
+            },
+            {
+              "en": "This practice helps people stay focused for a long time, which is a useful skill at school and at work.",
+              "zh": "這種練習幫助人們長時間保持專注，這在學校和工作上都是很有用的能力。"
+            },
+            {
+              "en": "Puzzles can also occupy your mind when you feel bored or worried.",
+              "zh": "當你覺得無聊或擔心時，拼圖也能占據你的心思。"
+            },
+            {
+              "en": "Many people enjoy the satisfaction of placing the very last piece.",
+              "zh": "許多人享受放上最後一片拼圖時的滿足。"
+            },
+            {
+              "en": "For a beginner, completing a 1,000-piece puzzle is a real achievement.",
+              "zh": "對初學者來說，完成一幅一千片的拼圖是真正的成就。"
+            },
+            {
+              "en": "Some people have even switched from watching TV to doing puzzles in the evening.",
+              "zh": "有些人甚至在晚上從看電視轉換成拼拼圖。"
+            }
+          ],
+          "text": "Doing jigsaw puzzles is a great way to train your brain. To finish one, you need to {1} on tiny details such as shapes and colors. This practice helps people {2} for a long time, which is a useful skill at school and at work. Puzzles can also {3} your mind when you feel bored or worried. Many people enjoy the {4} of placing the very last piece. For a beginner, completing a 1,000-piece puzzle is a real {5}. Some people have even {6} watching TV to doing puzzles in the evening.",
+          "blanks": [
+            {
+              "no": 1,
+              "target": "focus",
+              "options": [
+                "focus",
+                "occupy",
+                "fit",
+                "strategy"
+              ],
+              "answer": "focus",
+              "why": "focus on 是「專注於」，要專注在形狀、顏色等細節上。occupy 不接 on；fit on details 不成義；strategy 是名詞，不能接在 need to 後面。"
+            },
+            {
+              "no": 2,
+              "target": "stay focused",
+              "options": [
+                "stay focused",
+                "put together",
+                "search for",
+                "switch from"
+              ],
+              "answer": "stay focused",
+              "why": "這種練習幫助人「長時間保持專注」，stay focused for a long time。put together、search for、switch from 後面都必須接受詞，這裡直接接 for a long time，不完整。"
+            },
+            {
+              "no": 3,
+              "target": "occupy",
+              "options": [
+                "occupy",
+                "fit",
+                "achievement",
+                "strategy"
+              ],
+              "answer": "occupy",
+              "why": "occupy 有「使忙碌、占據」的意思，無聊或焦慮時拼圖可以讓腦子有事做。fit your mind（適合你的腦子）不合語意；achievement、strategy 是名詞，不能接在 can also 後面。"
+            },
+            {
+              "no": 4,
+              "target": "satisfaction",
+              "options": [
+                "satisfaction",
+                "sharp",
+                "occupy",
+                "together"
+              ],
+              "answer": "satisfaction",
+              "why": "享受放下最後一片拼圖的「滿足感」，enjoy the satisfaction of + V-ing。sharp 是形容詞或副詞、occupy 是動詞、together 是副詞，都不能放在 the 後面當名詞。"
+            },
+            {
+              "no": 5,
+              "target": "achievement",
+              "options": [
+                "achievement",
+                "strategy",
+                "occupy",
+                "sharp"
+              ],
+              "answer": "achievement",
+              "why": "對初學者來說，完成一千片拼圖是真正的「成就」，a real achievement。a real strategy（真正的策略）與「完成拼圖」不合；occupy 是動詞、sharp 是形容詞，都不能接在 a real 後面當名詞。"
+            },
+            {
+              "no": 6,
+              "target": "switch from A to B",
+              "options": [
+                "switched from",
+                "searched for",
+                "put together",
+                "come together"
+              ],
+              "answer": "switched from",
+              "why": "switch from A to B 是「從 A 轉換到 B」，晚上從看電視改成拼拼圖，後面的 to doing puzzles 是線索。searched for、put together 都不能搭配 to B；come together 不接受詞。"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
