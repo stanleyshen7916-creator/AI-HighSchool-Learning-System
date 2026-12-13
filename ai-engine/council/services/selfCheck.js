@@ -5,7 +5,8 @@
    solve(prompt) 由呼叫端注入（localWriter.answer），方便測試。 */
 const { blocksOf } = require('./draftFormat');
 
-const OPTION_RE = /[（(]\s*([A-E])\s*[)）]\s*([^\n(（]*)/g;
+// 選項內容可含括號（例如 √(70)），只在下一個 (A)～(E) 標記或換行處結束。
+const OPTION_RE = /[（(]\s*([A-E])\s*[)）][ \t]*([^\n]*?)(?=[ \t　]*[（(]\s*[A-E]\s*[)）]|\n|$)/g;
 
 function parseQuestions(text, kind = 'Q') {
   return blocksOf(text, kind).map((b) => {
