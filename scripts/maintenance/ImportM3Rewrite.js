@@ -2,6 +2,7 @@
  *
  *   node scripts/maintenance/ImportM3Rewrite.js "<定稿資料夾>"            只驗證
  *   node scripts/maintenance/ImportM3Rewrite.js "<定稿資料夾>" --import   驗證後，把 PASS 的科目建成新教材包
+ *   加 --only 生物（等科目名）：只處理這一科
  *
  * 只輸出每科 PASS／FAIL 與錯誤清單（檔名、題號、原因），不印任何題目內容。
  * 匯入建立新的 tm_* 教材包；匯入成功的科目，舊包標記 archived 下架（內容不動、不刪檔）；要在乾淨的分支／worktree 上跑。
@@ -65,6 +66,7 @@ function checkFile(file, subject, id, seenStems) {
   const source = /^來源：\s*(\S+)/m.exec(text);
   if (!source || source[1] !== "tm_" + id) err(0, `缺少「來源：tm_${id}」`);
   if (!new RegExp(`^交叉檢查：\\s*${reviewer}\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：${reviewer} PASS」`);
+  if (!/^盲解不一致：\s*\d+\s*$/m.test(text)) err(0, "缺少「盲解不一致：N」（交叉檢查先盲解、再對答案的紀錄）");
   const declared = /^題數：\s*(\d+)/m.exec(text);
 
   const blocks = blocksOf(text);
@@ -185,10 +187,18 @@ function retire(pairs) {
 function main() {
   const dir = process.argv[2];
   if (!dir || !fs.existsSync(dir)) {
-    console.log('FAIL  用法：node scripts/maintenance/ImportM3Rewrite.js "<定稿資料夾>" [--import]');
+    console.log('FAIL  用法：node scripts/maintenance/ImportM3Rewrite.js "<定稿資料夾>" [--only <科目>] [--import]');
     process.exit(1);
   }
-  const results = SUBJECTS.map((s) => Object.assign({ subject: s }, checkSubject(dir, s)));
+  /* --only <科目>：一次只驗證／匯入一科（分科上架）。 */
+  const at = process.argv.indexOf("--only");
+  const only = at === -1 ? null : process.argv[at + 1];
+  const wanted = SUBJECTS.filter((s) => !only || s.name === only);
+  if (!wanted.length) {
+    console.log(`FAIL  沒有這一科：${only}（可用：${SUBJECTS.map((s) => s.name).join("、")}）`);
+    process.exit(1);
+  }
+  const results = wanted.map((s) => Object.assign({ subject: s }, checkSubject(dir, s)));
   results.forEach((r) => {
     console.log(`${r.errors.length ? "FAIL" : "PASS"}  ${r.subject.name}`);
     r.errors.forEach((e) => console.log("  - " + e));
