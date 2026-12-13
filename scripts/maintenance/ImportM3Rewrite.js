@@ -17,7 +17,7 @@ const ROOT = path.resolve(__dirname, "..", "..");
 const { parseFinal } = require(path.join(ROOT, "ai-engine/council/platform/FinalParser.js"));
 const MATERIALS = path.join(ROOT, "docs/TeachingMaterials/materials");
 
-/* 科目 → 原教材包。改寫與交叉檢查都由 cloud-A 做（Stanley 2026-12-13），檢查要另開新對話盲解。 */
+/* 科目 → 原教材包。cloud-A 改寫、desktop 盲解交叉檢查（Stanley 2026-12-13）。 */
 const SUBJECTS = [
   { name: "數學", ids: [144, 145, 146, 147] },
   { name: "國文", ids: [140, 141, 142, 143] },
@@ -27,7 +27,7 @@ const SUBJECTS = [
   { name: "歷史", ids: [134, 135] },
   { name: "公民", ids: [148, 149] },
 ];
-const REVIEWER = "cloud-A";
+const REVIEWER = "desktop";
 const LETTERS = "ABCDE";
 const MAX_LONGEST_RATIO = 0.4;  /* 單選：正解是「唯一最長選項」的比例上限 */
 const MAX_LETTER_RATIO = 0.4;   /* 單選：正解集中在同一個代號的比例上限 */
