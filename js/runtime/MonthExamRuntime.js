@@ -34,7 +34,9 @@ AHS.MonthExamRuntime = (function () {
   var KEY_ACTIVE = "monthexam:active";
   var KEY_HISTORY = "monthexam:history";
   var KEY_RANGE = "monthexam:range";
+  var KEY_SEEN = "monthexam:seen";
   var HISTORY_LIMIT = 20;
+  var SEEN_PULL_LIMIT = 500;
 
   function store() { return AHS.PersistenceAdapter || null; }
   function load(key, fallback) {
@@ -370,23 +372,44 @@ AHS.MonthExamRuntime = (function () {
 
   /* 依段考結構出題：每一部分從同題型的題目抽，題組整組一起抽、不超過該部分題數；
      範圍內題目不夠時如實回報（sections[i].count < want）。 */
-  /* 2026-11-25（QB3 月考模擬）：優先抽「最近幾次同科交卷沒出過的題目」。
-     抽題仍是隨機，只是把出過的題目排到後面：題庫夠大時連考幾份都不重複
-     （例：國文 151 題、每份 29 題，可連考 5 份不重複），題庫不夠時才重複。
-     依據是本機的交卷紀錄（最多 HISTORY_LIMIT 份），清除紀錄就重新計算。 */
+  /* 2026-12-13（PO 要求：重複就沒有意義）：做過的題目一律不再出，題組只要有一題做過就整組不出。
+     新題不夠時照實少出，不補做過的題。「做過」＝模擬月考交卷出現過的題（本機紀錄、雲端全部歷次考卷）
+     ＋錯題本的題（含測驗中心答錯的）。測驗中心答對的題目沒有逐題紀錄，無法排除。 */
   function seenIds(subject) {
     var seen = {};
+    var stored = (load(KEY_SEEN, {}) || {})[subject] || [];
+    stored.forEach(function (id) { seen[id] = true; });
     (load(KEY_HISTORY, []) || []).forEach(function (h) {
       if (!h || h.subject !== subject) { return; }
       (h.rows || []).forEach(function (r) { if (r && r.qid) { seen[r.qid] = true; } });
     });
+    var wrong = AHS.WrongBookRuntime && typeof AHS.WrongBookRuntime.list === "function" ? AHS.WrongBookRuntime.list() : [];
+    wrong.forEach(function (w) { if (w && w.questionId) { seen[w.questionId] = true; } });
     return seen;
   }
-  function preferUnseen(units, seen) {
-    var fresh = [], old = [];
-    units.forEach(function (u) { (u.some(function (q) { return seen[q.id]; }) ? old : fresh).push(u); });
-    return fresh.concat(old);
+  /* 交卷紀錄只保留最近 HISTORY_LIMIT 份，做過的題號另外累積。 */
+  function remember(papers) {
+    var all = load(KEY_SEEN, {}) || {};
+    papers.forEach(function (p) {
+      if (!p || !p.subject) { return; }
+      var list = all[p.subject] || [];
+      var has = {};
+      list.forEach(function (id) { has[id] = true; });
+      (p.rows || []).forEach(function (r) { if (r && r.qid && !has[r.qid]) { has[r.qid] = true; list.push(r.qid); } });
+      all[p.subject] = list;
+    });
+    save(KEY_SEEN, all);
   }
+  /* 範圍內還沒做過、可以出的題目。 */
+  function freshQuestions(materialIds, seen) {
+    var pool = questionsFor(materialIds);
+    var blocked = {};
+    unitsOf(pool).forEach(function (u) {
+      if (u.some(function (q) { return seen[q.id]; })) { u.forEach(function (q) { blocked[q.id] = true; }); }
+    });
+    return pool.filter(function (q) { return !blocked[q.id]; });
+  }
+
   /* 2026-12-02（第二次段考考卷分析）：依段考老師的出題方式挑題。bp.style（見 MonthExamBlueprint.js）：
        ordered       整份卷依章節（主題）順序排列，不再隨機打亂，題組仍連續、題號照原順序
        topicBalance  各主題輪流抽題，每個主題都出到（有主題標記時；沒有標記的題目算同一組）
@@ -469,13 +492,13 @@ AHS.MonthExamRuntime = (function () {
   }
 
   function buildBlueprintPaper(bp, materialIds, rng, seen) {
-    var pool = questionsFor(materialIds);
+    var pool = freshQuestions(materialIds, seen);
     var style = bp.style || {};
     var used = {};
     var questions = [];
     var sections = bp.sections.map(function (sec, si) {
       var units = unitsOf(pool.filter(function (q) { return !used[q.id] && kindOf(q) === sec.kind; }));
-      var pickedUnits = pickUnits(preferUnseen(shuffle(units, rng), seen || {}), sec.count, style, seen || {});
+      var pickedUnits = pickUnits(shuffle(units, rng), sec.count, style, seen || {});
       var n = pickedUnits.reduce(function (m, u) { return m + u.length; }, 0);
       var secQuestions = [];
       (style.ordered ? sortUnits(pickedUnits) : pickedUnits).forEach(function (u) {
@@ -487,7 +510,7 @@ AHS.MonthExamRuntime = (function () {
       var topUp = 0;
       if (sec.kind === "fill" && n < sec.count) {
         var singles = unitsOf(pool.filter(function (q) { return !used[q.id] && kindOf(q) === "single"; }));
-        preferUnseen(shuffle(singles, rng), seen || {}).forEach(function (u) {
+        shuffle(singles, rng).forEach(function (u) {
           if (n + u.length > sec.count) { return; }
           u.forEach(function (q) { used[q.id] = true; secQuestions.push(Object.assign({}, q, { sectionIndex: si })); });
           n += u.length; topUp += u.length;
@@ -509,9 +532,10 @@ AHS.MonthExamRuntime = (function () {
   }
 
   /* 範圍內各題型的題數：{ single, multi, fill }。 */
-  function poolCounts(materialIds) {
+  /* 有傳 subject 時只算還沒做過的題目。 */
+  function poolCounts(materialIds, subject) {
     var out = { single: 0, multi: 0, fill: 0 };
-    questionsFor(materialIds).forEach(function (q) { var k = kindOf(q); if (k) { out[k] += 1; } });
+    (subject ? freshQuestions(materialIds, seenIds(subject)) : questionsFor(materialIds)).forEach(function (q) { var k = kindOf(q); if (k) { out[k] += 1; } });
     return out;
   }
 
@@ -522,7 +546,7 @@ AHS.MonthExamRuntime = (function () {
     var seen = seenIds(subject);
     if (bp) { return buildBlueprintPaper(bp, materialIds, rng, seen); }
     /* 沒有段考結構：原本的出題方式（單選＋多選，不出選填）。 */
-    var pool = questionsFor(materialIds).filter(function (q) { return kindOf(q) !== "fill"; });
+    var pool = freshQuestions(materialIds, seen).filter(function (q) { return kindOf(q) !== "fill"; });
     var groups = {};
     var units = [];
     pool.forEach(function (q) {
@@ -538,7 +562,7 @@ AHS.MonthExamRuntime = (function () {
     var picked = [];
     var singles = 0;
     var total = 0;
-    preferUnseen(shuffle(units, rng), seen).forEach(function (u) {
+    shuffle(units, rng).forEach(function (u) {
       var isGroup = u.length > 1 || !!groupKeyOf(u[0]);
       if (total + u.length > TOTAL_LIMIT) { return; }
       if (isMath && !isGroup && singles >= MATH_SINGLE_LIMIT) { return; }
@@ -571,7 +595,10 @@ AHS.MonthExamRuntime = (function () {
     opts = opts || {};
     var rng = opts.rng || Math.random;
     var paper = buildPaper(subject, materialIds, rng);
-    if (!paper.questions.length) { throw new Error("範圍內沒有可出題的題目"); }
+    if (!paper.questions.length) {
+      throw new Error(questionsFor(materialIds).length
+        ? "範圍內的題目都做過了，新題已做完。答錯的題目請到錯題本複習。" : "範圍內沒有可出題的題目");
+    }
     var session = {
       id: "me_" + (opts.now || Date.now()),
       subject: subject,
@@ -683,6 +710,7 @@ AHS.MonthExamRuntime = (function () {
     };
     var history = load(KEY_HISTORY, []) || [];
     history.unshift(result);
+    remember(history);
     save(KEY_HISTORY, history.slice(0, HISTORY_LIMIT));
     save(KEY_ACTIVE, null);
     cancelBackup();
@@ -866,7 +894,7 @@ AHS.MonthExamRuntime = (function () {
   function pullFromRepository() {
     var c = cloud();
     if (!c) { return Promise.resolve({ pulled: 0 }); }
-    var query = "student_profile_id=eq." + c.identity.studentProfileId + "&order=submitted_at.desc&limit=" + HISTORY_LIMIT;
+    var query = "student_profile_id=eq." + c.identity.studentProfileId + "&order=submitted_at.desc&limit=" + SEEN_PULL_LIMIT;
     if (c.scope) {
       query += "&school_code=eq." + encodeURIComponent(c.scope.school) + "&semester_code=eq." + encodeURIComponent(c.scope.semester);
     }
@@ -876,8 +904,11 @@ AHS.MonthExamRuntime = (function () {
       var byId = {};
       history.forEach(function (h) { byId[h.id] = h; });
       var pulled = 0;
-      r.data.forEach(function (row) {
+      /* 全部歷次考卷都記下做過的題號；成績紀錄仍只保留最近 HISTORY_LIMIT 份。 */
+      remember(r.data.map(fromRow).concat(history));
+      r.data.forEach(function (row, i) {
         if (byId[row.local_id]) { byId[row.local_id].synced = true; return; }
+        if (i >= HISTORY_LIMIT) { return; }
         history.push(fromRow(row));
         pulled += 1;
       });

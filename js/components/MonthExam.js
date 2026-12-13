@@ -100,20 +100,25 @@ AHS.MonthExam = (function () {
       var KIND = { single: "單選", multi: "多選", fill: "選填" };
       function refresh() {
         var ids = selected();
-        var pool = s.materials.filter(function (m) { return chosen[m.materialId]; }).reduce(function (n, m) { return n + m.count; }, 0);
+        /* 2026-12-13：只算還沒做過的題目（做過的不再出）。 */
+        var have = RT().poolCounts(ids, s.subject);
+        var all = RT().poolCounts(ids);
+        var left;
         if (bp) {
           /* 2026-10-27：依段考結構出題，顯示各題型的題數是否足夠。 */
-          var have = RT().poolCounts(ids);
           var need = {};
           bp.sections.forEach(function (x) { need[x.kind] = (need[x.kind] || 0) + x.count; });
-          poolText.textContent = "範圍內題庫：" + Object.keys(need).map(function (k) {
+          poolText.textContent = "範圍內還沒做過：" + Object.keys(need).map(function (k) {
             return KIND[k] + " " + have[k] + " 題" + (have[k] < need[k] ? "（不足 " + need[k] + " 題）" : "");
           }).join("、");
+          left = have.single + have.multi + have.fill;
         } else {
           var needN = s.subject === "數學" ? 30 : 50;
-          poolText.textContent = "範圍內題庫 " + pool + " 題" + (pool && pool < needN ? "（不足 " + needN + " 題，將全部出題）" : "");
+          left = have.single + have.multi;
+          poolText.textContent = "範圍內還沒做過 " + left + " 題" + (left && left < needN ? "（不足 " + needN + " 題，有幾題出幾題）" : "");
         }
-        startBtn.disabled = !ids.length || !pool;
+        if (!left && all.single + all.multi + all.fill) { poolText.textContent = "新題已做完（做過的題目不再出）。答錯的題目請到錯題本複習。"; }
+        startBtn.disabled = !ids.length || !left;
       }
 
       var list = el("ul", { class: "mx-range" }, s.materials.map(function (m) {
@@ -271,7 +276,7 @@ AHS.MonthExam = (function () {
           var first = null;
           session.items.forEach(function (it, i) { if (it.section === si && questions[i]) { items.push(questions[i]); if (first == null) { first = i + 1; } } });
           if (!items.length) { return; }
-          body.push(el("h2", { class: "mx-section", text: sec.title + (sec.count < sec.want ? "　範圍內只有 " + sec.count + " 題（段考 " + sec.want + " 題）" : "") }));
+          body.push(el("h2", { class: "mx-section", text: sec.title + (sec.count < sec.want ? "　沒做過的題目只剩 " + sec.count + " 題（段考 " + sec.want + " 題）" : "") }));
           body.push(el("ol", { class: "mx-qs", start: String(first) }, items));
         });
       } else {
