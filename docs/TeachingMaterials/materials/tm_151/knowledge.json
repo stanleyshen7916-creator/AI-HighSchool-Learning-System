@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_151",
+  "knowledgePoints": [
+    {
+      "name": "6-1 進出口與自由貿易",
+      "source": "question",
+      "refCount": 19
+    },
+    {
+      "name": "6-2 貿易開放與管制",
+      "source": "question",
+      "refCount": 18
+    },
+    {
+      "name": "6-3 世界貿易組織",
+      "source": "question",
+      "refCount": 15
+    }
+  ],
+  "generatedAt": "2026-12-13T03:58:48.749Z"
+}

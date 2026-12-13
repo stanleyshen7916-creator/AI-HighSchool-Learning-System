@@ -153,9 +153,19 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_134/questionbank.json", "docs/TeachingMaterials/materials/tm_135/questionbank.json", "docs/TeachingMaterials/materials/tm_137/questionbank.json", "docs/TeachingMaterials/materials/tm_138/questionbank.json",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
+  /* 2026-12-13 下架（Stanley 決定）：manifest.json 只多了 archived: true 不算改到教材內容。 */
+  function onlyArchived(f) {
+    if (!/\/manifest\.json$/.test(f) || !fs.existsSync(path.join(REPO, f))) return false;
+    const now = JSON.parse(fs.readFileSync(path.join(REPO, f), "utf8"));
+    if (now.archived !== true) return false;
+    delete now.archived;
+    const before = JSON.parse(execSync(`git show HEAD:${f}`, { cwd: REPO }).toString());
+    delete before.archived;
+    return JSON.stringify(now) === JSON.stringify(before);
+  }
   try {
     clean = execSync("git diff --name-only --diff-filter=MD HEAD -- docs/TeachingMaterials/materials", { cwd: REPO }).toString()
-      .split(/\r?\n/).filter(Boolean).every((f) => isSupplement(f.split("/")[3]) || APPROVED_EDITS.indexOf(f) !== -1);
+      .split(/\r?\n/).filter(Boolean).every((f) => isSupplement(f.split("/")[3]) || APPROVED_EDITS.indexOf(f) !== -1 || onlyArchived(f));
   } catch (e) { clean = true; }
   check("docs/TeachingMaterials/materials 上傳的教材包無變更（補充題庫與新增的教材包不算）", clean);
 }
