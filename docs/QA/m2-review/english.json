@@ -1,0 +1,468 @@
+{
+ "1": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "invite sb to V：invite me to join her。"
+ },
+ "2": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.94（Lesson 4 Day of the Dead，L4 片語）",
+  "similar": [
+   "tm_98_q10",
+   "tm_103_q2"
+  ],
+  "explanation": "accompany sb（陪同某人）回家鄉；anticipate 期待、mourn 哀悼、resemble 相像。"
+ },
+ "3": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.94（Lesson 4 Day of the Dead，L4 片語）",
+  "similar": [
+   "tm_98_q11",
+   "tm_103_q42"
+  ],
+  "explanation": "節慶是為了紀念（in honor of）亡者。"
+ },
+ "4": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "while 在句首表「雖然」：雖然是山中小村落，卻也很特別。"
+ },
+ "5": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.92（Lesson 4 Day of the Dead，L4 單字）",
+  "similar": [
+   "tm_98_q14"
+  ],
+  "explanation": "recognize A as B：認定 A 為 B。"
+ },
+ "6": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "A",
+  "page": "課本 p.96（Lesson 4 Day of the Dead，L4 句型 be thought to）",
+  "similar": [
+   "tm_98_q18",
+   "tm_98_q19"
+  ],
+  "explanation": "be thought to be：被認為是。"
+ },
+ "7": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.92（Lesson 4 Day of the Dead，L4 單字）",
+  "similar": [
+   "tm_98_q16",
+   "tm_103_q20"
+  ],
+  "explanation": "prefer A to B：喜歡 A 勝過 B。"
+ },
+ "8": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "A",
+  "page": "課本 p.98（Lesson 4 Day of the Dead，L4 would rather）",
+  "similar": [
+   "tm_98_q20",
+   "tm_98_q21"
+  ],
+  "explanation": "would rather V1 than V2，兩個動詞都用原形：take part in…than experience…。"
+ },
+ "9": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "前句說「我不喜歡擁擠人群」，所以「反而」想看小鎮熱鬧起來。"
+ },
+ "10": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.83（Lesson 4 Day of the Dead，L4 課文理解）",
+  "similar": [
+   "tm_98_q3",
+   "tm_98_q11"
+  ],
+  "explanation": "well in advance：早早事先安排。"
+ },
+ "11": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "大阪「充滿」各種景點與活動。"
+ },
+ "12": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "what = the things that，作 of 的受詞並當 makes 的主詞。"
+ },
+ "13": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "夜晚整區被霓虹燈覆蓋（covered in）。"
+ },
+ "14": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "one of + 最高級複數名詞：最具代表性的景點之一。"
+ },
+ "15": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.112（Lesson 5 Kyoto: The Heart of Japan，L5 單字）",
+  "similar": [
+   "tm_99_q10"
+  ],
+  "explanation": "除了熱鬧的都會氛圍之外，大阪也有歷史遺產。"
+ },
+ "16": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "分詞構句表主動完成：Having been an important stronghold…, the castle played…。"
+ },
+ "17": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "take a leisurely walk：悠閒散步。"
+ },
+ "18": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "再介紹「另一個」景點（不特定的另一個）。"
+ },
+ "19": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "with + O + V-ing：with thousands of sea creatures swimming freely。"
+ },
+ "20": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "regardless of where…：無論你去哪裡。"
+ },
+ "21": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.94（Lesson 4 Day of the Dead，L4 片語）",
+  "similar": [
+   "tm_98_q12",
+   "tm_99_q15"
+  ],
+  "explanation": "set off to…：出發去建立新聚落。"
+ },
+ "22": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.131（Lesson 6 The Country of the Blind，L6 課文理解）",
+  "similar": [
+   "tm_100_q2"
+  ],
+  "explanation": "grow crops：種作物。"
+ },
+ "23": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "分詞構句表被動：(Being) surrounded by cliffs…。"
+ },
+ "24": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "A",
+  "page": "課本 p.144（Lesson 6 The Country of the Blind，L6 句型 not until）",
+  "similar": [
+   "tm_100_q22",
+   "tm_100_q23"
+  ],
+  "explanation": "It wasn't until … that …：直到幾年後他們才明白。"
+ },
+ "25": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.142（Lesson 6 The Country of the Blind，L6 片語）",
+  "similar": [
+   "tm_100_q17",
+   "tm_105_q36"
+  ],
+  "explanation": "更糟的是，最後影響了全村。"
+ },
+ "26": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.140（Lesson 6 The Country of the Blind，L6 單字）",
+  "similar": [
+   "tm_100_q20",
+   "tm_100_q21"
+  ],
+  "explanation": "村民適應得很好（adapted well）。"
+ },
+ "27": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "by + V-ing：藉由使用其他感官。"
+ },
+ "28": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.148（Lesson 6 The Country of the Blind，L6 either/neither）",
+  "similar": [
+   "tm_100_q24"
+  ],
+  "explanation": "Neither A nor B 決定一個人的價值，後文說重要的是對社群的貢獻。"
+ },
+ "29": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "隨著世代更替，逐漸發展出獨特文化。"
+ },
+ "30": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.142（Idioms and Phrases，L6 片語）",
+  "similar": [
+   "tm_105_q38",
+   "tm_105_q39"
+  ],
+  "explanation": "cling to their traditions：堅守傳統，並接受黑暗中的生活。"
+ },
+ "31": {
+  "answer": "(J)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "Miguel 逃離（escapes from）家去追夢；主詞第三人稱單數。"
+ },
+ "32": {
+  "answer": "(I)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.98（Lesson 4 Day of the Dead，L4 would rather）",
+  "similar": [
+   "tm_98_q20"
+  ],
+  "explanation": "rather than 後接原形動詞 follow：選擇追夢而不是遵守家規。"
+ },
+ "33": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.88（Words for Production，L4 單字）",
+  "similar": [
+   "tm_103_q10",
+   "tm_103_q3"
+  ],
+  "explanation": "on a special occasion：在特別的時刻（亡靈節）。"
+ },
+ "34": {
+  "answer": "(F)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.94（Lesson 4 Day of the Dead，L4 片語）",
+  "similar": [
+   "tm_98_q10",
+   "tm_98_q13"
+  ],
+  "explanation": "他期待（anticipates）見到 Ernesto，後接動名詞 meeting。"
+ },
+ "35": {
+  "answer": "(G)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.94（Lesson 4 Day of the Dead，L4 片語）",
+  "similar": [
+   "tm_98_q10",
+   "tm_103_q2"
+  ],
+  "explanation": "Héctor 陪伴（accompanies）Miguel 去找 Ernesto。"
+ },
+ "36": {
+  "answer": "(E)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.88（Words for Production，L4 單字）",
+  "similar": [
+   "tm_103_q13",
+   "tm_103_q31"
+  ],
+  "explanation": "reunite with his daughter：與女兒團聚；can 後接原形。"
+ },
+ "37": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.92（Lesson 4 Day of the Dead，L4 單字）",
+  "similar": [
+   "tm_98_q14",
+   "tm_98_q16"
+  ],
+  "explanation": "participate in a talent competition：參加才藝比賽。"
+ },
+ "38": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "最後（Finally）Miguel 贏得比賽。"
+ },
+ "39": {
+  "answer": "(H)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "by poisoning him：以下毒的方式。"
+ },
+ "40": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.92（Lesson 4 Day of the Dead，L4 單字）",
+  "similar": [
+   "tm_98_q14"
+  ],
+  "explanation": "recognizes Héctor as…：認出 Héctor 是他的高祖父。"
+ },
+ "41": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "前句說每座鳥居都刻有捐贈者名字，接著說捐鳥居可以讓願望實現。"
+ },
+ "42": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "前句提到無數狐狸雕像，接著描述雕像大小與分布。"
+ },
+ "43": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "下一句說「這把鑰匙」用來開穀倉，所以這裡先提到狐狸是使者、口中常叼鑰匙。"
+ },
+ "44": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "前句說狐狸掌管農業與稻米，接著用 However 轉折：後來商人也拜狐狸求生意興隆。(E) 是多出來的選項。"
+ },
+ "45": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.88（Words for Production，L4 單字）",
+  "similar": [
+   "tm_103_q5"
+  ],
+  "explanation": "全文介紹盂蘭盆節的起源與慶祝方式（第二、三段）。"
+ },
+ "46": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.88（Words for Production，L4 單字）",
+  "similar": [
+   "tm_103_q5"
+  ],
+  "explanation": "第一段：families come together to honor their ancestors and express gratitude。"
+ },
+ "47": {
+  "answer": "(C)",
+  "basis": "推論",
+  "level": "B",
+  "page": "課本 p.88（Words for Production，L4 單字）",
+  "similar": [
+   "tm_103_q5"
+  ],
+  "explanation": "最後一段：the deep connection between the living and the dead，家族跨世代的連結。"
+ },
+ "48": {
+  "answer": "(D)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "全文說明錯覺如何運作（第二段）以及對知覺的影響（第三、四段）。"
+ },
+ "49": {
+  "answer": "(A)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "第二段：the brain interprets…based on patterns, experiences, and expectations；rely on past experiences。"
+ },
+ "50": {
+  "answer": "(B)",
+  "basis": "推論",
+  "level": "C",
+  "page": "教材未涵蓋（文法或課外閱讀）",
+  "similar": [],
+  "explanation": "第三段列舉的用途是藝術、建築、道路安全；第二段說大腦不像相機，並未提到錯覺幫助了解相機。"
+ }
+}
