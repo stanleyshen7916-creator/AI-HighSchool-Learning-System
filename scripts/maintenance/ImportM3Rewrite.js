@@ -27,7 +27,7 @@ const SUBJECTS = [
   { name: "歷史", ids: [134, 135] },
   { name: "公民", ids: [148, 149] },
 ];
-const REVIEWER = "desktop";
+const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
 const MAX_LONGEST_RATIO = 0.4;  /* 單選：正解是「唯一最長選項」的比例上限 */
 const MAX_LETTER_RATIO = 0.4;   /* 單選：正解集中在同一個代號的比例上限 */
@@ -65,7 +65,7 @@ function checkFile(file, id, seenStems) {
 
   const source = /^來源：\s*(\S+)/m.exec(text);
   if (!source || source[1] !== "tm_" + id) err(0, `缺少「來源：tm_${id}」`);
-  if (!new RegExp(`^交叉檢查：\\s*${REVIEWER}\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：${REVIEWER} PASS」`);
+  if (!new RegExp(`^交叉檢查：\\s*(${REVIEWER})\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：desktop PASS」（額度不足由 cloud-B 代查時寫 cloud-B）`);
   if (!/^盲解不一致：\s*\d+\s*$/m.test(text)) err(0, "缺少「盲解不一致：N」（交叉檢查先盲解、再對答案的紀錄）");
   const declared = /^題數：\s*(\d+)/m.exec(text);
 
