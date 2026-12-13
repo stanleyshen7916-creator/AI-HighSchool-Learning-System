@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_150",
+  "knowledgePoints": [
+    {
+      "name": "5-1 國家經濟的衡量指標",
+      "source": "question",
+      "refCount": 20
+    },
+    {
+      "name": "5-2 經濟指標的意義與缺失",
+      "source": "question",
+      "refCount": 15
+    },
+    {
+      "name": "5-3 全球化與永續發展",
+      "source": "question",
+      "refCount": 19
+    }
+  ],
+  "generatedAt": "2026-12-13T03:58:41.148Z"
+}

@@ -1426,8 +1426,8 @@ AHS.VisualLessonData = [
     "title": "國民所得與永續・國際貿易",
     "subject": "公民與社會",
     "materialIds": [
-      "tm_148",
-      "tm_149"
+      "tm_150",
+      "tm_151"
     ],
     "source": "長榮版高二公民與社會課本第5章、第6章（p.110～157）",
     "sections": [
