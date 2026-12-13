@@ -99,6 +99,9 @@ AHS.WorkspaceRuntime = { getCurrent: () => ({ studentId: "s", schoolId: "cjsh", 
 const qs = [];
 for (let i = 1; i <= 4; i++) { qs.push({ id: "tm_7_q" + i, type: "single_choice", question: "Q" + i, options: ["a" + i, "b" + i], answer: "a" + i, knowledgePoint: "kp" + i }); }
 AHS.TeachingMaterialData = [{ materialId: "tm_7", material: { subject: "國文", school: "cjsh", semester: "g2s1", chapter: "x" }, questions: qs }];
+/* 第二份考卷用另一份教材：做過的題目不再出（2026-12-13）。 */
+AHS.TeachingMaterialData.push({ materialId: "tm_71", material: { subject: "國文", school: "cjsh", semester: "g2s1", chapter: "y" },
+  questions: qs.map((x) => Object.assign({}, x, { id: x.id.replace("tm_7_", "tm_71_") })) });
 require(path.join(REPO, "js/runtime/WrongBookRuntime.js"));
 require(path.join(REPO, "js/runtime/MonthExamRuntime.js"));
 const RT = AHS.MonthExamRuntime;
@@ -149,7 +152,7 @@ async function main() {
   check("交卷後原本排定的備份沒有把考卷寫回雲端", cloud.month_exam_active.length === 0);
 
   console.log("\n[4] 接回的考卷已超時：自動交卷並上傳");
-  const s2 = rt.start("國文", ["tm_7"], { now: now - 2 * 60 * 60 * 1000 });
+  const s2 = rt.start("國文", ["tm_71"], { now: now - 2 * 60 * 60 * 1000 });
   await settle();
   rt = wipeTab();
   const p2 = await rt.pullFromRepository();

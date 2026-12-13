@@ -102,6 +102,7 @@ console.log("\n[4] 2026-10-09 只收單選與多選題（不收是非題），�
   const r2 = RT.submit({ now: t1 + 10 });
   const rm = r2.rows.find((x) => x.qid === "tm_94_q2");
   check("多選全對得分；答案以 (B)(D) 呈現", r2.correct === 2 && rm.correct && rm.answer === "(B)(D)" && rm.given === "(B)(D)");
+  delete mem["monthexam:history"]; delete mem["monthexam:seen"]; /* 做過的題不再出，重考同一份前清紀錄 */
   RT.start("生物", ["tm_94"], { now: t1 + 100 });
   RT.answer("tm_94_q2", "(B) b", t1 + 101);
   const r3 = RT.submit({ now: t1 + 110 });
@@ -183,21 +184,31 @@ console.log("\n[6] 2026-10-27 依段考結構出題、配分與選填題");
   AHS.MonthExamBlueprint = null;
 }
 
-console.log("\n[QB3] 優先抽沒出過的題目（2026-11-25）");
+console.log("\n[QB3] 做過的題目不再出（2026-12-13）");
 {
-  delete mem["monthexam:history"]; delete mem["monthexam:active"];
+  delete mem["monthexam:history"]; delete mem["monthexam:seen"]; delete mem["monthexam:active"];
   const tq = 1e12;
   const p1 = RT.start("化學", ["tm_91"], { now: tq });
   const r1 = RT.submit({ now: tq + 1 });
   const first = new Set(r1.rows.map((x) => x.qid));
   const p2 = RT.buildPaper("化學", ["tm_91"]);
-  const unseen = p2.questions.filter((x) => !first.has(x.id)).length;
-  check("第二份先收完沒出過的 20 題，不足的 30 題才從出過的補", p1.items.length === 50 && unseen === 20 && p2.questions.length === 50);
+  check("第二份只出沒做過的 20 題，不補做過的題", p1.items.length === 50 && p2.questions.length === 20 && p2.questions.every((x) => !first.has(x.id)));
   const ids = new Set(p2.questions.map((x) => x.id));
   check("同一份考卷內沒有重複題目", ids.size === p2.questions.length);
+  delete mem["monthexam:history"];
+  check("成績紀錄清掉（只留最近 20 份）後，做過的題仍不再出", RT.buildPaper("化學", ["tm_91"]).questions.length === 20);
+  const left = p2.questions.map((x) => x.id);
+  AHS.WrongBookRuntime.list = () => [{ questionId: left[0] }];
+  const p3 = RT.buildPaper("化學", ["tm_91"]).questions.map((x) => x.id);
+  check("錯題本裡的題（含測驗中心答錯的）也不再出", p3.length === 19 && p3.indexOf(left[0]) === -1);
+  AHS.WrongBookRuntime.list = () => left.map((id) => ({ questionId: id }));
+  let msg = "";
+  try { RT.start("化學", ["tm_91"], { now: tq + 9 }); } catch (e) { msg = e.message; }
+  check("全部做過時不開考卷，說明新題已做完", /新題已做完/.test(msg));
+  delete AHS.WrongBookRuntime.list;
   const other = RT.buildPaper("數學", ["tm_90"]);
   check("別科的交卷紀錄不影響本科抽題", other.questions.length > 0 && other.questions.every((x) => !first.has(x.id)));
-  delete mem["monthexam:history"];
+  delete mem["monthexam:history"]; delete mem["monthexam:seen"];
   const a1 = RT.buildPaper("化學", ["tm_91"]).questions.map((x) => x.id).join();
   const a2 = RT.buildPaper("化學", ["tm_91"]).questions.map((x) => x.id).join();
   check("沒有交卷紀錄時維持原本的隨機抽題", a1 !== a2);
@@ -217,7 +228,7 @@ console.log("\n[QB3] 優先抽沒出過的題目（2026-11-25）");
 
 console.log("\n[AHS-EXAM-TOPIC] 依主題篩題（2026-11-25）");
 {
-  delete mem["monthexam:history"];
+  delete mem["monthexam:history"]; delete mem["monthexam:seen"];
   const tq = [];
   for (let i = 1; i <= 12; i++) tq.push(q("tm_96", i, { section: "主題" + ((i % 6) + 5) + " 小試身手" }));
   tq.push(q("tm_96", 50, { section: "單元2 歷屆試題" }));
