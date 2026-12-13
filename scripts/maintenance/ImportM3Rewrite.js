@@ -140,7 +140,7 @@ function importFile(builder, item) {
     finalMarkdown: fs.readFileSync(item.file, "utf8"),
     metadata: {
       school: meta.school, semester: meta.semester, subject: meta.subject, grade: meta.grade,
-      chapter: meta.chapter, unit: meta.unit, materialType: meta.materialType,
+      chapter: `${meta.chapter}（改寫題）`, unit: meta.unit, materialType: meta.materialType,
     },
   });
   const newId = draft.materialId;
