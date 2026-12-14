@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_152",
+  "knowledgePoints": [
+    {
+      "name": "文意選填",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "篇章結構",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "綜合測驗",
+      "source": "question",
+      "refCount": 30
+    },
+    {
+      "name": "閱讀測驗",
+      "source": "question",
+      "refCount": 6
+    }
+  ],
+  "generatedAt": "2026-12-14T03:33:33.579Z"
+}

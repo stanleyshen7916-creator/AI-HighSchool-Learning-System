@@ -1117,9 +1117,9 @@ AHS.VisualLessonData = [
       "title": "高二英文 Lessons 7–9・圖解教材",
       "subject": "英文",
       "materialIds": [
-        "tm_137",
-        "tm_138",
-        "tm_139"
+        "tm_152",
+        "tm_153",
+        "tm_154"
       ],
       "source": "長榮版英文 Lesson 7 Bodies Speak Louder Than Words、Lesson 8 Elephant Abuse、Lesson 9 Mazu Mania，p.162～229",
       "sections": [
@@ -1235,9 +1235,9 @@ AHS.VisualLessonData = [
         }
       ],
       "materialCards": {
-        "tm_137": "A1",
-        "tm_138": "B1",
-        "tm_139": "C1"
+        "tm_152": "A1",
+        "tm_153": "B1",
+        "tm_154": "C1"
       }
     },
     {
