@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_168",
+  "knowledgePoints": [
+    {
+      "name": "加熱曲線計算",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "液晶",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "熔點、沸點與相變",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "相圖與臨界點",
+      "source": "question",
+      "refCount": 13
+    }
+  ],
+  "generatedAt": "2026-12-14T13:38:20.758Z"
+}

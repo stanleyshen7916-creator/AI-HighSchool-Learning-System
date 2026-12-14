@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_170",
+  "knowledgePoints": [
+    {
+      "name": "密閉容器中的蒸氣壓",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "拉午耳定律",
+      "source": "question",
+      "refCount": 13
+    },
+    {
+      "name": "理想溶液與非理想溶液",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "相對溼度",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "純物質的蒸氣壓",
+      "source": "question",
+      "refCount": 7
+    }
+  ],
+  "generatedAt": "2026-12-14T13:38:56.083Z"
+}

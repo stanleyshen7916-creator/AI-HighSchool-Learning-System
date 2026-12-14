@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_171",
+  "knowledgePoints": [
+    {
+      "name": "凝固點下降",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "沸點上升",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "滲透壓",
+      "source": "question",
+      "refCount": 14
+    },
+    {
+      "name": "電解質溶液與凡特何夫因數",
+      "source": "question",
+      "refCount": 9
+    }
+  ],
+  "generatedAt": "2026-12-14T13:39:13.724Z"
+}
