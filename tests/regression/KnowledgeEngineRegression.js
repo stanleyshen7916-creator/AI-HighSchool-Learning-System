@@ -414,6 +414,8 @@ console.log("\n[9] QuizCenter — 平時練習完成後「再次出題」真實�
     nextBtn.click();
   }
 
+  const quizDone = A.PersistenceAdapter.load("quizDone") || {};
+  check("頁面上交卷的題記入跨天不重抽紀錄", Object.keys(quizDone).some((k) => quizDone[k].ids.length > 0));
   const retryBtn = doc.querySelector(".qreview__retry");
   check("完成後的檢討畫面真實提供「再次出題」按鈕", !!retryBtn);
   check("同時仍保留「返回測驗中心」按鈕（非取代，AI-145 僅是新增選項）",
