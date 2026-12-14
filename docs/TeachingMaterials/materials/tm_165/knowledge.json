@@ -1,0 +1,81 @@
+{
+  "materialId": "tm_165",
+  "knowledgePoints": [
+    {
+      "name": "中東：伊斯蘭復興運動",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "中東：阿拉伯民族主義",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "全球化帶來的衝擊",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "全球化帶來的邊緣化",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "全球化與多元文化",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "全球化：手機的零件",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "國際秩序的變局",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "大眾文化",
+      "source": "both",
+      "refCount": 4
+    },
+    {
+      "name": "現代主義",
+      "source": "both",
+      "refCount": 1
+    },
+    {
+      "name": "現代主義：上帝已死",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "現代性與現代文化",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "現代文學：老人與海",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "現代藝術：多元視角",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "現代藝術：瑪麗蓮夢露",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "西方與反西方",
+      "source": "question",
+      "refCount": 11
+    }
+  ],
+  "generatedAt": "2026-12-14T08:22:10.949Z"
+}

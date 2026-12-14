@@ -79,8 +79,8 @@ console.log("\n[1] AHS.ExamPeriod 分類");
   const m = (id) => (E.ofMaterialId(id) || {}).label || null;
   ["tm_85", "tm_86", "tm_92", "tm_98", "tm_99", "tm_100", "tm_94", "tm_95", "tm_96", "tm_97"].forEach((id) =>
     check(id + " 是第二次月考", m(id) === "第二次月考"));
-  check("tm_84（地科主題12～14）是第三次月考", m("tm_84") === "第三次月考");
-  check("tm_120（生物4-2～4-4）是第三次月考", m("tm_120") === "第三次月考");
+  check("tm_84（地科主題12～14）是第三次月考", m("tm_166") === "第三次月考");
+  check("tm_120（生物4-2～4-4）是第三次月考", m("tm_163") === "第三次月考");
   ["tm_7", "tm_12", "tm_17", "tm_15", "tm_16", "tm_62", "tm_83"].forEach((id) =>
     check(id + " 是第一次月考", m(id) === "第一次月考"));
   check("舊版教材庫的國文第一課（chinese-g11-laoshan-daoshi）是第一次月考", m("chinese-g11-laoshan-daoshi") === "第一次月考");
@@ -136,7 +136,7 @@ console.log("\n[4] 模擬月考：預設範圍為第三次月考");
   check("國文預設範圍來源是「目前月考」", r.source === "period" && r.periodLabel === "第三次月考");
   check("國文預設範圍正好是第三次月考四份（tm_140～tm_143）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_155", "tm_156", "tm_157", "tm_158"]));
   const h = RT.getRange("歷史");
-  check("歷史預設範圍是第5、6章（tm_134、tm_135）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_134", "tm_135"]));
+  check("歷史預設範圍是第5、6章（tm_134、tm_135）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165"]));
 }
 
 console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/MonthExamConfig.js，長榮高二上）");
@@ -147,11 +147,11 @@ console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/Mont
     "國文": ["tm_155", "tm_156", "tm_157", "tm_158"],
     "英文": ["tm_152", "tm_153", "tm_154"],
     "數學": ["tm_159", "tm_160", "tm_161", "tm_162"],
-    "歷史": ["tm_134", "tm_135"],
+    "歷史": ["tm_164", "tm_165"],
     "公民與社會": ["tm_150", "tm_151"],
     "物理": ["tm_101", "tm_102"],
     "化學": ["tm_108", "tm_28"],
-    "生物": ["tm_107", "tm_120"]
+    "生物": ["tm_107", "tm_163"]
   };
   Object.keys(want).forEach((subject) => {
     const r = RT.getRange(subject);
@@ -200,20 +200,20 @@ console.log("\n[6] 全站月考範圍（頂列選單）");
   const dump = { seedSession: {} };
   for (let i = 0; i < window.sessionStorage.length; i++) { const k = window.sessionStorage.key(i); dump.seedSession[k] = JSON.parse(window.sessionStorage.getItem(k)); }
   const ids = (list) => E.inScope(list, (id) => E.ofMaterialId(id));
-  check("選第三次月考後只留該次教材", JSON.stringify(ids(["tm_85", "tm_134", "tm_120", "tm_7"])) === JSON.stringify(["tm_134", "tm_120"]));
+  check("選第三次月考後只留該次教材", JSON.stringify(ids(["tm_85", "tm_164", "tm_163", "tm_7"])) === JSON.stringify(["tm_164", "tm_163"]));
   ["materials.html", "quiz.html", "wrongbook.html", "summary.html", "monthexam.html", "review.html", "learning.html", "index.html"].forEach((page) => {
     const r = loadPage(page, dump);
     const s = r.window.document.querySelector(".topbar__scope-select");
     check(page + "：沿用第三次月考且沒有錯誤", !!s && s.value === "m3" && r.consoleErrors.length === 0);
   });
   const m = loadPage("monthexam.html", dump).window.AHS.MonthExamRuntime.getRange("歷史");
-  check("模擬月考範圍跟著選的月考（歷史 tm_134、tm_135）", JSON.stringify(m.materialIds.slice().sort()) === JSON.stringify(["tm_134", "tm_135"]));
+  check("模擬月考範圍跟著選的月考（歷史 tm_134、tm_135）", JSON.stringify(m.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165"]));
   const q = loadPage("quiz.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');
   check("練習頁的篩選預設為第三次月考", !q || q.value === "第三次月考");
   const w = loadPage("wrongbook.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');
   check("知識弱點頁的篩選顯示第三次月考", !w || w.value === "第三次月考");
   const R = loadPage("monthexam.html", dump).window.AHS.MonthExamRuntime;
-  R.setRange("歷史", ["tm_134", "tm_7"].filter((id) => R.listSubjects().some((x) => x.materials.some((mm) => mm.materialId === id))));
+  R.setRange("歷史", ["tm_164", "tm_7"].filter((id) => R.listSubjects().some((x) => x.materials.some((mm) => mm.materialId === id))));
   check("選了月考後自行調整的範圍會保留", R.getRange("歷史").source === "student");
 }
 

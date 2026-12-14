@@ -249,7 +249,7 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/ESC_H2_Unit3_Geology.html",
     title: "單元3 地質・圖解教材",
     subject: "地球科學",
-    materialIds: ["tm_84"],
+    materialIds: ["tm_166"],
     source: "講義 單元3 地質（主題12 固體地球的結構、主題13 板塊運動、主題14 臺灣的板塊構造，p.73～102）",
     sections: [
       { id: "12", title: "固體地球的結構" },
@@ -747,7 +747,7 @@ AHS.VisualLessonData = [
       href: "docs/TeachingMaterials/lessons/BIO_H2_Ch4_Growth.html",
       title: "高二生物第4章（4-2～4-4）・圖解教材",
       subject: "生物",
-      materialIds: ["tm_120"],
+      materialIds: ["tm_163"],
       source: "長榮版生物第4章 4-2～4-4（p.135～165）",
       sections: [
         { id: "4-2", title: "4-2 種子的萌發與幼苗的生長" },
@@ -771,7 +771,7 @@ AHS.VisualLessonData = [
       "title": "高二歷史第5章・圖解教材",
       "subject": "歷史",
       "materialIds": [
-        "tm_134"
+        "tm_164"
       ],
       "source": "長榮版歷史第5章（p.136～153）",
       "sections": [
@@ -887,7 +887,7 @@ AHS.VisualLessonData = [
       "title": "高二歷史第6章・圖解教材",
       "subject": "歷史",
       "materialIds": [
-        "tm_135"
+        "tm_165"
       ],
       "source": "長榮版歷史第6章（p.154～174）",
       "sections": [
@@ -1000,7 +1000,7 @@ AHS.VisualLessonData = [
       "title": "高二地科單元4 大氣・圖解教材",
       "subject": "地球科學",
       "materialIds": [
-        "tm_136"
+        "tm_167"
       ],
       "source": "長榮版地球科學單元4（p.104～119）",
       "sections": [
