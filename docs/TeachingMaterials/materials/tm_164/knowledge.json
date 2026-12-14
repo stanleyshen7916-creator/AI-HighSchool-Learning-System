@@ -1,0 +1,51 @@
+{
+  "materialId": "tm_164",
+  "knowledgePoints": [
+    {
+      "name": "冷戰中的區域衝突",
+      "source": "both",
+      "refCount": 21
+    },
+    {
+      "name": "冷戰的形成與圍堵",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "冷戰的形成：杜魯門主義",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "冷戰的形成：歐洲復興計畫",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "冷戰的結束與第三世界",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "古巴危機與核戰恐懼",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "歐洲統合",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "社會運動與反戰",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "第三世界與不結盟運動",
+      "source": "both",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-14T08:22:10.949Z"
+}

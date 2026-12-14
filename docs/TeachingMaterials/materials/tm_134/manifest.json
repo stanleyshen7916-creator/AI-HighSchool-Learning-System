@@ -5,5 +5,6 @@
   "updatedDate": "2026-12-08T14:19:16.587Z",
   "repositoryVersion": "EO-S1.1-003",
   "analysisEngine": "Claude",
-  "status": "complete"
+  "status": "complete",
+  "archived": true
 }
