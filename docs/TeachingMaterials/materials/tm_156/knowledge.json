@@ -1,0 +1,41 @@
+{
+  "materialId": "tm_156",
+  "knowledgePoints": [
+    {
+      "name": "作者與文學常識",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "坤伶",
+      "source": "both",
+      "refCount": 5
+    },
+    {
+      "name": "多重選擇",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "字音字形與字義",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "愛的辯證",
+      "source": "both",
+      "refCount": 7
+    },
+    {
+      "name": "比較閱讀",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "長篇閱讀",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-14T06:12:41.022Z"
+}
