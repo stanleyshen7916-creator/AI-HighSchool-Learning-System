@@ -1,0 +1,16 @@
+{
+  "materialId": "tm_172",
+  "knowledgePoints": [
+    {
+      "name": "等速圓周運動",
+      "source": "question",
+      "refCount": 30
+    },
+    {
+      "name": "簡諧運動",
+      "source": "question",
+      "refCount": 30
+    }
+  ],
+  "generatedAt": "2026-12-14T14:27:39.581Z"
+}
