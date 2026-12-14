@@ -29,6 +29,8 @@ const SUBJECTS = [
   /* 新科目（沒有舊教材包）：定稿檔名是「<科目>_<節>.md」，教材資訊寫在這裡，不下架任何舊包。 */
   { name: "化學", fresh: { chapter: "第3章：溶液的性質", units: {
     "3-1": "3-1 物質的狀態", "3-2": "3-2 溶液中的溶解特性", "3-3": "3-3 物質的蒸氣壓", "3-4": "3-4 溶液的依數性質" } } },
+  { name: "物理", fresh: { chapter: "第5～6章：週期運動、萬有引力", units: {
+    "ch5": "第5章 週期運動", "ch6": "第6章 萬有引力" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
