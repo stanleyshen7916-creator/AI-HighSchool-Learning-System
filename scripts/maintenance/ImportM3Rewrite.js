@@ -26,6 +26,9 @@ const SUBJECTS = [
   { name: "地科", ids: [84, 136] },
   { name: "歷史", ids: [134, 135] },
   { name: "公民", ids: [148, 149] },
+  /* 新科目（沒有舊教材包）：定稿檔名是「<科目>_<節>.md」，教材資訊寫在這裡，不下架任何舊包。 */
+  { name: "化學", fresh: { chapter: "第3章：溶液的性質", units: {
+    "3-1": "3-1 物質的狀態", "3-2": "3-2 溶液中的溶解特性", "3-3": "3-3 物質的蒸氣壓", "3-4": "3-4 溶液的依數性質" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
@@ -64,7 +67,7 @@ function checkFile(file, id, seenStems) {
   const err = (q, message) => errors.push(`${path.basename(file)}${q ? " Q" + q : ""}：${message}`);
 
   const source = /^來源：\s*(\S+)/m.exec(text);
-  if (!source || source[1] !== "tm_" + id) err(0, `缺少「來源：tm_${id}」`);
+  if (id !== null && (!source || source[1] !== "tm_" + id)) err(0, `缺少「來源：tm_${id}」`);
   if (!new RegExp(`^交叉檢查：\\s*(${REVIEWER})\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：desktop PASS」（額度不足由 cloud-B 代查時寫 cloud-B）`);
   if (!/^盲解不一致：\s*\d+\s*$/m.test(text)) err(0, "缺少「盲解不一致：N」（交叉檢查先盲解、再對答案的紀錄）");
   const declared = /^題數：\s*(\d+)/m.exec(text);
@@ -81,7 +84,7 @@ function checkFile(file, id, seenStems) {
     if (!b.stem) err(q, "題幹要和題號寫在同一行");
     const stemKey = norm(b.stem);
     if (seenStems.has(stemKey)) err(q, `題幹與 ${seenStems.get(stemKey)} 相同`);
-    else seenStems.set(stemKey, `tm_${id} Q${q}`);
+    else seenStems.set(stemKey, `${path.basename(file)} Q${q}`);
     if (/〔原題有附圖〕|附圖|如圖|下圖|上圖|【圖/.test(b.stem)) err(q, "題幹引用圖片（改寫稿不支援附圖）");
 
     const keys = b.options.map((o) => o.key).join("");
@@ -123,33 +126,39 @@ function checkSubject(dir, subject) {
   const errors = [];
   const files = [];
   const seenStems = new Map();
-  subject.ids.forEach((id) => {
-    const file = path.join(dir, `tm_${id}.md`);
-    if (!fs.existsSync(file)) { errors.push(`tm_${id}.md：定稿資料夾裡沒有這個檔`); return; }
+  const items = subject.fresh
+    ? Object.keys(subject.fresh.units).map((section) => ({ id: null, name: `${subject.name}_${section}.md`, section }))
+    : subject.ids.map((id) => ({ id, name: `tm_${id}.md` }));
+  items.forEach(({ id, name, section }) => {
+    const file = path.join(dir, name);
+    if (!fs.existsSync(file)) { errors.push(`${name}：定稿資料夾裡沒有這個檔`); return; }
     const result = checkFile(file, id, seenStems);
     errors.push(...result.errors);
-    files.push({ id, file, multi: result.multi });
+    files.push({ id, section, file, multi: result.multi });
   });
   return { errors, files };
 }
 
 /* 一份定稿 → 新教材包（草稿 → 補上摘要與多選 → 發布），沿用引擎自己的 PackageBuilder。 */
-function importFile(builder, item) {
-  const from = path.join(MATERIALS, "tm_" + item.id);
-  const meta = readJson(path.join(from, "metadata.json"));
+function importFile(builder, item, subject) {
+  const from = item.id === null ? null : path.join(MATERIALS, "tm_" + item.id);
+  const meta = from ? readJson(path.join(from, "metadata.json")) : null;
   const draft = builder.createDraft({
-    finalFilename: `M3Rewrite_tm_${item.id}_Final.md`,
+    finalFilename: from ? `M3Rewrite_tm_${item.id}_Final.md` : `M3_${path.basename(item.file, ".md")}_Final.md`,
     finalMarkdown: fs.readFileSync(item.file, "utf8"),
-    metadata: {
+    metadata: meta ? {
       school: meta.school, semester: meta.semester, subject: meta.subject, grade: meta.grade,
       chapter: `${meta.chapter}（改寫題）`, unit: meta.unit, materialType: meta.materialType,
+    } : {
+      school: "cjsh", semester: "g2s1", subject: subject.name, grade: "高二",
+      chapter: subject.fresh.chapter, unit: subject.fresh.units[item.section], materialType: "TEXTBOOK",
     },
   });
   const newId = draft.materialId;
   const to = path.join(MATERIALS, newId);
   const write = (name, data) => fs.writeFileSync(path.join(to, name), JSON.stringify(data, null, 2) + "\n", "utf8");
 
-  write("summary.json", Object.assign(readJson(path.join(from, "summary.json")), { materialId: newId }));
+  if (from) write("summary.json", Object.assign(readJson(path.join(from, "summary.json")), { materialId: newId }));
   if (item.multi.size) {
     const bank = readJson(path.join(to, "questionbank.json"));
     bank.questions.forEach((q) => {
@@ -211,7 +220,13 @@ function main() {
     const builder = createPackageBuilder({ platformRoot: ROOT, dataDir });
     results.filter((r) => !r.errors.length).forEach((r) => {
       try {
-        const pairs = r.files.map((item) => ({ oldId: `tm_${item.id}`, newId: importFile(builder, item) }));
+        if (r.subject.fresh) {
+          const ids = r.files.map((item) => importFile(builder, item, r.subject));
+          require(path.join(ROOT, "docs/TeachingMaterials/scripts/GenerateTeachingMaterialData.js")).generate();
+          console.log(`匯入 PASS  ${r.subject.name}（新教材包，請手動更新 MonthExamConfig）：${ids.join("、")}`);
+          return;
+        }
+        const pairs = r.files.map((item) => ({ oldId: `tm_${item.id}`, newId: importFile(builder, item, r.subject) }));
         retire(pairs);
         console.log(`匯入 PASS  ${r.subject.name}（舊包已下架）：${pairs.map((p) => `${p.oldId}→${p.newId}`).join("、")}`);
       } catch (error) {
