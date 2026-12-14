@@ -491,8 +491,21 @@ AHS.MonthExamRuntime = (function () {
     });
   }
 
+  /* 2026-12-14（第三次月考組卷檢查）：題組有 3、4、10 題一組時，隨機挑法常剩 1、2 題的缺口、沒有單題可補
+     （英文首卷約 37% 少 1～4 題）。題數不足就換一個亂數順序重挑，取題數最多的一次；題庫真的不夠時照實少出。 */
+  var FILL_TRIES = 60;
   function buildBlueprintPaper(bp, materialIds, rng, seen) {
     var pool = freshQuestions(materialIds, seen);
+    var best = null;
+    for (var t = 0; t < FILL_TRIES; t += 1) {
+      var paper = assemblePaper(bp, pool, rng, seen);
+      if (!best || paper.questions.length > best.questions.length) { best = paper; }
+      if (paper.sections.every(function (x) { return x.count >= x.want; })) { break; }
+    }
+    return best;
+  }
+
+  function assemblePaper(bp, pool, rng, seen) {
     var style = bp.style || {};
     var used = {};
     var questions = [];
