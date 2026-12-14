@@ -100,5 +100,20 @@ console.log("\n[3] 第一份卷維持隨機挑法");
   check("沒有作答紀錄時題組題比例接近題庫比例 72%，未被拉到幾乎全題組（實得 " + Math.round(share * 100) + "%）", share < 0.9);
 }
 
+console.log("\n[4] 只有 3、4、10 題題組時，首卷仍湊滿 30＋20");
+{
+  period = "m3";
+  const qs = [];
+  const sizes = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 4, 4, 4, 3, 3, 3, 3, 3, 3];
+  sizes.forEach((size, g) => { for (let i = 1; i <= size; i++) { qs.push(q("tm_152", g * 100 + i, { groupId: "G" + g })); } });
+  AHS.TeachingMaterialData.push({ materialId: "tm_152", material: { subject: "英文", school: "cjsh", semester: "g2s1", chapter: "L4-6" }, questions: qs });
+  let ok = 0;
+  for (let s = 1; s <= 200; s++) {
+    mem["monthexam:history"] = [];
+    if (RT.buildPaper("英文", ["tm_152"], rngOf(s * 48271)).sections.every((x) => x.count === x.want)) { ok++; }
+  }
+  check("200 組亂數首卷都湊滿（實得 " + ok + "/200）", ok === 200);
+}
+
 console.log("\nMonthExamNoRepeatRegression: " + pass + " PASS / " + fail + " FAIL");
 if (fail) { process.exit(1); }
