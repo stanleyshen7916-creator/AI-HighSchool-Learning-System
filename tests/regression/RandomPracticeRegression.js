@@ -117,7 +117,7 @@ console.log("\n[3] 測驗中心：綜合隨機練習");
   check("題號為 1～題數（作答順序由 ExamRuntime 另外打亂）", qs.map((q) => q.index).sort((x, y) => x - y).join() === Array.from({ length: qs.length }, (_, i) => i + 1).join());
 
   /* answer every question with a wrong option where possible, then finish */
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i <= qs.length; i++) {
     const q = AHS.QuestionRuntime.getSet(session.examId)[i] || null;
     const opts = [...doc.querySelectorAll(".qcard-option")];
     const wrong = q ? opts.find((o) => o.getAttribute("data-key") && o.getAttribute("data-key") !== q.correctAnswer) : null;

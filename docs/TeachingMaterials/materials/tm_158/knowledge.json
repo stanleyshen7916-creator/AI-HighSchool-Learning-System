@@ -1,0 +1,41 @@
+{
+  "materialId": "tm_158",
+  "knowledgePoints": [
+    {
+      "name": "墨子與墨家",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "多重選擇",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "字音字義",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "比較閱讀",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "猛狗社鼠",
+      "source": "both",
+      "refCount": 3
+    },
+    {
+      "name": "長篇閱讀",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "韓非與法家",
+      "source": "question",
+      "refCount": 2
+    }
+  ],
+  "generatedAt": "2026-12-14T06:12:57.012Z"
+}
