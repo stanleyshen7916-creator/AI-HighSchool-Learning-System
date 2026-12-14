@@ -142,11 +142,19 @@ AHS.QuizCenter = (function () {
       }));
     }
 
+    /* 2026-12-14：交卷作答過的題記下來，之後（含隔天）不再抽。 */
+    function recordDone(graded) {
+      if (AHS.QuestionBankRuntime && typeof AHS.QuestionBankRuntime.recordDone === "function") {
+        AHS.QuestionBankRuntime.recordDone((graded.results || []).map(function (r) { return r.questionId; }));
+      }
+    }
+
     function finishExam(examId) {
       var finished = AHS.ExamRuntime.finish(examId);
       if (!finished) { showList(); return; }
       var graded = AHS.AutoGrader.grade(finished);
       if (graded) {
+        recordDone(graded);
         AHS.WrongBookRuntime.sync(graded);
         AHS.HistoryRuntime.record(graded);
         /* Sprint AI-121: real per-knowledge-point correct+wrong signal —
@@ -195,6 +203,7 @@ AHS.QuizCenter = (function () {
       if (!finished) { showList(); return; }
       var graded = AHS.AutoGrader.grade(finished, { answeredOnly: true });
       if (graded) {
+        recordDone(graded);
         AHS.WrongBookRuntime.sync(graded);
         AHS.HistoryRuntime.record(graded);
         if (AHS.KnowledgeMasteryRuntime && typeof AHS.KnowledgeMasteryRuntime.recordGraded === "function") {
