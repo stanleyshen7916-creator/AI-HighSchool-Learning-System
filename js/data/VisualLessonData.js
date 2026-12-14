@@ -1608,8 +1608,8 @@ AHS.VisualLessonData = [
     "title": "空間中的平面與直線",
     "subject": "數學",
     "materialIds": [
-      "tm_144",
-      "tm_145"
+      "tm_159",
+      "tm_160"
     ],
     "source": "數學 4B 第2章 2-1 平面方程式、2-2 空間中的直線",
     "sections": [
@@ -1723,8 +1723,8 @@ AHS.VisualLessonData = [
     "title": "條件機率與貝氏定理",
     "subject": "數學",
     "materialIds": [
-      "tm_146",
-      "tm_147"
+      "tm_161",
+      "tm_162"
     ],
     "source": "數學 4B 第3章 3-1 條件機率與獨立事件、3-2 貝氏定理與主觀、客觀機率",
     "sections": [

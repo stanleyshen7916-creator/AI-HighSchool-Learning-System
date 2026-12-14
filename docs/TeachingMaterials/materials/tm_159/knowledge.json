@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_159",
+  "knowledgePoints": [
+    {
+      "name": "一、平面法向量與點法式",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "二、三點求平面與截距式",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "五、點到平面的距離",
+      "source": "question",
+      "refCount": 11
+    },
+    {
+      "name": "四、兩平面夾角",
+      "source": "question",
+      "refCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-14T07:54:57.230Z"
+}

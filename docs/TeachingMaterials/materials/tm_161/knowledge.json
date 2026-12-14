@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_161",
+  "knowledgePoints": [
+    {
+      "name": "一、條件機率",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "乘法公式與樹狀圖",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "二、獨立事件",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "全機率",
+      "source": "both",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-14T07:54:57.231Z"
+}
