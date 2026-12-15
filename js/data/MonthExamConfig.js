@@ -8,7 +8,7 @@ window.AHS = window.AHS || {};
 AHS.MonthExamConfig = {
   "ranges": {
     "cjsh|g2s1": {
-      "國文": ["tm_155", "tm_156", "tm_157", "tm_158"],
+      "國文": ["tm_155", "tm_156", "tm_157", "tm_158", "tm_181", "tm_182", "tm_183", "tm_184"],
       "英文": ["tm_152", "tm_153", "tm_154"],
       "數學": [
         "tm_159",

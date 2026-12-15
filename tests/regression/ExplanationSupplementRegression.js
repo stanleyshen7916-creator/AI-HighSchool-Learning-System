@@ -151,6 +151,8 @@ console.log("\n[4] 教材包未被修改");
     "docs/TeachingMaterials/materials/tm_120/questionbank.json", "docs/TeachingMaterials/materials/tm_107/questionbank.json", "docs/TeachingMaterials/materials/tm_110/questionbank.json",
     /* 2026-12-11 Stanley 要求（cloud-A 審查「正解偏最長選項」）：tm_134、tm_135（歷史）與 tm_137、tm_138（英文閱讀題）共 42 題改寫錯誤選項，使其與正解長度相近；題幹、答案與詳解不變。 */
     "docs/TeachingMaterials/materials/tm_134/questionbank.json", "docs/TeachingMaterials/materials/tm_135/questionbank.json", "docs/TeachingMaterials/materials/tm_137/questionbank.json", "docs/TeachingMaterials/materials/tm_138/questionbank.json",
+    /* 2026-12-15 cloud-A 審查國文補題時發現、desktop 依課本頁159 注釋查證（「一妹懸然如磬」：如孤懸的磬，比喻孤單，不是貧窮）：tm_155_q6 正解選項與詳解更正；題幹、其他選項與答案位置不變。此項由 PR 呈請 Stanley 確認。 */
+    "docs/TeachingMaterials/materials/tm_155/questionbank.json", "docs/TeachingMaterials/materials/tm_155/material.md",
     ].concat(["tm_103", "tm_104", "tm_105"].reduce((acc, id) => acc.concat(
       ["questionbank.json", "summary.json", "metadata.json", "manifest.json", "material.md", "report.md", "source/README.md"].map((f) => "docs/TeachingMaterials/materials/" + id + "/" + f)), []));
   /* 2026-12-13 下架（Stanley 決定）：manifest.json 只多了 archived: true 不算改到教材內容。 */
