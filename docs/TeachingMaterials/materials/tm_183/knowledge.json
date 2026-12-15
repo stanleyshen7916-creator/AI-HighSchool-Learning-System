@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_183",
+  "knowledgePoints": [
+    {
+      "name": "多重選擇",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "字音字形與字義",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "比較閱讀",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "課文理解",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "長篇閱讀",
+      "source": "question",
+      "refCount": 3
+    }
+  ],
+  "generatedAt": "2026-12-15T07:12:30.945Z"
+}

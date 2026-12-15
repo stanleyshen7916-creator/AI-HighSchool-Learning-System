@@ -134,7 +134,7 @@ console.log("\n[4] 模擬月考：預設範圍為第三次月考");
   const RT = window.AHS.MonthExamRuntime;
   const r = RT.getRange("國文");
   check("國文預設範圍來源是「目前月考」", r.source === "period" && r.periodLabel === "第三次月考");
-  check("國文預設範圍正好是第三次月考四份（tm_140～tm_143）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_155", "tm_156", "tm_157", "tm_158"]));
+  check("國文預設範圍是第三次月考四份加四份補題（tm_155～tm_158、tm_181～tm_184）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_155", "tm_156", "tm_157", "tm_158", "tm_181", "tm_182", "tm_183", "tm_184"]));
   const h = RT.getRange("歷史");
   check("歷史預設範圍是第5、6章（tm_164、tm_165）與補題（tm_174、tm_175）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165", "tm_174", "tm_175"]));
 }
@@ -144,7 +144,7 @@ console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/Mont
   const { window } = loadPage("monthexam.html");
   const RT = window.AHS.MonthExamRuntime;
   const want = {
-    "國文": ["tm_155", "tm_156", "tm_157", "tm_158"],
+    "國文": ["tm_155", "tm_156", "tm_157", "tm_158", "tm_181", "tm_182", "tm_183", "tm_184"],
     "英文": ["tm_152", "tm_153", "tm_154"],
     "數學": ["tm_159", "tm_160", "tm_161", "tm_162"],
     "歷史": ["tm_164", "tm_165", "tm_174", "tm_175"],
