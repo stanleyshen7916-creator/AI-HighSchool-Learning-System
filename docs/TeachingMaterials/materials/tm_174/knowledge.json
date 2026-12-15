@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_174",
+  "knowledgePoints": [
+    {
+      "name": "冷戰下的區域衝突：韓戰、越戰、古巴與以阿",
+      "source": "question",
+      "refCount": 11
+    },
+    {
+      "name": "冷戰的形成與圍堵政策",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "冷戰的結束、第三世界與歐洲統合",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "社會運動與人權的擴展",
+      "source": "question",
+      "refCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-15T06:10:52.568Z"
+}

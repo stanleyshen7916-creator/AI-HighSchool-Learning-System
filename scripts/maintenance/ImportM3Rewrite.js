@@ -31,6 +31,15 @@ const SUBJECTS = [
     "3-1": "3-1 物質的狀態", "3-2": "3-2 溶液中的溶解特性", "3-3": "3-3 物質的蒸氣壓", "3-4": "3-4 溶液的依數性質" } } },
   { name: "物理", fresh: { chapter: "第5～6章：週期運動、萬有引力", units: {
     "ch5": "第5章 週期運動", "ch6": "第6章 萬有引力" } } },
+  /* 補題（2026-12-15，卡 92）：新增題、與既有教材包並存（不下架）。prefix＝定稿檔名前綴、subject＝教材包的科目名。 */
+  { name: "歷史補", prefix: "歷史", subject: "歷史", fresh: { chapter: "第5～6章：冷戰期間、冷戰後的世界局勢（補題）", units: {
+    "補ch5": "第5章 冷戰期間的世界局勢（課本第136～153頁・補題）", "補ch6": "第6章 冷戰後的世界局勢（課本第154～174頁・補題）" } } },
+  { name: "地科補", prefix: "地科", subject: "地球科學", fresh: { chapter: "單元3 地質、單元4 大氣（補題）", units: {
+    "補U3": "單元3 地質（講義主題12～14・補題）", "補U4": "單元4 大氣（講義主題15～17・補題）" } } },
+  { name: "生物補", prefix: "生物", subject: "生物", fresh: { chapter: "第4章：植物的生殖、生長與發育（4-2～4-4，補題）", units: {
+    "補": "4-2～4-4（課本第135～165頁・補題）" } } },
+  { name: "公民補", prefix: "公民", subject: "公民與社會", fresh: { chapter: "第5～6章：國民所得與永續、國際貿易（補題）", units: {
+    "補ch5": "第5章 國民所得與永續（課本第110～133頁・補題）", "補ch6": "第6章 國際貿易（課本第134～157頁・補題）" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
@@ -129,7 +138,7 @@ function checkSubject(dir, subject) {
   const files = [];
   const seenStems = new Map();
   const items = subject.fresh
-    ? Object.keys(subject.fresh.units).map((section) => ({ id: null, name: `${subject.name}_${section}.md`, section }))
+    ? Object.keys(subject.fresh.units).map((section) => ({ id: null, name: `${subject.prefix || subject.name}_${section}.md`, section }))
     : subject.ids.map((id) => ({ id, name: `tm_${id}.md` }));
   items.forEach(({ id, name, section }) => {
     const file = path.join(dir, name);
@@ -152,7 +161,7 @@ function importFile(builder, item, subject) {
       school: meta.school, semester: meta.semester, subject: meta.subject, grade: meta.grade,
       chapter: `${meta.chapter}（改寫題）`, unit: meta.unit, materialType: meta.materialType,
     } : {
-      school: "cjsh", semester: "g2s1", subject: subject.name, grade: "高二",
+      school: "cjsh", semester: "g2s1", subject: subject.subject || subject.name, grade: "高二",
       chapter: subject.fresh.chapter, unit: subject.fresh.units[item.section], materialType: "TEXTBOOK",
     },
   });

@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_175",
+  "knowledgePoints": [
+    {
+      "name": "伊斯蘭世界與西方的衝突",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "全球化、在地化與多元文化",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "冷戰後的國際秩序與俄烏衝突",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "大眾文化與文化產業",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "現代性、現代主義與現代藝術",
+      "source": "question",
+      "refCount": 9
+    }
+  ],
+  "generatedAt": "2026-12-15T06:11:04.761Z"
+}
