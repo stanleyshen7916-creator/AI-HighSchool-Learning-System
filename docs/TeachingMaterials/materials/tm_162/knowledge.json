@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_162",
+  "knowledgePoints": [
+    {
+      "name": "一、貝氏定理與事後機率",
+      "source": "question",
+      "refCount": 14
+    },
+    {
+      "name": "二、客觀機率與主觀機率",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "全機率",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-14T07:54:57.232Z"
+}

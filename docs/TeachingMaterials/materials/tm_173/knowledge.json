@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_173",
+  "knowledgePoints": [
+    {
+      "name": "地球表面的重力與重力場",
+      "source": "question",
+      "refCount": 15
+    },
+    {
+      "name": "萬有引力定律",
+      "source": "question",
+      "refCount": 12
+    },
+    {
+      "name": "行星與人造衛星",
+      "source": "question",
+      "refCount": 33
+    }
+  ],
+  "generatedAt": "2026-12-14T14:27:57.600Z"
+}

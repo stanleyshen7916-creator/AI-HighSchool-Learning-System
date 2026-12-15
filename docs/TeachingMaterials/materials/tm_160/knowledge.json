@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_160",
+  "knowledgePoints": [
+    {
+      "name": "一、直線的方程式",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "三、直線與平面的關係",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "二、兩平面的交線",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "五、與直線有關的距離",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "四、決定平面與兩直線的關係",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-14T07:54:57.230Z"
+}

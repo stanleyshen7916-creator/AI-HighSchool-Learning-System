@@ -128,6 +128,117 @@ AHS.QuestionBankRuntime = (function () {
     return null;
   }
 
+  /* ---- 2026-12-14 跨天不重抽（PO 要求）----
+     抽題袋只活在這個瀏覽器分頁，關掉就歸零、會再抽到做過的題。交卷作答過的題號另外按
+     教材記下（題號固定，例 tm_164_q3 → tm_164），並存到 Supabase quiz_done，換天、換裝置
+     都不重抽；一份題庫全部做過一輪後，round 加 1、清空重新開始。 */
+  var DONE_KEY = "quizDone";
+  var DONE_TABLE = "quiz_done";
+
+  function materialKey(qid) { return String(qid).replace(/_q[^_]*$/, ""); }
+  function loadDone() {
+    var adapter = AHS.PersistenceAdapter;
+    var loaded = adapter && typeof adapter.load === "function" ? adapter.load(DONE_KEY) : null;
+    return loaded && typeof loaded === "object" ? loaded : {};
+  }
+  function saveDone(done) {
+    if (AHS.PersistenceAdapter && typeof AHS.PersistenceAdapter.save === "function") { AHS.PersistenceAdapter.save(DONE_KEY, done); }
+  }
+  function doneLookup() {
+    var done = loadDone();
+    var hit = {};
+    Object.keys(done).forEach(function (key) { (done[key].ids || []).forEach(function (id) { hit[id] = true; }); });
+    return hit;
+  }
+
+  /* 這份題庫全部做過了：相關教材開新的一輪。回傳目前做過的題號。 */
+  function doneForBank(bank) {
+    var hit = doneLookup();
+    if (!bank.length || bank.some(function (q) { return !hit[q.id]; })) { return hit; }
+    var done = loadDone();
+    var keys = {};
+    bank.forEach(function (q) { keys[materialKey(q.id)] = true; });
+    Object.keys(keys).forEach(function (key) { done[key] = { round: (done[key] ? done[key].round : 0) + 1, ids: [] }; });
+    saveDone(done);
+    pushDone(Object.keys(keys));
+    return doneLookup();
+  }
+
+  /* recordDone(ids) — 交卷時呼叫：這些題目本輪不再抽。 */
+  function recordDone(ids) {
+    var done = loadDone();
+    var touched = {};
+    (ids || []).forEach(function (id) {
+      if (!id) { return; }
+      var key = materialKey(id);
+      var entry = done[key] || (done[key] = { round: 0, ids: [] });
+      if (entry.ids.indexOf(id) === -1) { entry.ids.push(id); touched[key] = true; }
+    });
+    saveDone(done);
+    pushDone(Object.keys(touched));
+  }
+
+  /* 兩邊紀錄合併：輪次新的為準，同一輪取聯集。 */
+  function mergeEntry(a, b) {
+    if (!a) { return b; }
+    if (!b || a.round > b.round) { return a; }
+    if (b.round > a.round) { return b; }
+    var ids = a.ids.slice();
+    b.ids.forEach(function (id) { if (ids.indexOf(id) === -1) { ids.push(id); } });
+    return { round: a.round, ids: ids };
+  }
+  function fromRow(row) { return { round: Number(row.round) || 0, ids: Array.isArray(row.question_ids) ? row.question_ids : [] }; }
+
+  function cloud() {
+    if (!AHS.SyncBridge || typeof AHS.SyncBridge.isConfigured !== "function" || !AHS.SyncBridge.isConfigured()) { return null; }
+    var identity = AHS.SyncBridge.identity();
+    if (!identity || !AHS.RepositoryFactory) { return null; }
+    return { identity: identity, repo: AHS.RepositoryFactory.create() };
+  }
+
+  /* 先讀再寫（合併雲端那一列），兩台裝置交錯作答不會互相蓋掉。失敗不影響作答。 */
+  function pushDone(keys) {
+    var c = cloud();
+    if (!c || !keys.length) { return; }
+    keys.forEach(function (key) {
+      var send = function () {
+        var query = "student_profile_id=eq." + c.identity.studentProfileId + "&material_key=eq." + encodeURIComponent(key);
+        return c.repo.read(DONE_TABLE, query).then(function (r) {
+          if (r.error) { return r; }
+          var row = r.data && r.data[0];
+          var merged = mergeEntry(loadDone()[key], row ? fromRow(row) : null);
+          if (!merged) { return r; }
+          var patch = { round: merged.round, question_ids: merged.ids };
+          if (row) { return c.repo.update(DONE_TABLE, query, patch); }
+          return c.repo.insert(DONE_TABLE, Object.assign({ user_id: c.identity.userId,
+            student_profile_id: c.identity.studentProfileId, material_key: key }, patch));
+        });
+      };
+      if (typeof AHS.SyncBridge.pushFireAndForget === "function") { AHS.SyncBridge.pushFireAndForget(send); } else { send(); }
+    });
+  }
+
+  /* 頁面載入時（RepositorySync）：併入雲端紀錄，並補傳本機較多的部分。 */
+  function pullFromRepository() {
+    var c = cloud();
+    if (!c) { return Promise.resolve({ pulled: 0 }); }
+    return c.repo.read(DONE_TABLE, "student_profile_id=eq." + c.identity.studentProfileId + "&limit=1000").then(function (r) {
+      if (r.error || !Array.isArray(r.data)) { return { pulled: 0, error: r.error }; }
+      var done = loadDone();
+      var remote = {};
+      r.data.forEach(function (row) {
+        remote[row.material_key] = fromRow(row);
+        done[row.material_key] = mergeEntry(done[row.material_key], remote[row.material_key]);
+      });
+      saveDone(done);
+      pushDone(Object.keys(done).filter(function (key) {
+        var there = remote[key];
+        return !there || there.round < done[key].round || there.ids.length < done[key].ids.length;
+      }));
+      return { pulled: r.data.length };
+    });
+  }
+
   /* drawCycle(examId, n) — "可重複，但每一題均必須要出到": unlike
      drawRandom() (an independent reshuffle every call, so the same
      question can come back on the very next draw), this draws from a
@@ -148,9 +259,12 @@ AHS.QuestionBankRuntime = (function () {
     var bank = getBank(examId);
     if (!bank.length) { return []; }
     var count = Math.min(typeof n === "number" ? n : bank.length, bank.length);
+    var done = doneForBank(bank);
+    var notDone = function (id) { return !done[id]; };
     var cycle = store.cycles[examId];
+    if (cycle && Array.isArray(cycle.remaining)) { cycle.remaining = cycle.remaining.filter(notDone); }
     if (!cycle || !Array.isArray(cycle.remaining) || !cycle.remaining.length) {
-      cycle = { remaining: shuffledIds(bank) };
+      cycle = { remaining: shuffledIds(bank).filter(notDone) };
       store.cycles[examId] = cycle;
     }
     var drawn = [];
@@ -163,7 +277,9 @@ AHS.QuestionBankRuntime = (function () {
            putting the same question twice in one exam — count is
            already capped to bank.length, so bank.length - drawn.length
            unused ids always exist to fill the rest of this draw. */
-        cycle.remaining = shuffledIds(bank).filter(function (id) { return !drawnThisCall[id]; });
+        var rest = shuffledIds(bank).filter(function (id) { return !drawnThisCall[id]; });
+        /* 還沒做過的排前面；不夠一次的量才用做過的題補。 */
+        cycle.remaining = rest.filter(notDone).concat(rest.filter(function (id) { return done[id]; }));
       }
       var id = cycle.remaining.shift();
       drawnThisCall[id] = true;
@@ -191,11 +307,11 @@ AHS.QuestionBankRuntime = (function () {
      null when no bank exists yet for this examId. */
   function undrawnIds(examId) {
     if (!hasBank(examId)) { return null; }
+    var done = doneForBank(store.banks[examId]);
+    var notDone = function (id) { return !done[id]; };
     var cycle = store.cycles[examId];
-    if (!cycle || !Array.isArray(cycle.remaining) || !cycle.remaining.length) {
-      return store.banks[examId].map(function (q) { return q.id; });
-    }
-    return cycle.remaining.slice();
+    var left = cycle && Array.isArray(cycle.remaining) ? cycle.remaining.filter(notDone) : [];
+    return left.length ? left : store.banks[examId].map(function (q) { return q.id; }).filter(notDone);
   }
 
   /* markDrawn(examId, ids) — 綜合隨機練習 drew these questions outside
@@ -219,6 +335,7 @@ AHS.QuestionBankRuntime = (function () {
   function reset() {
     store = { banks: {}, cycles: {} };
     persist();
+    saveDone({});
   }
 
   return {
@@ -230,6 +347,8 @@ AHS.QuestionBankRuntime = (function () {
     drawCycle: drawCycle,
     undrawnIds: undrawnIds,
     markDrawn: markDrawn,
+    recordDone: recordDone,
+    pullFromRepository: pullFromRepository,
     reset: reset,
     MAX_BANK_SIZE: MAX_BANK_SIZE
   };

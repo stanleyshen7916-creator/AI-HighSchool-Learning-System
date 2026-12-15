@@ -1,0 +1,36 @@
+{
+  "materialId": "tm_179",
+  "knowledgePoints": [
+    {
+      "name": "GDP 的缺失與綠色 GDP",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "GDP 的衡量：生產面、支出面與所得面",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "人均指標與所得分配",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "全球化帶來的挑戰",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "全球永續發展的理念與實踐",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "國內生產毛額的意義與內涵",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-15T06:12:20.564Z"
+}

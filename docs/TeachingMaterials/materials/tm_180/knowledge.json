@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_180",
+  "knowledgePoints": [
+    {
+      "name": "世界貿易組織的運作與角色",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "國際貿易與比較利益",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "貿易管制的類型與影響",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "貿易自由化與自由貿易的利弊",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "貿易開放的市場分析",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-15T06:12:32.166Z"
+}

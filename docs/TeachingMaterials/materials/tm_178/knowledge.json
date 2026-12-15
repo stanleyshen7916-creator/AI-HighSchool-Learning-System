@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_178",
+  "knowledgePoints": [
+    {
+      "name": "4-2 種子的萌發與幼苗的生長（單選）",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "4-2～4-3 種子萌發與植物激素（多選）",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "4-3 植物激素（單選）",
+      "source": "question",
+      "refCount": 18
+    },
+    {
+      "name": "4-4 植物體對環境刺激的反應（單選）",
+      "source": "question",
+      "refCount": 18
+    },
+    {
+      "name": "4-4 植物體對環境刺激的反應（多選）",
+      "source": "question",
+      "refCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-15T06:11:57.539Z"
+}

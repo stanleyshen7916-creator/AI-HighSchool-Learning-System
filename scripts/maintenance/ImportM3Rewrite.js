@@ -26,6 +26,23 @@ const SUBJECTS = [
   { name: "地科", ids: [84, 136] },
   { name: "歷史", ids: [134, 135] },
   { name: "公民", ids: [148, 149] },
+  /* 新科目（沒有舊教材包）：定稿檔名是「<科目>_<節>.md」，教材資訊寫在這裡，不下架任何舊包。 */
+  { name: "化學", fresh: { chapter: "第3章：溶液的性質", units: {
+    "3-1": "3-1 物質的狀態", "3-2": "3-2 溶液中的溶解特性", "3-3": "3-3 物質的蒸氣壓", "3-4": "3-4 溶液的依數性質" } } },
+  { name: "物理", fresh: { chapter: "第5～6章：週期運動、萬有引力", units: {
+    "ch5": "第5章 週期運動", "ch6": "第6章 萬有引力" } } },
+  /* 補題（2026-12-15，卡 92）：新增題、與既有教材包並存（不下架）。prefix＝定稿檔名前綴、subject＝教材包的科目名。 */
+  { name: "歷史補", prefix: "歷史", subject: "歷史", fresh: { chapter: "第5～6章：冷戰期間、冷戰後的世界局勢（補題）", units: {
+    "補ch5": "第5章 冷戰期間的世界局勢（課本第136～153頁・補題）", "補ch6": "第6章 冷戰後的世界局勢（課本第154～174頁・補題）" } } },
+  { name: "地科補", prefix: "地科", subject: "地球科學", fresh: { chapter: "單元3 地質、單元4 大氣（補題）", units: {
+    "補U3": "單元3 地質（講義主題12～14・補題）", "補U4": "單元4 大氣（講義主題15～17・補題）" } } },
+  { name: "生物補", prefix: "生物", subject: "生物", fresh: { chapter: "第4章：植物的生殖、生長與發育（4-2～4-4，補題）", units: {
+    "補": "4-2～4-4（課本第135～165頁・補題）" } } },
+  { name: "公民補", prefix: "公民", subject: "公民與社會", fresh: { chapter: "第5～6章：國民所得與永續、國際貿易（補題）", units: {
+    "補ch5": "第5章 國民所得與永續（課本第110～133頁・補題）", "補ch6": "第6章 國際貿易（課本第134～157頁・補題）" } } },
+  { name: "國文補", prefix: "國文", subject: "國文", fresh: { chapter: "第九～十二課（補題）", units: {
+    "補1": "第九課 虬髯客傳（唐傳奇・補題）", "補2": "第十課 現代詩選：坤伶、愛的辯證（補題）",
+    "補3": "第十一課 散戲（洪醒夫・補題）", "補4": "墨韓選讀：兼愛、猛狗社鼠、鄭人買履（補題）" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
@@ -64,7 +81,7 @@ function checkFile(file, id, seenStems) {
   const err = (q, message) => errors.push(`${path.basename(file)}${q ? " Q" + q : ""}：${message}`);
 
   const source = /^來源：\s*(\S+)/m.exec(text);
-  if (!source || source[1] !== "tm_" + id) err(0, `缺少「來源：tm_${id}」`);
+  if (id !== null && (!source || source[1] !== "tm_" + id)) err(0, `缺少「來源：tm_${id}」`);
   if (!new RegExp(`^交叉檢查：\\s*(${REVIEWER})\\s+PASS\\s*$`, "m").test(text)) err(0, `缺少「交叉檢查：desktop PASS」（額度不足由 cloud-B 代查時寫 cloud-B）`);
   if (!/^盲解不一致：\s*\d+\s*$/m.test(text)) err(0, "缺少「盲解不一致：N」（交叉檢查先盲解、再對答案的紀錄）");
   const declared = /^題數：\s*(\d+)/m.exec(text);
@@ -81,7 +98,7 @@ function checkFile(file, id, seenStems) {
     if (!b.stem) err(q, "題幹要和題號寫在同一行");
     const stemKey = norm(b.stem);
     if (seenStems.has(stemKey)) err(q, `題幹與 ${seenStems.get(stemKey)} 相同`);
-    else seenStems.set(stemKey, `tm_${id} Q${q}`);
+    else seenStems.set(stemKey, `${path.basename(file)} Q${q}`);
     if (/〔原題有附圖〕|附圖|如圖|下圖|上圖|【圖/.test(b.stem)) err(q, "題幹引用圖片（改寫稿不支援附圖）");
 
     const keys = b.options.map((o) => o.key).join("");
@@ -123,33 +140,39 @@ function checkSubject(dir, subject) {
   const errors = [];
   const files = [];
   const seenStems = new Map();
-  subject.ids.forEach((id) => {
-    const file = path.join(dir, `tm_${id}.md`);
-    if (!fs.existsSync(file)) { errors.push(`tm_${id}.md：定稿資料夾裡沒有這個檔`); return; }
+  const items = subject.fresh
+    ? Object.keys(subject.fresh.units).map((section) => ({ id: null, name: `${subject.prefix || subject.name}_${section}.md`, section }))
+    : subject.ids.map((id) => ({ id, name: `tm_${id}.md` }));
+  items.forEach(({ id, name, section }) => {
+    const file = path.join(dir, name);
+    if (!fs.existsSync(file)) { errors.push(`${name}：定稿資料夾裡沒有這個檔`); return; }
     const result = checkFile(file, id, seenStems);
     errors.push(...result.errors);
-    files.push({ id, file, multi: result.multi });
+    files.push({ id, section, file, multi: result.multi });
   });
   return { errors, files };
 }
 
 /* 一份定稿 → 新教材包（草稿 → 補上摘要與多選 → 發布），沿用引擎自己的 PackageBuilder。 */
-function importFile(builder, item) {
-  const from = path.join(MATERIALS, "tm_" + item.id);
-  const meta = readJson(path.join(from, "metadata.json"));
+function importFile(builder, item, subject) {
+  const from = item.id === null ? null : path.join(MATERIALS, "tm_" + item.id);
+  const meta = from ? readJson(path.join(from, "metadata.json")) : null;
   const draft = builder.createDraft({
-    finalFilename: `M3Rewrite_tm_${item.id}_Final.md`,
+    finalFilename: from ? `M3Rewrite_tm_${item.id}_Final.md` : `M3_${path.basename(item.file, ".md")}_Final.md`,
     finalMarkdown: fs.readFileSync(item.file, "utf8"),
-    metadata: {
+    metadata: meta ? {
       school: meta.school, semester: meta.semester, subject: meta.subject, grade: meta.grade,
       chapter: `${meta.chapter}（改寫題）`, unit: meta.unit, materialType: meta.materialType,
+    } : {
+      school: "cjsh", semester: "g2s1", subject: subject.subject || subject.name, grade: "高二",
+      chapter: subject.fresh.chapter, unit: subject.fresh.units[item.section], materialType: "TEXTBOOK",
     },
   });
   const newId = draft.materialId;
   const to = path.join(MATERIALS, newId);
   const write = (name, data) => fs.writeFileSync(path.join(to, name), JSON.stringify(data, null, 2) + "\n", "utf8");
 
-  write("summary.json", Object.assign(readJson(path.join(from, "summary.json")), { materialId: newId }));
+  if (from) write("summary.json", Object.assign(readJson(path.join(from, "summary.json")), { materialId: newId }));
   if (item.multi.size) {
     const bank = readJson(path.join(to, "questionbank.json"));
     bank.questions.forEach((q) => {
@@ -211,7 +234,13 @@ function main() {
     const builder = createPackageBuilder({ platformRoot: ROOT, dataDir });
     results.filter((r) => !r.errors.length).forEach((r) => {
       try {
-        const pairs = r.files.map((item) => ({ oldId: `tm_${item.id}`, newId: importFile(builder, item) }));
+        if (r.subject.fresh) {
+          const ids = r.files.map((item) => importFile(builder, item, r.subject));
+          require(path.join(ROOT, "docs/TeachingMaterials/scripts/GenerateTeachingMaterialData.js")).generate();
+          console.log(`匯入 PASS  ${r.subject.name}（新教材包，請手動更新 MonthExamConfig）：${ids.join("、")}`);
+          return;
+        }
+        const pairs = r.files.map((item) => ({ oldId: `tm_${item.id}`, newId: importFile(builder, item, r.subject) }));
         retire(pairs);
         console.log(`匯入 PASS  ${r.subject.name}（舊包已下架）：${pairs.map((p) => `${p.oldId}→${p.newId}`).join("、")}`);
       } catch (error) {

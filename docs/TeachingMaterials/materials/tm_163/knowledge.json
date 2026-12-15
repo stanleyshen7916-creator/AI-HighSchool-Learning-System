@@ -1,0 +1,66 @@
+{
+  "materialId": "tm_163",
+  "knowledgePoints": [
+    {
+      "name": "4-2 影響萌發的外在因子",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-2 玉米與菜豆",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-2 種子休眠原因",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-2 種子的萌發與幼苗的生長",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "4-2 種子萌發過程",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-3 植物激素",
+      "source": "question",
+      "refCount": 16
+    },
+    {
+      "name": "4-3 生長素應用",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-3 生長素濃度效應",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-4 光週期與臨界夜長",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-4 向性與傾性運動",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-4 春化作用",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "4-4 植物體對環境刺激的反應",
+      "source": "question",
+      "refCount": 16
+    }
+  ],
+  "generatedAt": "2026-12-14T08:22:10.948Z"
+}

@@ -53,6 +53,8 @@ AHS.RandomPracticeRuntime = (function () {
     return out;
   }
 
+  var OVERFLOW = 4;
+
   function pick(opts) {
     opts = opts || {};
     var random = typeof opts.random === "function" ? opts.random : Math.random;
@@ -90,7 +92,19 @@ AHS.RandomPracticeRuntime = (function () {
     /* 2026-11-15 題組：選中題組的任一題就整組帶入、連續排列，只以整組打亂。 */
     if (window.AHS && AHS.QuestionGroups) {
       var QG = AHS.QuestionGroups;
-      return QG.shuffle(QG.regroup(ordered.slice(0, count), all), random);
+      /* 2026-12-14：題組有時 4～5 題，整組帶入後總數最多只超出 count 4 題；
+         放不下的題組跳過、改挑後面的題目。 */
+      var chosen = [];
+      var taken = {};
+      ordered.some(function (q) {
+        if (chosen.length >= count) { return true; }
+        if (taken[q.id]) { return false; }
+        var unit = QG.regroup([q], all);
+        if (chosen.length && chosen.length + unit.length > count + OVERFLOW) { return false; }
+        unit.forEach(function (m) { taken[m.id] = true; chosen.push(m); });
+        return false;
+      });
+      return QG.shuffle(chosen, random);
     }
     return shuffle(ordered.slice(0, count), random);
   }

@@ -1,0 +1,26 @@
+{
+  "materialId": "tm_169",
+  "knowledgePoints": [
+    {
+      "name": "氣體溶解度與亨利定律",
+      "source": "question",
+      "refCount": 13
+    },
+    {
+      "name": "沉澱反應計算",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "溶解度分類與沉澱表",
+      "source": "question",
+      "refCount": 11
+    },
+    {
+      "name": "離子分離與鑑定",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-14T13:38:38.350Z"
+}
