@@ -1,0 +1,61 @@
+{
+  "materialId": "tm_185",
+  "knowledgePoints": [
+    {
+      "name": "單字克漏字：撲克牌桌上的破綻",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：會說話的手（博物館特展）",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：聰明漢斯（會算數的馬）",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：視訊通話為什麼讓人累",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "文意選填：醫師的身體語言",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "篇章結構：握手的由來與文化差異",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "綜合測驗：比賽中的身體語言（by V-ing、while、同位語 that、regardless of、one of＋最高級、can't help V-ing）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "綜合測驗：表情符號是數位身體語言（This is why、what 子句、過去分詞構句、invite sb to V、can't help but V、被動）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "閱讀測驗：尼加拉瓜手語的誕生（主旨、細節、推論、NOT）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：瞳孔透露的心情（標題、細節、推論、字義）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：默片演員的表演（主旨、NOT、推論、作者目的）",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-15T13:03:51.856Z"
+}

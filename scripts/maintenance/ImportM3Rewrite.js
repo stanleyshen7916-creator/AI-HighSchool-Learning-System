@@ -43,6 +43,8 @@ const SUBJECTS = [
   { name: "國文補", prefix: "國文", subject: "國文", fresh: { chapter: "第九～十二課（補題）", units: {
     "補1": "第九課 虬髯客傳（唐傳奇・補題）", "補2": "第十課 現代詩選：坤伶、愛的辯證（補題）",
     "補3": "第十一課 散戲（洪醒夫・補題）", "補4": "墨韓選讀：兼愛、猛狗社鼠、鄭人買履（補題）" } } },
+  { name: "英文補", prefix: "英文", subject: "英文", fresh: { chapter: "Lesson 7～9（補題）", units: {
+    "補L7": "Lesson 7 Bodies Speak Louder Than Words（補題）", "補L8": "Lesson 8 Elephant Abuse（補題）", "補L9": "Lesson 9 Mazu Mania（補題）" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";

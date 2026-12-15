@@ -1,0 +1,61 @@
+{
+  "materialId": "tm_187",
+  "knowledgePoints": [
+    {
+      "name": "單字克漏字：聖雅各之路（Camino de Santiago）",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：長洲太平清醮（搶包山）",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：阿美族豐年祭（含衍生字）",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：颱風天的單車環島",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "文意選填：交換學生的除夕夜搶頭香",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "篇章結構：印度大壺節（Kumbh Mela）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "綜合測驗：平溪天燈（invite sb to V、another／the other、Having p.p.、否定副詞倒裝、with＋O＋V-ing、Gradually、by＋V-ing）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "綜合測驗：東港燒王船（It is no exaggeration to say that、否定副詞倒裝、one of＋最高級、while、被動分詞、what 名詞子句、regardless of）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "閱讀測驗：德國單車客的感謝信（寫作目的、細節、推論）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：日本四國八十八所遍路（主旨、NOT、推論、描述性文章結構）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：泰國潑水節（標題、細節、字義、推論）",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-15T13:04:11.231Z"
+}

@@ -1,0 +1,61 @@
+{
+  "materialId": "tm_186",
+  "knowledgePoints": [
+    {
+      "name": "單字克漏字：印度「跳舞熊」的告別",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：告別動物馬戲團",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：導盲犬怎麼訓練",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "單字克漏字：犀牛角與盜獵",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "文意選填：我在大象保護區當志工",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "篇章結構：大象的記憶與哀悼",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "綜合測驗：大象便便做成紙（被動、非限定 which、數量詞＋of which/whom、used to V、介系詞＋V-ing、It is high time that）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "綜合測驗：觀光馬車該退場了嗎（take pleasure in V-ing、分詞構句、數量詞＋of which/whom、被動、so that、It is high time that）",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "閱讀測驗：一封給校長的信（作者目的、細節、指涉、推論）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：小象凱雅的大問題（作者目的、細節、指涉、推論）",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "閱讀測驗：科技幫巡守員對抗盜獵（主旨、NOT、推論、作者目的）",
+      "source": "question",
+      "refCount": 4
+    }
+  ],
+  "generatedAt": "2026-12-15T13:04:01.712Z"
+}
