@@ -136,7 +136,7 @@ console.log("\n[4] 模擬月考：預設範圍為第三次月考");
   check("國文預設範圍來源是「目前月考」", r.source === "period" && r.periodLabel === "第三次月考");
   check("國文預設範圍正好是第三次月考四份（tm_140～tm_143）", JSON.stringify(r.materialIds.slice().sort()) === JSON.stringify(["tm_155", "tm_156", "tm_157", "tm_158"]));
   const h = RT.getRange("歷史");
-  check("歷史預設範圍是第5、6章（tm_134、tm_135）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165"]));
+  check("歷史預設範圍是第5、6章（tm_164、tm_165）與補題（tm_174、tm_175）", JSON.stringify(h.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165", "tm_174", "tm_175"]));
 }
 
 console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/MonthExamConfig.js，長榮高二上）");
@@ -147,11 +147,12 @@ console.log("\n[4b] 模擬月考：管理者設定的預設範圍（js/data/Mont
     "國文": ["tm_155", "tm_156", "tm_157", "tm_158"],
     "英文": ["tm_152", "tm_153", "tm_154"],
     "數學": ["tm_159", "tm_160", "tm_161", "tm_162"],
-    "歷史": ["tm_164", "tm_165"],
-    "公民與社會": ["tm_150", "tm_151"],
+    "歷史": ["tm_164", "tm_165", "tm_174", "tm_175"],
+    "公民與社會": ["tm_150", "tm_151", "tm_179", "tm_180"],
     "物理": ["tm_172", "tm_173"],
     "化學": ["tm_168", "tm_169", "tm_170", "tm_171"],
-    "生物": ["tm_107", "tm_163"]
+    "生物": ["tm_107", "tm_163", "tm_178"],
+    "地球科學": ["tm_166", "tm_167", "tm_176", "tm_177"]
   };
   Object.keys(want).forEach((subject) => {
     const r = RT.getRange(subject);
@@ -207,7 +208,7 @@ console.log("\n[6] 全站月考範圍（頂列選單）");
     check(page + "：沿用第三次月考且沒有錯誤", !!s && s.value === "m3" && r.consoleErrors.length === 0);
   });
   const m = loadPage("monthexam.html", dump).window.AHS.MonthExamRuntime.getRange("歷史");
-  check("模擬月考範圍跟著選的月考（歷史 tm_134、tm_135）", JSON.stringify(m.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165"]));
+  check("模擬月考範圍跟著選的月考（歷史 tm_164、tm_165、tm_174、tm_175）", JSON.stringify(m.materialIds.slice().sort()) === JSON.stringify(["tm_164", "tm_165", "tm_174", "tm_175"]));
   const q = loadPage("quiz.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');
   check("練習頁的篩選預設為第三次月考", !q || q.value === "第三次月考");
   const w = loadPage("wrongbook.html", dump).window.document.querySelector('select[aria-label="月考範圍"]');

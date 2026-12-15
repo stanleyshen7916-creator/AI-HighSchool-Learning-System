@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_176",
+  "knowledgePoints": [
+    {
+      "name": "固體地球的結構：地震波與地球分層",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "板塊運動：大陸漂移與海底擴張",
+      "source": "question",
+      "refCount": 7
+    },
+    {
+      "name": "板塊運動：斷層與板塊邊界的比較",
+      "source": "question",
+      "refCount": 5
+    },
+    {
+      "name": "板塊運動：板塊邊界的地質作用",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "臺灣的板塊構造",
+      "source": "question",
+      "refCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-15T06:11:25.097Z"
+}

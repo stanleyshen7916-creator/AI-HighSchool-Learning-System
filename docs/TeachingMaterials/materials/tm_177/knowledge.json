@@ -1,0 +1,21 @@
+{
+  "materialId": "tm_177",
+  "knowledgePoints": [
+    {
+      "name": "大氣的溫壓垂直結構",
+      "source": "question",
+      "refCount": 9
+    },
+    {
+      "name": "雲霧的產生",
+      "source": "question",
+      "refCount": 14
+    },
+    {
+      "name": "風向與風速",
+      "source": "question",
+      "refCount": 7
+    }
+  ],
+  "generatedAt": "2026-12-15T06:11:36.201Z"
+}
