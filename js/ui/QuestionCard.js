@@ -231,5 +231,48 @@ AHS.QuestionCard = (function () {
     ]);
   }
 
-  return { create: create, createCloze: createCloze };
+  /* 2026-12-16 題組（承上題等）：同一組的小題排在同一張卡片，題目只讀一次、各小題
+     在下方直接作答。短文式克漏字另有 createCloze。 */
+  function groupBounds(questions, index) {
+    var q = questions[index];
+    if (!q || !q.groupId) { return null; }
+    function same(o) { return o.groupId === q.groupId && o.materialId === q.materialId; }
+    var start = index;
+    var end = index;
+    while (start > 0 && same(questions[start - 1])) { start -= 1; }
+    while (end < questions.length - 1 && same(questions[end + 1])) { end += 1; }
+    return end > start ? { start: start, end: end } : null;
+  }
+
+  /* 上一題就在正上方，第二小題起的「【題組X】承上題，」只從畫面拿掉（題目資料不改，
+     知識弱點仍靠原文辨識題組）。 */
+  function trimFollowUp(node) {
+    if (node) { node.textContent = node.textContent.replace(/^(【[^】]*】)*\s*承上題?[，,]\s*/, ""); }
+  }
+
+  function createGroup(unit, answers, onSelect) {
+    var subj = AHS.Subjects[unit[0].subject];
+    var range = "第 " + unit[0].index + "～" + unit[unit.length - 1].index + " 題";
+    var items = unit.map(function (q, i) {
+      var card = create(q, answers && answers[q.id] != null ? answers[q.id] : null, function (key) {
+        if (typeof onSelect === "function") { onSelect(q.id, key, i); }
+      });
+      card.classList.remove("card");
+      if (i > 0) { trimFollowUp(card.querySelector(".qcard__text")); }
+      return card;
+    });
+    return el("section", { class: "card qcard qcard-group", "aria-label": "題組 " + range }, [
+      el("div", { class: "qcard__head" }, [
+        el("span", {
+          class: "qcard__badge",
+          style: "color:" + subj.hex + ";background-color:" + subj.hex + "1a",
+          text: subj.name
+        }),
+        el("span", { class: "qcard__index", text: range }),
+        el("span", { class: "qcard__type", text: "題組" })
+      ])
+    ].concat(items));
+  }
+
+  return { create: create, createCloze: createCloze, createGroup: createGroup, groupBounds: groupBounds, trimFollowUp: trimFollowUp };
 })();

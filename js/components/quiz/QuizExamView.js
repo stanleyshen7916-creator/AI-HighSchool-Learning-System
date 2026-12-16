@@ -40,18 +40,6 @@ AHS.QuizParts = AHS.QuizParts || {};
      straight through to QuestionNavigator so a "完成測試" button is
      always visible regardless of currentIndex; omitted entirely means
      no button renders (QuestionNavigator's own additive default). */
-  /* clozeBounds(questions, index) — 目前這題若屬於一篇短文式克漏字（同 groupId、連續、
-     2 題以上），回傳 { start, end }（含）；否則 null。 */
-  function clozeBounds(questions, index) {
-    var q = questions[index];
-    if (!q || !q.groupId || !AHS.ClozeGroup || !AHS.ClozeGroup.isCloze(q)) { return null; }
-    var start = index;
-    var end = index;
-    while (start > 0 && questions[start - 1].groupId === q.groupId) { start -= 1; }
-    while (end < questions.length - 1 && questions[end + 1].groupId === q.groupId) { end += 1; }
-    return end > start ? { start: start, end: end } : null;
-  }
-
   function buildExamView(session, rerender, onFinish, onFinishEarly) {
     /* 卡片標頭的題號要和題號列一致：題目打亂後 q.index 是原始題號，這裡改成作答順序（複本，不改原資料）。 */
     var questions = AHS.QuestionRuntime.getSet(session.examId).map(function (q, i) {
@@ -65,20 +53,23 @@ AHS.QuizParts = AHS.QuizParts || {};
 
     /* 2026-11-16 短文式克漏字：同一篇短文的題目（同 groupId、連續）畫成一張卡片，
        短文只顯示一次，每個空格內嵌自己的選單；上一題／下一題以整篇短文為單位。 */
-    var bounds = clozeBounds(questions, session.currentIndex);
+    /* 2026-12-16：其他題組（承上題等）也整組畫成一張卡片，各小題在下方作答。 */
+    var bounds = AHS.QuestionCard.groupBounds(questions, session.currentIndex);
+    var isCloze = !!(bounds && AHS.ClozeGroup && AHS.ClozeGroup.isCloze(currentQuestion));
     var card;
     var navIndex = session.currentIndex;
     var onPrev = function () { AHS.ExamRuntime.prev(session.examId); rerender(); };
     var onNext = function () { AHS.ExamRuntime.next(session.examId); rerender(); };
     if (bounds) {
       navIndex = bounds.end === questions.length - 1 || bounds.start !== 0 ? bounds.end : bounds.start;
-      card = AHS.QuestionCard.createCloze(questions.slice(bounds.start, bounds.end + 1), answers, function (questionId, key, position) {
+      var create = isCloze ? AHS.QuestionCard.createCloze : AHS.QuestionCard.createGroup;
+      card = create(questions.slice(bounds.start, bounds.end + 1), answers, function (questionId, key, position) {
         AHS.AnswerRuntime.saveAnswer(session.examId, questionId, key);
         var y = window.pageYOffset;
         rerender();
         window.scrollTo(0, y);
         var selects = document.querySelectorAll(".qcard-cloze__select");
-        if (selects[position]) { selects[position].focus(); }
+        if (isCloze && selects[position]) { selects[position].focus(); }
       });
       onPrev = function () { if (bounds.start > 0) { AHS.ExamRuntime.goTo(session.examId, bounds.start - 1); rerender(); } };
       onNext = function () { if (bounds.end < questions.length - 1) { AHS.ExamRuntime.goTo(session.examId, bounds.end + 1); rerender(); } };

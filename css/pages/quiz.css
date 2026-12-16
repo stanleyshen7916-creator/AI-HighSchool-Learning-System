@@ -249,6 +249,12 @@
   border: 1px solid var(--line-strong); border-radius: 8px; background-color: var(--card);
 }
 .qcard-cloze__select.is-answered { border-color: var(--brand); background-color: var(--brand-soft); }
+/* 2026-12-16 題組：小題在同一張卡片內以分隔線排列；長短文用一般字重較好讀 */
+.qcard-group > .qcard { border-top: 1px solid var(--line); padding-top: 16px; }
+.qcard-group > .qcard .qcard__badge, .qcard-group > .qcard .qcard__meta { display: none; }
+.qcard-group .qcard__text { font-weight: 500; }
+.quiz-practice__group { display: flex; flex-direction: column; gap: 12px; }
+.quiz-practice__group .quiz-practice__q-text { font-weight: 500; white-space: pre-line; }
 /* 平時練習批改後：答對綠、答錯紅（色彩沿用 quiz-practice__result） */
 .qcard-cloze__select.is-correct { border-color: #15803d; color: #15803d; }
 .qcard-cloze__select.is-wrong { border-color: #b91c1c; color: #b91c1c; }

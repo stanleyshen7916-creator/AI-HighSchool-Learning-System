@@ -529,6 +529,16 @@ AHS.QuizParts = AHS.QuizParts || {};
     return el("div", { class: "quiz-practice__cloze" }, [card, el("div", { class: "quiz-practice__options" }, [confirm]), resultBanner, answerSlot]);
   }
 
+  /* 2026-12-16 題組（平時練習）：整組小題同一頁，各自「確認」批改。 */
+  function renderRealGroupBody(unit, firstIndex, onAnswered) {
+    return el("div", { class: "quiz-practice__group" }, unit.map(function (q, i) {
+      var block = renderRealQuestionBody(q, onAnswered);
+      if (i > 0) { AHS.QuestionCard.trimFollowUp(block.querySelector(".quiz-practice__q-text")); }
+      block.insertBefore(el("p", { class: "quiz-practice__meta", text: "第 " + (firstIndex + i + 1) + " 題" }), block.firstChild);
+      return block;
+    }));
+  }
+
   /* 2026-12-09：真實段考的多選題題幹都註明「應選 N 項」（化學、物理），練習題比照；題幹原本就有時不重複加。 */
   function multiCountHint(q, kind) {
     var n = kind === "multi" ? String(q.correctAnswer || "").length : 0;
@@ -827,16 +837,10 @@ AHS.QuizParts = AHS.QuizParts || {};
     var nextBtn = el("button", { type: "button", class: "qpv__next", text: "下一題" });
     var footer = el("div", { class: "qpv__footer" }, [prevBtn, nextBtn]);
 
-    /* 短文式克漏字：同一篇短文（同 groupId、連續、2 題以上）畫成一張卡片，
-       上一題／下一題、題號都以整篇短文為單位。 */
+    /* 題組（短文式克漏字、承上題等；同 groupId、連續、2 題以上）同一頁作答，
+       上一題／下一題、題號都以整組為單位。 */
     function clozeBounds(i) {
-      var q = questions[i];
-      if (kind !== "real" || !q || !q.groupId || !AHS.ClozeGroup || !AHS.ClozeGroup.isCloze(q)) { return null; }
-      var start = i;
-      var end = i;
-      while (start > 0 && questions[start - 1].groupId === q.groupId) { start -= 1; }
-      while (end < total - 1 && questions[end + 1].groupId === q.groupId) { end += 1; }
-      return end > start ? { start: start, end: end } : null;
+      return kind === "real" ? AHS.QuestionCard.groupBounds(questions, i) : null;
     }
     function unitStart(i) { var b = clozeBounds(i); return b ? b.start : i; }
     function unitEnd(i) { var b = clozeBounds(i); return b ? b.end : i; }
@@ -854,7 +858,13 @@ AHS.QuizParts = AHS.QuizParts || {};
       var q = questions[index];
       var onAnswered = function (id, isCorrect) { session.onAnswered(id, isCorrect); };
       var b = clozeBounds(index);
-      if (b) { index = b.start; AHS.UI.mount(body, renderRealClozeBody(questions.slice(b.start, b.end + 1), b.start, onAnswered)); return; }
+      if (b) {
+        index = b.start;
+        var unit = questions.slice(b.start, b.end + 1);
+        var render = AHS.ClozeGroup && AHS.ClozeGroup.isCloze(q) ? renderRealClozeBody : renderRealGroupBody;
+        AHS.UI.mount(body, render(unit, b.start, onAnswered));
+        return;
+      }
       AHS.UI.mount(body, kind === "real" ? renderRealQuestionBody(q, onAnswered) : renderLegacyQuestionBody(q, onAnswered));
     }
 
