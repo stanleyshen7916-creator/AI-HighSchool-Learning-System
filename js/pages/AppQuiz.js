@@ -50,6 +50,8 @@ window.AHS = window.AHS || {};
     var tip = AHS.TutorContextTip && AHS.TutorContextTip.create({ page: "quiz", materialId: materialId, examId: examId });
     if (tip) { shell.main.appendChild(tip); }
 
+    if (AHS.QuizLookupPractice) { shell.main.appendChild(AHS.QuizLookupPractice.create()); }
+
     shell.main.appendChild(AHS.QuizCenter.create(undefined, mode, materialId, examId));
   }
 
