@@ -1417,6 +1417,157 @@ AHS.WrongBook = (function () {
      onFavoriteOnlyChange(isOn) — optional callback so a caller outside this
      function (the Header's 我的最愛 button, built separately in create())
      can stay visually in sync with the Favorite Filter chip. */
+  /* ---- 各科弱點總覽（2026-12-15 Stanley：「每次錯誤除了要有複習內容之外，也必須
+     以月考範圍來加以彙整，讓孩子知道各科弱點在哪，加強練習」「需以月考範圍來加以分類」）。
+     依月考範圍（第一／二／三次月考，取自 AHS.ExamPeriod）分頁，每個範圍內再依科目、
+     單元（章節標籤）彙整：未精熟題數最多的單元排最前面、標「最弱」，每個單元都有
+     「看詳解」與「重做」兩個動作。「做完要看詳解、錯題重做」是 Stanley 指定要放進
+     知識弱點的學習規則，固定顯示在最上方。全部由現有錯題紀錄即時計算，不新增儲存欄位。 */
+  var LEARNING_RULE = "做完要看詳解、錯題重做：先看詳解弄懂為什麼錯，再把錯題重做，連續答對 3 次才算精熟。";
+  var OTHER_UNIT = "其他單元";
+
+  function weakOverview(h) {
+    var options = AHS.ExamPeriod ? AHS.ExamPeriod.workspaceOptions() : [];
+    var scopeNow = AHS.ExamPeriod && AHS.ExamPeriod.scopeOption ? AHS.ExamPeriod.scopeOption() : null;
+    var tabId = scopeNow ? scopeNow.id : (options[0] ? options[0].id : "all");
+    var subjectOrder = Object.keys(AHS.Subjects || {});
+
+    var tabsEl = el("div", { class: "wb-weak__tabs", role: "group", "aria-label": "月考範圍" });
+    var bodyEl = el("div", { class: "wb-weak__body" });
+    var topEl = el("p", { class: "wb-weak__top", hidden: "hidden" });
+    var wrap = el("section", { class: "card wb-weak", "aria-label": "各科弱點（依月考範圍）" }, [
+      el("div", { class: "wb-weak__head" }, [
+        el("h2", { class: "wb-weak__title", text: "各科弱點" }),
+        el("span", { class: "wb-weak__hint", text: "依月考範圍彙整，未精熟最多的單元排最前面" })
+      ]),
+      el("p", { class: "wb-weak__rule", role: "note" }, [
+        el("strong", { text: "學習規則：" }),
+        el("span", { text: LEARNING_RULE })
+      ]),
+      tabsEl,
+      topEl,
+      bodyEl
+    ]);
+
+    function periodOf(item) { return AHS.ExamPeriod ? AHS.ExamPeriod.ofWrongItem(item) : null; }
+    function activePairs() { return h.getPairs().filter(function (p) { return !p.item.archived; }); }
+    function inTab(p, id) {
+      if (id === "all") { return true; }
+      var pe = periodOf(p.item);
+      return id === "none" ? !pe : (!!pe && pe.id === id);
+    }
+
+    function tabList(pairs) {
+      var tabs = options.map(function (o) { return { id: o.id, label: o.label }; });
+      if (pairs.some(function (p) { return !periodOf(p.item); }) && tabs.length) {
+        tabs.push({ id: "none", label: "未歸類月考" });
+      }
+      tabs.push({ id: "all", label: "全部" });
+      return tabs;
+    }
+
+    /* 回傳 [{ subject, weak, total, units: [{ label, weak, total, weakItems }] }] */
+    function aggregate(pairs) {
+      var bySubject = {};
+      pairs.filter(function (p) { return inTab(p, tabId); }).forEach(function (p) {
+        var k = p.item.subject || "";
+        var unit = chapterLabel(p.item) || OTHER_UNIT;
+        var sub = bySubject[k] || (bySubject[k] = { subject: k, weak: 0, total: 0, units: {} });
+        var u = sub.units[unit] || (sub.units[unit] = { label: unit, weak: 0, total: 0, weakPairs: [] });
+        u.total += 1; sub.total += 1;
+        if (getMasteryStatus(p.item.correctStreak) !== "已精熟") { u.weak += 1; sub.weak += 1; u.weakPairs.push(p); }
+      });
+      return Object.keys(bySubject).map(function (k) {
+        var sub = bySubject[k];
+        sub.units = Object.keys(sub.units).map(function (n) { return sub.units[n]; })
+          .sort(function (a, b) { return (b.weak - a.weak) || (b.total - a.total) || a.label.localeCompare(b.label); });
+        sub.units.forEach(function (u) {
+          u.weakPairs.sort(function (a, b) { return (b.item.errorCount || 0) - (a.item.errorCount || 0); });
+        });
+        return sub;
+      }).sort(function (a, b) {
+        var ra = subjectOrder.indexOf(a.subject), rb = subjectOrder.indexOf(b.subject);
+        return ((ra === -1 ? 99 : ra) - (rb === -1 ? 99 : rb));
+      });
+    }
+
+    function unitRow(u, isWorst) {
+      var pct = u.total ? Math.round(u.weak / u.total * 100) : 0;
+      var actions = [];
+      if (u.weak > 0) {
+        var look = el("button", { type: "button", class: "wb-weak__btn", "data-act": "look" }, [el("span", { text: "看詳解" })]);
+        look.addEventListener("click", function () { h.onDetail(u.weakPairs[0]); });
+        var redo = el("button", { type: "button", class: "wb-weak__btn wb-weak__btn--primary", "data-act": "redo" }, [el("span", { text: "重做 " + u.weak + " 題" })]);
+        redo.addEventListener("click", function () { h.onReview(u.weakPairs.map(function (p) { return p.item; })); });
+        actions = [look, redo];
+      } else {
+        actions = [el("span", { class: "wb-weak__done", text: "已全部精熟" })];
+      }
+      return el("li", { class: "wb-weak__unit" + (isWorst ? " is-worst" : ""), "data-weak": String(u.weak) }, [
+        el("div", { class: "wb-weak__unit-main" }, [
+          el("span", { class: "wb-weak__unit-name", text: u.label }),
+          isWorst ? el("span", { class: "wb-weak__flag", text: "最弱" }) : null,
+          el("span", { class: "wb-weak__unit-count", text: "未精熟 " + u.weak + "／共 " + u.total + " 題" })
+        ].filter(Boolean)),
+        el("div", { class: "wb-weak__bar", "aria-hidden": "true" }, [el("span", { style: "width:" + pct + "%" })]),
+        el("div", { class: "wb-weak__unit-actions" }, actions)
+      ]);
+    }
+
+    function render() {
+      var pairs = activePairs();
+      /* 分頁 */
+      tabsEl.innerHTML = "";
+      tabList(pairs).forEach(function (t) {
+        var n = pairs.filter(function (p) { return inTab(p, t.id); }).length;
+        var b = el("button", {
+          type: "button", class: "wb-weak__tab" + (t.id === tabId ? " is-on" : ""),
+          "aria-pressed": t.id === tabId ? "true" : "false", "data-period": t.id
+        }, [el("span", { text: t.label }), el("span", { class: "wb-weak__tab-n", text: String(n) })]);
+        b.addEventListener("click", function () {
+          tabId = t.id;
+          h.onPeriod(t.id === "all" ? "全部月考範圍" : (t.id === "none" ? "全部月考範圍" : t.label));
+          render();
+        });
+        tabsEl.appendChild(b);
+      });
+      /* 內容 */
+      bodyEl.innerHTML = "";
+      var groups = aggregate(pairs);
+      var worst = [];
+      groups.forEach(function (g) { g.units.forEach(function (u) { if (u.weak > 0) { worst.push({ g: g, u: u }); } }); });
+      worst.sort(function (a, b) { return b.u.weak - a.u.weak; });
+      if (worst.length) {
+        topEl.removeAttribute("hidden");
+        topEl.textContent = "最需要加強：" + worst.slice(0, 3).map(function (w) {
+          var subj = (AHS.Subjects || {})[w.g.subject];
+          return (subj ? subj.name : "未分類") + "・" + w.u.label + "（未精熟 " + w.u.weak + " 題）";
+        }).join("；");
+      } else {
+        topEl.setAttribute("hidden", "hidden");
+      }
+      if (!groups.length) {
+        bodyEl.appendChild(el("p", { class: "wb-weak__empty", text: "這個月考範圍目前沒有錯題。" }));
+        return;
+      }
+      groups.forEach(function (g) {
+        var subj = (AHS.Subjects || {})[g.subject] || { name: "未分類", hex: "#6b7280" };
+        var worstUnit = g.units[0] && g.units[0].weak > 0 && g.units.length > 1 ? g.units[0] : null;
+        bodyEl.appendChild(el("div", { class: "wb-weak__subject", "data-subject": g.subject || "", style: "--wb-group-color:" + subj.hex }, [
+          el("div", { class: "wb-weak__subject-head" }, [
+            el("span", { class: "wb-list__group-dot", "aria-hidden": "true" }),
+            el("span", { class: "wb-weak__subject-name", text: subj.name }),
+            el("span", { class: "wb-weak__subject-count", text: "未精熟 " + g.weak + "／共 " + g.total + " 題" })
+          ]),
+          el("ul", { class: "wb-weak__units" }, g.units.map(function (u) { return unitRow(u, u === worstUnit); }))
+        ]));
+      });
+    }
+
+    render();
+    return { el: wrap, refresh: render };
+  }
+
   function buildMasterDetail(data, runtimeItems, runtime, status, summary, onFavoriteOnlyChange, onReviewCenterChange) {
     var currentModal = null;
     var currentRow = null;
@@ -1521,6 +1672,7 @@ AHS.WrongBook = (function () {
       }
       refreshRowChips(pair);
       if (summary && summary.refresh) { summary.refresh(runtime.list()); }
+      if (weakPanel) { weakPanel.refresh(); }
       return pair;
     }
 
@@ -1708,11 +1860,13 @@ AHS.WrongBook = (function () {
       }
       if (currentModal) { currentModal.close(); }
       if (summary && summary.refresh) { summary.refresh(runtime.list()); }
+      if (weakPanel) { weakPanel.refresh(); }
       applyView();
     }
 
     var moreMenuController = createMoreMenuController();
 
+    var weakPanel = null; /* 各科弱點總覽（下方建立） */
     var pairs = runtimeItems.map(function (it, i) {
       return {
         item: it,
@@ -1903,6 +2057,7 @@ AHS.WrongBook = (function () {
     function onFavoriteChange() {
       var list = runtime.list();
       if (summary && summary.refresh) { summary.refresh(list); }
+      if (weakPanel) { weakPanel.refresh(); }
       refreshFavoriteCount();
       applyView();
     }
@@ -2032,9 +2187,20 @@ AHS.WrongBook = (function () {
       onFavoriteToggle: setFavoriteOnly,
       onClear: clearFilters
     });
+    weakPanel = weakOverview({
+      getPairs: function () { return pairs; },
+      onPeriod: function (label) {
+        var sel = mainCol.querySelector('select[aria-label="月考範圍"]');
+        if (sel) { sel.value = label; if (sel.value !== label) { sel.selectedIndex = 0; } }
+        onPeriodFilter(label);
+      },
+      onDetail: function (pair) { if (pair) { selectItem(pair.item, pair.row, false); } },
+      onReview: function (queue) { startReviewSession(queue); }
+    });
     var topRow = el("div", { class: "wb-top-row" }, [summary.el, filterBarEl]);
     var mainCol = el("div", { class: "wb-main" }, [
       topRow,
+      weakPanel.el,
       list,
       status
     ]);

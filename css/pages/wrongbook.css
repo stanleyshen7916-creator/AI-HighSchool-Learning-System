@@ -631,3 +631,52 @@
   .wb-detail__question { font-size: 18px; }
   .wb-detail__option-text { font-size: 16px; }
 }
+
+/* 2026-12-15 各科弱點總覽（依月考範圍彙整）：月考範圍分頁 → 科目 → 單元，
+   未精熟最多的單元排最前面，每個單元有「看詳解」「重做」。 */
+.wb-weak { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+.wb-weak__head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.wb-weak__title { margin: 0; font-size: 18px; }
+.wb-weak__hint { font-size: 13px; color: var(--text-muted); }
+.wb-weak__rule {
+  margin: 0; padding: 10px 14px; border-radius: 10px;
+  background: #fff7e6; border: 1px solid #f59e0b55; font-size: 15px; line-height: 1.6;
+}
+.wb-weak__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.wb-weak__tab {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  border: 1px solid #d1d5db; border-radius: 999px; background: #fff;
+  font-size: 14px; cursor: pointer;
+}
+.wb-weak__tab.is-on { background: #2563eb; border-color: #2563eb; color: #fff; }
+.wb-weak__tab-n { font-size: 12px; opacity: 0.8; }
+.wb-weak__top { margin: 0; font-size: 15px; font-weight: 600; color: #b91c1c; line-height: 1.6; }
+.wb-weak__body { display: flex; flex-direction: column; gap: 14px; }
+.wb-weak__empty { margin: 0; color: var(--text-muted); }
+.wb-weak__subject-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.wb-weak__subject-name { font-weight: 700; font-size: 16px; }
+.wb-weak__subject-count { font-size: 13px; color: var(--text-muted); }
+.wb-weak__units { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.wb-weak__unit {
+  display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; align-items: center;
+  gap: 12px; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 10px;
+}
+.wb-weak__unit.is-worst { border-color: #ef4444; background: #fef2f2; }
+.wb-weak__unit-main { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.wb-weak__unit-name { font-size: 15px; overflow-wrap: anywhere; }
+.wb-weak__flag { font-size: 12px; font-weight: 700; color: #fff; background: #ef4444; padding: 1px 8px; border-radius: 999px; }
+.wb-weak__unit-count { font-size: 13px; color: var(--text-muted); }
+.wb-weak__bar { height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.wb-weak__bar span { display: block; height: 100%; background: #ef4444; }
+.wb-weak__unit-actions { display: flex; gap: 8px; }
+.wb-weak__btn {
+  padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 8px;
+  background: #fff; font-size: 14px; cursor: pointer;
+}
+.wb-weak__btn--primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+.wb-weak__done { font-size: 13px; color: #22b573; font-weight: 600; }
+@media (max-width: 720px) {
+  .wb-weak { padding: 14px 12px; }
+  .wb-weak__unit { grid-template-columns: 1fr; }
+  .wb-weak__unit-actions { justify-content: flex-end; }
+}
