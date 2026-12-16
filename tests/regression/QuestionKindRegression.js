@@ -329,6 +329,24 @@ console.log("\n[英文單字克漏字] tm_103～tm_105（短文＋單選）");
   }
 }
 
+/* 2026-12-16 一般題組（承上題）：一張卡片、各小題在下方作答。 */
+console.log("\n[題組] 一篇題目、下方作答");
+{
+  const A = loadPage("quiz.html").window.AHS;
+  const mk = (n, groupId, text) => ({ id: "g_q" + n, materialId: "g", groupId, index: n, subject: "english", type: "單選題", text,
+    options: ["A", "B", "C", "D"].map((k) => ({ key: k, text: "opt " + k })), correctAnswer: "A" });
+  const qs = [mk(1, "x", "【題組一】短文。第一問？"), mk(2, "x", "【題組一】承上題，第二問？"), mk(3, "", "單題")];
+  const b = A.QuestionCard.groupBounds(qs, 1);
+  check("題組範圍：同組 2 題，單題不算", b.start === 0 && b.end === 1 && A.QuestionCard.groupBounds(qs, 2) === null);
+  const picked = [];
+  const card = A.QuestionCard.createGroup(qs.slice(0, 2), {}, (id, key) => picked.push(id + key));
+  const texts = [...card.querySelectorAll(".qcard__text")].map((x) => x.textContent);
+  check("第一題保留完整題目，第二題拿掉「承上題」", texts[0] === qs[0].text && texts[1] === "第二問？" && qs[1].text.indexOf("承上題") !== -1);
+  const second = card.querySelectorAll(".qcard-options, .qcard__options")[1].querySelector(".qcard-option");
+  second.click();
+  check("點第二小題的選項，只記到第二題", picked.length === 1 && picked[0].indexOf("g_q2") === 0);
+}
+
 /* 2026-11-18 知識弱點：短文式克漏字答錯後，列表只列含該格的那一句，詳細頁仍有整篇短文與 4 個選項。 */
 console.log("\n[知識弱點] 克漏字錯題");
 {
