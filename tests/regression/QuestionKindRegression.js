@@ -347,6 +347,28 @@ console.log("\n[題組] 一篇題目、下方作答");
   check("點第二小題的選項，只記到第二題", picked.length === 1 && picked[0].indexOf("g_q2") === 0);
 }
 
+/* 2026-12-16 英文長文查詢：每篇翻譯的句數要對得上短文；查過的會記錄。 */
+console.log("\n[英文查詢] 翻譯對應與紀錄");
+{
+  const A = loadPage("quiz.html").window.AHS;
+  const bank = ["tm_152", "tm_185"].reduce((all, m) => all.concat(A.TeachingMaterialSource.entries().find((e) => e.materialId === m).questions), []);
+  const ids = Object.keys(A.EnglishLookupData.passages);
+  check("每篇翻譯的句數總和等於短文句數", ids.length === 18 && ids.every((id) => {
+    const q = bank.find((x) => x.id === id);
+    const parts = q && A.PassageText.split(q.question);
+    return parts && A.PassageText.sentences(parts.passage).length === A.EnglishLookupData.passages[id].reduce((n, s) => n + s[0], 0);
+  }));
+  const q = bank.find((x) => x.id === "tm_152_q48");
+  const unit = [1, 2].map((n) => ({ id: n === 1 ? q.id : "tm_152_q49", materialId: "x", groupId: "g", index: n, subject: "english",
+    type: "單選題", text: n === 1 ? q.question : "承上題，Q?", options: [{ key: "A", text: "a" }], correctAnswer: "A" }));
+  const card = A.QuestionCard.createGroup(unit, {}, () => {});
+  card.querySelector(".plk__word").click();
+  card.querySelector(".plk__toggle").click();
+  check("點單字與「看翻譯」各記一筆", A.LookupRuntime.list("word").length === 1 && A.LookupRuntime.list("para").length === 1);
+  const panel = A.QuizLookupPractice.create();
+  check("「我查過的」列出待練習數量", panel.textContent.indexOf("單字 1 個、段落 1 段") !== -1);
+}
+
 /* 2026-11-18 知識弱點：短文式克漏字答錯後，列表只列含該格的那一句，詳細頁仍有整篇短文與 4 個選項。 */
 console.log("\n[知識弱點] 克漏字錯題");
 {
