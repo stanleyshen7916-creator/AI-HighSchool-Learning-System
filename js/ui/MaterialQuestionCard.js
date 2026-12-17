@@ -52,9 +52,17 @@ AHS.MaterialQuestionCard = (function () {
        用 is-correct／is-wrong 標示（答錯時同時標出正確選項），不再需要另
        外的「提交」步驟，因為這裡本來就只是預覽用途，不寫入任何 Runtime。 */
     var options = Array.isArray(question.options) ? question.options : [];
+    /* 2026-12-17 多選題（答案是「(A)(B)(D)」）：可複選，按「送出答案」才批改；
+       選項照原順序、去掉內文的 (A) 前綴，代號才和答案、解析一致。 */
+    var multiKeys = /^(\([A-G]\)){2,}$/.test(String(question.answer || "")) && options.indexOf(question.answer) === -1
+      ? String(question.answer).match(/[A-G]/g) : null;
+    if (multiKeys) {
+      card.appendChild(multiOptions(options, multiKeys));
+      options = [];
+    }
     /* 2026-09-30: same fixed per-question display order as 測驗中心
        (AHS.OptionOrder); options here are plain strings, matched by text. */
-    if (AHS.OptionOrder) {
+    if (AHS.OptionOrder && !multiKeys) {
       options = AHS.OptionOrder.order({ id: question.id || question.questionId, options: options })
         .map(function (o) { return o.text; });
     }
@@ -89,7 +97,7 @@ AHS.MaterialQuestionCard = (function () {
       optionNodes.push({ el: li, isAnswer: isAnswer });
       optionsList.appendChild(li);
     });
-    card.appendChild(optionsList);
+    if (!multiKeys) { card.appendChild(optionsList); }
 
     /* 查看答案 — reveals the real answer + existing explanation only. */
     var answerBox = el("div", { class: "mat-question__answer", hidden: "hidden" }, [
@@ -125,6 +133,52 @@ AHS.MaterialQuestionCard = (function () {
     card.appendChild(revealBtn);
     card.appendChild(answerBox);
     return card;
+  }
+
+  function multiOptions(options, rightKeys) {
+    var LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
+    var done = false;
+    var list = el("ul", { class: "mat-question__options" });
+    var items = options.map(function (opt, i) {
+      var key = LETTERS[i];
+      var li = el("li", { class: "mat-question__option", role: "button", tabindex: "0", "aria-pressed": "false" }, [
+        el("span", { class: "mat-question__optletter", text: key + "." }),
+        el("span", { class: "mat-question__opttext", text: String(opt).replace(/^\s*[(（][A-G][)）]\s*/, "") })
+      ]);
+      function toggle() {
+        if (done) { return; }
+        var on = li.getAttribute("aria-pressed") !== "true";
+        li.setAttribute("aria-pressed", on ? "true" : "false");
+        li.classList.toggle("is-picked", on);
+        submit.disabled = !items.some(function (x) { return x.el.getAttribute("aria-pressed") === "true"; });
+      }
+      li.addEventListener("click", toggle);
+      li.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
+      });
+      list.appendChild(li);
+      return { el: li, key: key };
+    });
+    var result = el("p", { class: "mat-question__meta", "aria-live": "polite" });
+    var submit = el("button", { type: "button", class: "mat-question__reveal mat-question__submit", text: "送出答案" });
+    submit.disabled = true;
+    submit.addEventListener("click", function () {
+      done = true;
+      var ok = true;
+      items.forEach(function (x) {
+        var picked = x.el.getAttribute("aria-pressed") === "true";
+        var right = rightKeys.indexOf(x.key) !== -1;
+        x.el.classList.remove("is-picked");
+        if (right) { x.el.classList.add("is-correct"); } else if (picked) { x.el.classList.add("is-wrong"); }
+        if (right !== picked) { ok = false; }
+      });
+      submit.disabled = true;
+      result.textContent = ok ? "答對了" : "答錯了，正確答案是 " + rightKeys.map(function (k) { return "(" + k + ")"; }).join("");
+    });
+    return el("div", null, [
+      el("p", { class: "mat-question__meta", text: "多選題（應選 " + rightKeys.length + " 項）：可複選，全部選對才算答對。" }),
+      list, submit, result
+    ]);
   }
 
   /* create(item) — the whole「AI 練習題」section. Returns { node }. */

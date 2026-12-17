@@ -198,21 +198,32 @@ AHS.VisualLessonData = [
     href: "docs/TeachingMaterials/lessons/CHE_H2_Ch3_Solutions.html",
     title: "第3章 液態與溶液・圖解教材",
     subject: "化學",
-    materialIds: ["tm_39"],
+    materialIds: ["tm_39", "tm_168", "tm_169", "tm_170", "tm_171"],
     source: "課本 第3章 液態與溶液",
     sections: [
-      { id: "3-1", title: "物質的三態與蒸氣壓" },
-      { id: "3-2", title: "溶液的性質與依數性質" }
+      { id: "3-1", title: "物質的狀態" },
+      { id: "3-2", title: "溶液中的溶解特性" },
+      { id: "3-3", title: "物質的蒸氣壓" },
+      { id: "3-4", title: "溶液的依數性質" }
     ],
     cards: [
-      { id: "F1", section: "3-1", title: "相變化與熔化熱、汽化熱", keywords: ["物質狀態變化", "狀態變化", "相變化", "熔化熱", "汽化熱", "加熱曲線", "潛熱"] },
-      { id: "F2", section: "3-1", title: "飽和蒸氣壓與沸點", keywords: ["飽和蒸氣壓", "沸點較高", "正常沸點", "沸騰", "蒸發", "沸點"] },
-      { id: "F3", section: "3-1", title: "相對溼度", keywords: ["相對溼度", "水蒸氣分壓", "溼度"] },
-      { id: "F4", section: "3-2", title: "拉午耳定律 P = X·P°", keywords: ["拉午耳", "理想溶液", "莫耳分率", "非揮發性", "溶液的蒸氣壓"] },
-      { id: "F5", section: "3-2", title: "依數性質：蒸氣壓下降與沸點上升", keywords: ["依數性質", "沸點上升", "水溶液沸點", "蔗糖", "K_b", "Kb"] },
-      { id: "F6", section: "3-2", title: "電解質與凡特何夫因子 i", keywords: ["凡特何夫", "凝固點下降", "凝固點最低", "凝固點", "電解質", "CaCl"] },
-      { id: "F7", section: "3-2", title: "亨利定律：氣體的溶解度", keywords: ["亨利定律", "亨利", "氣體溶解度", "溶解度"] },
-      { id: "F8", section: "3-2", title: "滲透壓與細胞", keywords: ["滲透壓", "滲透", "紅血球", "高張", "低張", "等張", "半透膜"] }
+      { id: "F1", section: "3-1", title: "相變化與熔化熱、汽化熱", keywords: ["物質狀態變化", "狀態變化", "相變化", "熔化熱", "汽化熱", "加熱曲線", "潛熱", "熔點、沸點與相變"] },
+      { id: "F9", section: "3-1", title: "相圖與臨界點", keywords: ["相圖與臨界點", "相圖", "臨界點", "臨界溫度", "三相點", "超臨界"] },
+      { id: "F10", section: "3-1", title: "加熱曲線計算", keywords: ["加熱曲線計算", "比熱"] },
+      { id: "F11", section: "3-1", title: "液晶", keywords: ["液晶"] },
+      { id: "F12", section: "3-2", title: "溶解度分類與沉澱表", keywords: ["溶解度分類與沉澱表", "沉澱表", "沉澱顏色", "難溶", "微溶"] },
+      { id: "F13", section: "3-2", title: "沉澱反應計算", keywords: ["沉澱反應計算", "淨離子", "沉澱反應"] },
+      { id: "F14", section: "3-2", title: "離子分離與鑑定", keywords: ["離子分離與鑑定", "離子分離", "鑑定", "定性分析"] },
+      { id: "F7", section: "3-2", title: "亨利定律：氣體的溶解度", keywords: ["亨利定律", "亨利", "氣體溶解度", "溶解度", "氣體溶解度與亨利定律"] },
+      { id: "F2", section: "3-3", title: "飽和蒸氣壓與沸點", keywords: ["飽和蒸氣壓", "沸點較高", "正常沸點", "沸騰", "蒸發", "沸點", "純物質的蒸氣壓"] },
+      { id: "F15", section: "3-3", title: "密閉容器中的蒸氣壓", keywords: ["密閉容器中的蒸氣壓", "密閉容器", "活塞"] },
+      { id: "F3", section: "3-3", title: "相對溼度", keywords: ["相對溼度", "水蒸氣分壓", "溼度"] },
+      { id: "F4", section: "3-3", title: "拉午耳定律 P = X·P°", keywords: ["拉午耳", "理想溶液", "莫耳分率", "非揮發性", "溶液的蒸氣壓"] },
+      { id: "F16", section: "3-3", title: "理想溶液與非理想溶液", keywords: ["理想溶液與非理想溶液", "非理想溶液", "正偏差", "負偏差"] },
+      { id: "F5", section: "3-4", title: "依數性質：蒸氣壓下降與沸點上升", keywords: ["依數性質", "沸點上升", "水溶液沸點", "蔗糖", "K_b", "Kb"] },
+      { id: "F17", section: "3-4", title: "凝固點下降", keywords: ["凝固點下降", "凝固點"] },
+      { id: "F6", section: "3-4", title: "電解質與凡特何夫因子 i", keywords: ["凡特何夫", "凝固點最低", "電解質", "CaCl", "電解質溶液與凡特何夫因數"] },
+      { id: "F8", section: "3-4", title: "滲透壓與細胞", keywords: ["滲透壓", "滲透", "紅血球", "高張", "低張", "等張", "半透膜"] }
     ]
   },
   {
@@ -246,10 +257,11 @@ AHS.VisualLessonData = [
   },
   {
     lessonId: "ESC_H2_Unit3_Geology",
+    defaultCards: [["斷層與板塊邊界","F8"],["臺灣的板塊構造","F10"]],
     href: "docs/TeachingMaterials/lessons/ESC_H2_Unit3_Geology.html",
     title: "單元3 地質・圖解教材",
     subject: "地球科學",
-    materialIds: ["tm_166"],
+    materialIds: ["tm_166", "tm_176"],
     source: "講義 單元3 地質（主題12 固體地球的結構、主題13 板塊運動、主題14 臺灣的板塊構造，p.73～102）",
     sections: [
       { id: "12", title: "固體地球的結構" },
@@ -744,10 +756,11 @@ AHS.VisualLessonData = [
   },
     {
       lessonId: "BIO_H2_Ch4_Growth",
+      defaultCards: [["4-2","F1"],["4-3","F2"],["4-4","F5"]],
       href: "docs/TeachingMaterials/lessons/BIO_H2_Ch4_Growth.html",
       title: "高二生物第4章（4-2～4-4）・圖解教材",
       subject: "生物",
-      materialIds: ["tm_163"],
+      materialIds: ["tm_163", "tm_178"],
       source: "長榮版生物第4章 4-2～4-4（p.135～165）",
       sections: [
         { id: "4-2", title: "4-2 種子的萌發與幼苗的生長" },
@@ -767,11 +780,13 @@ AHS.VisualLessonData = [
     },
     {
       "lessonId": "HIS_H2_Ch5_ColdWar",
+      "defaultCards": [["冷戰的形成與圍堵政策","F1"]],
       "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch5_ColdWar.html",
       "title": "高二歷史第5章・圖解教材",
       "subject": "歷史",
       "materialIds": [
-        "tm_164"
+        "tm_164",
+        "tm_174"
       ],
       "source": "長榮版歷史第5章（p.136～153）",
       "sections": [
@@ -883,11 +898,13 @@ AHS.VisualLessonData = [
     },
     {
       "lessonId": "HIS_H2_Ch6_PostColdWar",
+      "defaultCards": [["俄烏衝突","F5"]],
       "href": "docs/TeachingMaterials/lessons/HIS_H2_Ch6_PostColdWar.html",
       "title": "高二歷史第6章・圖解教材",
       "subject": "歷史",
       "materialIds": [
-        "tm_165"
+        "tm_165",
+        "tm_175"
       ],
       "source": "長榮版歷史第6章（p.154～174）",
       "sections": [
@@ -996,11 +1013,13 @@ AHS.VisualLessonData = [
     },
     {
       "lessonId": "ESC_H2_Unit4_Atmosphere",
+      "defaultCards": [["溫壓垂直結構","F2"],["雲霧","F4"],["風向與風速","F6"]],
       "href": "docs/TeachingMaterials/lessons/ESC_H2_Unit4_Atmosphere.html",
       "title": "高二地科單元4 大氣・圖解教材",
       "subject": "地球科學",
       "materialIds": [
-        "tm_167"
+        "tm_167",
+        "tm_177"
       ],
       "source": "長榮版地球科學單元4（p.104～119）",
       "sections": [
@@ -1113,13 +1132,17 @@ AHS.VisualLessonData = [
     },
     {
       "lessonId": "ENG_H2_S3",
+      "defaultCards": [["tm_185 單字","A1"],["tm_185 綜合測驗","A2"],["tm_185 文意選填","A3"],["tm_185 篇章結構","A3"],["tm_185 閱讀測驗","A3"],["tm_186 單字","B1"],["tm_186 綜合測驗","B2"],["tm_186 文意選填","B3"],["tm_186 篇章結構","B3"],["tm_186 閱讀測驗","B3"],["tm_187 單字","C1"],["tm_187 綜合測驗","C2"],["tm_187 文意選填","C3"],["tm_187 篇章結構","C3"],["tm_187 閱讀測驗","C3"]],
       "href": "docs/TeachingMaterials/lessons/ENG_H2_S3.html",
       "title": "高二英文 Lessons 7–9・圖解教材",
       "subject": "英文",
       "materialIds": [
         "tm_152",
         "tm_153",
-        "tm_154"
+        "tm_154",
+        "tm_185",
+        "tm_186",
+        "tm_187"
       ],
       "source": "長榮版英文 Lesson 7 Bodies Speak Louder Than Words、Lesson 8 Elephant Abuse、Lesson 9 Mazu Mania，p.162～229",
       "sections": [
@@ -1234,7 +1257,7 @@ AHS.VisualLessonData = [
           ]
         }
       ],
-      "materialCards": {
+      "materialCards": {"tm_185": "A1", "tm_186": "B1", "tm_187": "C1", 
         "tm_152": "A1",
         "tm_153": "B1",
         "tm_154": "C1"
@@ -1249,7 +1272,11 @@ AHS.VisualLessonData = [
         "tm_155",
         "tm_156",
         "tm_157",
-        "tm_158"
+        "tm_158",
+        "tm_181",
+        "tm_182",
+        "tm_183",
+        "tm_184"
       ],
       "source": "長榮版國文 虬髯客傳、現代詩選（坤伶、愛的辯證）、散戲，以及中華文化基本教材 墨韓選讀",
       "sections": [
@@ -1413,7 +1440,7 @@ AHS.VisualLessonData = [
           ]
         }
       ],
-      "materialCards": {
+      "materialCards": {"tm_181": "D1", "tm_182": "E1", "tm_183": "F1", "tm_184": "G1", 
         "tm_155": "D1",
         "tm_156": "E1",
         "tm_157": "F1",
@@ -1422,12 +1449,15 @@ AHS.VisualLessonData = [
     },
   {
     "lessonId": "CIV_H2_Ch5_6_IncomeTrade",
+    "defaultCards": [["貿易開放的市場分析","F10"],["貿易管制","F11"]],
     "href": "docs/TeachingMaterials/lessons/CIV_H2_Ch5_6_IncomeTrade.html",
     "title": "國民所得與永續・國際貿易",
     "subject": "公民與社會",
     "materialIds": [
       "tm_150",
-      "tm_151"
+      "tm_151",
+      "tm_179",
+      "tm_180"
     ],
     "source": "長榮版高二公民與社會課本第5章、第6章（p.110～157）",
     "sections": [
@@ -1913,6 +1943,197 @@ AHS.VisualLessonData = [
         "keywords": [
           "行列式與體積、共平面",
           "共平面"
+        ]
+      }
+    ]
+  },
+  {
+    "lessonId": "PHY_H2_Ch5_6_Periodic",
+    "href": "docs/TeachingMaterials/lessons/PHY_H2_Ch5_6_Periodic.html",
+    "title": "第5～6章 週期運動、萬有引力・圖解教材",
+    "subject": "物理",
+    "materialIds": [
+      "tm_172",
+      "tm_173"
+    ],
+    "defaultCards": [
+      [
+        "等速圓周運動",
+        "F2"
+      ],
+      [
+        "簡諧運動",
+        "F4"
+      ],
+      [
+        "地球表面的重力",
+        "F9"
+      ],
+      [
+        "行星與人造衛星",
+        "F12"
+      ]
+    ],
+    "source": "課本 第5章 週期運動、第6章 萬有引力（p.142～189）",
+    "sections": [
+      {
+        "id": "5-1",
+        "title": "等速圓周運動"
+      },
+      {
+        "id": "5-2",
+        "title": "簡諧運動"
+      },
+      {
+        "id": "6-1",
+        "title": "萬有引力與地表重力"
+      },
+      {
+        "id": "6-3",
+        "title": "行星與人造衛星"
+      }
+    ],
+    "cards": [
+      {
+        "id": "F1",
+        "section": "5-1",
+        "title": "角速度、週期與切線速率",
+        "keywords": [
+          "角速度",
+          "切線速率",
+          "轉速",
+          "rad/s",
+          "角位移"
+        ]
+      },
+      {
+        "id": "F2",
+        "section": "5-1",
+        "title": "向心加速度與向心力",
+        "keywords": [
+          "向心加速度",
+          "向心力"
+        ]
+      },
+      {
+        "id": "F3",
+        "section": "5-1",
+        "title": "圓周運動的應用：傾斜路面與圓錐擺",
+        "keywords": [
+          "傾斜",
+          "圓錐擺",
+          "轉彎",
+          "彎道",
+          "碗"
+        ]
+      },
+      {
+        "id": "F4",
+        "section": "5-2",
+        "title": "參考圓：圓周運動的影子",
+        "keywords": [
+          "參考圓",
+          "投影",
+          "回復力",
+          "簡諧運動的條件"
+        ]
+      },
+      {
+        "id": "F5",
+        "section": "5-2",
+        "title": "位移、速度、加速度的變化",
+        "keywords": [
+          "最大速率",
+          "最大加速度",
+          "平衡點",
+          "端點"
+        ]
+      },
+      {
+        "id": "F6",
+        "section": "5-2",
+        "title": "彈簧振子的週期",
+        "keywords": [
+          "彈簧",
+          "力常數",
+          "彈性常數",
+          "振子"
+        ]
+      },
+      {
+        "id": "F7",
+        "section": "5-2",
+        "title": "小角度單擺",
+        "keywords": [
+          "單擺",
+          "擺長",
+          "擺錘"
+        ]
+      },
+      {
+        "id": "F8",
+        "section": "6-1",
+        "title": "萬有引力定律",
+        "keywords": [
+          "萬有引力定律",
+          "重力常數",
+          "扭秤",
+          "引力量值"
+        ]
+      },
+      {
+        "id": "F9",
+        "section": "6-1",
+        "title": "地表與高空的重力加速度",
+        "keywords": [
+          "高度",
+          "地表重力",
+          "重量",
+          "g值"
+        ]
+      },
+      {
+        "id": "F10",
+        "section": "6-1",
+        "title": "重力場與其他星球",
+        "keywords": [
+          "重力場",
+          "表面重力",
+          "密度"
+        ]
+      },
+      {
+        "id": "F11",
+        "section": "6-3",
+        "title": "克卜勒三大定律",
+        "keywords": [
+          "克卜勒",
+          "面積速率",
+          "近日點",
+          "遠日點",
+          "橢圓"
+        ]
+      },
+      {
+        "id": "F12",
+        "section": "6-3",
+        "title": "衛星的速率與週期",
+        "keywords": [
+          "衛星",
+          "公轉週期",
+          "軌道半徑",
+          "軌道速率"
+        ]
+      },
+      {
+        "id": "F13",
+        "section": "6-3",
+        "title": "同步衛星與失重",
+        "keywords": [
+          "同步衛星",
+          "失重",
+          "太空站",
+          "太空船"
         ]
       }
     ]

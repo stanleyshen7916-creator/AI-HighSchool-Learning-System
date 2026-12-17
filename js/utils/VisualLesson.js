@@ -92,7 +92,17 @@ AHS.VisualLesson = (function () {
     var opts = { lesson: lesson, section: fallback ? fallback.section : null };
     var hit = match(q.knowledgePoint || "", opts) || match(q.text || q.question || "", opts);
     if (hit) { return hit; }
+    var byDefault = defaultCard(lesson, key, q.knowledgePoint);
+    if (byDefault) { return { lesson: lesson, card: byDefault, score: 0 }; }
     return fallback ? { lesson: lesson, card: fallback, score: 0 } : null;
+  }
+
+  /* 2026-12-17 補題包的考點常是節名或題型（「4-3 植物激素（單選）」），關鍵字對不到時，
+     依 lesson.defaultCards = [[「教材編號 考點」裡的字串, 卡片]] 指到該節的卡。 */
+  function defaultCard(lesson, key, knowledgePoint) {
+    var text = (key || "") + " " + (knowledgePoint || "");
+    var hit = (lesson.defaultCards || []).filter(function (d) { return text.indexOf(d[0]) !== -1; })[0];
+    return hit ? card(lesson, hit[1]) : null;
   }
 
   function lessonUrl(lesson, cardId) {
