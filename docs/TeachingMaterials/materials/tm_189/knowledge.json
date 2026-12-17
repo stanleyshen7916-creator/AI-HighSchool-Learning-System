@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_189",
+  "knowledgePoints": [
+    {
+      "name": "三階行列式的計算與性質",
+      "source": "question",
+      "refCount": 10
+    },
+    {
+      "name": "外積的計算與公垂向量",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "外積與面積、力矩",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "平行六面體與四面體的體積",
+      "source": "question",
+      "refCount": 4
+    },
+    {
+      "name": "行列式與體積、共平面",
+      "source": "question",
+      "refCount": 7
+    }
+  ],
+  "generatedAt": "2026-12-16T14:37:28.312Z"
+}

@@ -45,6 +45,9 @@ const SUBJECTS = [
     "補3": "第十一課 散戲（洪醒夫・補題）", "補4": "墨韓選讀：兼愛、猛狗社鼠、鄭人買履（補題）" } } },
   { name: "英文補", prefix: "英文", subject: "英文", fresh: { chapter: "Lesson 7～9（補題）", units: {
     "補L7": "Lesson 7 Bodies Speak Louder Than Words（補題）", "補L8": "Lesson 8 Elephant Abuse（補題）", "補L9": "Lesson 9 Mazu Mania（補題）" } } },
+  /* 數學新增範圍（2026-12-16，卡 94）：第三次月考改為 1-3～3-2；一節一個章名，弱點彙整才分得開。 */
+  { name: "數學1-3", prefix: "數學", subject: "數學", fresh: { chapter: "第二冊 4B 第1章 1-3 空間向量的內積", units: { "1-3": "1-3 空間向量的內積" } } },
+  { name: "數學1-4", prefix: "數學", subject: "數學", fresh: { chapter: "第二冊 4B 第1章 1-4 外積、體積與行列式", units: { "1-4": "1-4 外積、體積與行列式" } } },
 ];
 const REVIEWER = "desktop|cloud-B";  /* cloud-B 只在 desktop 額度不足時代打 */
 const LETTERS = "ABCDE";
