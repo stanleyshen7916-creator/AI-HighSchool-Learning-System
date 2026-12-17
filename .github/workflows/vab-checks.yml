@@ -16,6 +16,10 @@ jobs:
     name: vab-checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # 2026-12-17：與 playwright.yml 相同，npm test 超過 Node 20 預設的約 2 GB
+    # 上限時會 heap out of memory。
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout
         uses: actions/checkout@v4
