@@ -41,10 +41,21 @@ AHS.VisualLessonReader = (function () {
 
     /* ---- 教材頁 ---------------------------------------------------------- */
     var frame = el("iframe", { class: "vreader__frame", src: VL.lessonUrl(lesson), title: lesson.title });
-    function goTo(cardId) {
+    /* 教材頁還沒載完時送出的訊息會遺失（2026-12-17），所以先記下來，載完再送一次。 */
+    var loaded = false;
+    var pending = null;
+    function send(cardId) {
       if (frame.contentWindow) {
         try { frame.contentWindow.postMessage({ type: "ahs-visual-lesson:goto", card: cardId }, "*"); } catch (e) { /* ignore */ }
       }
+    }
+    frame.addEventListener("load", function () {
+      loaded = true;
+      if (pending) { send(pending); setActive(pending); pending = null; }
+    });
+    function goTo(cardId) {
+      if (!loaded) { pending = cardId; }
+      send(cardId);
       setActive(cardId);
       showTab("lesson");
     }

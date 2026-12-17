@@ -66,6 +66,20 @@ test("圖解教材：教材中心以全螢幕閱讀畫面開啟 tm_7", async ({ 
   expect(errors).toEqual([]);
 });
 
+test("圖解教材：教材頁還沒載完就點公式，載完仍會跳到該公式", async ({ page }) => {
+  await useG2S1(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(fileUrl("materials"));
+  // 開啟與點擊放在同一段腳本裡，確保點擊時 iframe 一定還沒載完。
+  await page.evaluate(() => {
+    const item = window.AHS.MaterialRuntime.getById(window.AHS.TeachingMaterialLoader.runtimeIdFor("tm_7"));
+    document.body.appendChild(window.AHS.MaterialPreview.open(item, function () {}));
+    document.querySelector(".vreader__item[data-card=F14]").click();
+  });
+  await expect(page.frameLocator(".vreader__frame").locator("#F14 h3")).toBeInViewport({ timeout: 15000 });
+  await expect(page.locator(".vreader__item[data-card=F14]")).toHaveClass(/is-active/);
+});
+
 test("圖解教材：手機寬度改用下拉選單", async ({ page }) => {
   await useG2S1(page);
   await page.setViewportSize({ width: 390, height: 844 });
