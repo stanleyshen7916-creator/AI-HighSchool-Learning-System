@@ -351,9 +351,9 @@ console.log("\n[題組] 一篇題目、下方作答");
 console.log("\n[英文查詢] 翻譯對應與紀錄");
 {
   const A = loadPage("quiz.html").window.AHS;
-  const bank = ["tm_152", "tm_185"].reduce((all, m) => all.concat(A.TeachingMaterialSource.entries().find((e) => e.materialId === m).questions), []);
+  const bank = ["tm_152", "tm_153", "tm_154", "tm_185", "tm_186", "tm_187"].reduce((all, m) => all.concat(A.TeachingMaterialSource.entries().find((e) => e.materialId === m).questions), []);
   const ids = Object.keys(A.EnglishLookupData.passages);
-  check("每篇翻譯的句數總和等於短文句數", ids.length === 18 && ids.every((id) => {
+  check("每篇翻譯的句數總和等於短文句數", ids.length === 54 && ids.every((id) => {
     const q = bank.find((x) => x.id === id);
     const parts = q && A.PassageText.split(q.question);
     return parts && A.PassageText.sentences(parts.passage).length === A.EnglishLookupData.passages[id].reduce((n, s) => n + s[0], 0);
