@@ -1,0 +1,31 @@
+{
+  "materialId": "tm_188",
+  "knowledgePoints": [
+    {
+      "name": "三角不等式",
+      "source": "question",
+      "refCount": 3
+    },
+    {
+      "name": "夾角與垂直",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "柯西不等式",
+      "source": "question",
+      "refCount": 8
+    },
+    {
+      "name": "正射影與投影點",
+      "source": "question",
+      "refCount": 6
+    },
+    {
+      "name": "空間向量內積的計算",
+      "source": "question",
+      "refCount": 5
+    }
+  ],
+  "generatedAt": "2026-12-16T14:37:08.338Z"
+}
