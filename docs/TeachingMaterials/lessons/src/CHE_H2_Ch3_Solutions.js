@@ -1,8 +1,8 @@
-/* lessons/src/CHE_H2_Ch3_Solutions.js — 高二化學 第3章 液態與溶液（tm_39）.
+/* lessons/src/CHE_H2_Ch3_Solutions.js — 高二化學 第3章 液態與溶液（tm_39、長榮 tm_168～tm_171）.
    內容依教材包 tm_39 summary.json；常數：水 Kb = 0.52 °C/m、Kf = 1.86 °C/m、R = 0.082；答案已驗算。
    蒸氣壓曲線為依常用數據繪製的示意。 */
 "use strict";
-module.exports = {
+const spec = {
   lessonId: "CHE_H2_Ch3_Solutions",
   title: "液態與溶液圖解教材",
   eyebrow: "化學 ・ 第 3 章 ・ 高二上",
@@ -145,7 +145,7 @@ module.exports = {
     }
   ],
   footer: [
-    "課本：高二化學 第3章 液態與溶液（教材包 tm_39）。",
+    "課本：高二化學 第3章 液態與溶液（教材包 tm_39、tm_168～tm_171）。",
     "常數：水的熔化熱 6.0 kJ/mol、汽化熱 40.7 kJ/mol、Kb = 0.52 °C/m、Kf = 1.86 °C/m。蒸氣壓曲線依常用數據繪製，依數性質圖的差距放大顯示。"
   ],
   script: String.raw`
@@ -287,3 +287,5 @@ widget('s-F8',{state:{},steps:2,rw:0.4,rn:0.8,
 });
 `
 };
+
+module.exports = require("../che-ch3-extra").arrange(spec);
