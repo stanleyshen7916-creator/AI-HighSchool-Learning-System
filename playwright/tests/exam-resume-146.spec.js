@@ -29,6 +29,7 @@
 "use strict";
 const { test, expect } = require("../helpers/fixtures.js");
 const { fileUrl } = require("../helpers/urls.js");
+const { answerCurrent } = require("../helpers/answer.js");
 
 function collectErrors(page) {
   const errors = [];
@@ -54,7 +55,7 @@ test("AI-146：ahs:repository-pulled 背景重新渲染，不得蓋掉正在進�
   await startBtn.click();
 
   // 真實進入作答畫面（.qcard），非清單。
-  await expect(page.locator(".qcard")).toBeVisible();
+  await expect(page.locator(".qcard").first()).toBeVisible();
   const firstExamId = await page.evaluate(() => window.AHS.ExamRuntime.getCurrent().examId);
   expect(firstExamId).toBeTruthy();
 
@@ -66,7 +67,7 @@ test("AI-146：ahs:repository-pulled 背景重新渲染，不得蓋掉正在進�
 
   // 核心修正：畫面必須繼續停留在同一個作答畫面，不能被背景重新渲染蓋掉
   // 變回清單。
-  await expect(page.locator(".qcard")).toBeVisible();
+  await expect(page.locator(".qcard").first()).toBeVisible();
   await expect(page.locator(".quiz-row")).toHaveCount(0);
   const examIdAfterRepull = await page.evaluate(() => window.AHS.ExamRuntime.getCurrent().examId);
   expect(examIdAfterRepull).toBe(firstExamId);
@@ -79,14 +80,7 @@ test("AI-146：ahs:repository-pulled 背景重新渲染，不得蓋掉正在進�
   // 改為作答到出現「完成測驗」為止，上限只作為防無窮迴圈的保護。
   let finished = false;
   for (let i = 0; i < 300; i++) {
-    // 2026-10-08: 計算／填充題沒有選項，輸入答案作答（js/ui/QuestionCard.js）。
-    if (await page.locator(".qcard-option").count()) {
-      await page.locator(".qcard-option").first().click();
-    } else {
-      // 2026-10-27: 改為輸入作答（js/ui/QuestionCard.js），不再「看答案」自評。
-      for (const inp of await page.locator(".qcard-self__input").all()) { await inp.fill("0"); }
-      await page.locator(".qcard-self__save").click();
-    }
+    await answerCurrent(page);
     const finishBtn = page.locator(".qnav__finish");
     if (await finishBtn.count()) { await finishBtn.click(); finished = true; break; }
     await page.locator(".qnav__next").click();
@@ -99,7 +93,7 @@ test("AI-146：ahs:repository-pulled 背景重新渲染，不得蓋掉正在進�
 
   const secondStartBtn = page.locator(".quiz-row__start").first();
   await secondStartBtn.click();
-  await expect(page.locator(".qcard")).toBeVisible();
+  await expect(page.locator(".qcard").first()).toBeVisible();
 
   expect(errors, "Console errors: " + errors.join(" | ")).toEqual([]);
 });
