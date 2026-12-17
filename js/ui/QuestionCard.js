@@ -261,6 +261,7 @@ AHS.QuestionCard = (function () {
       if (i > 0) { trimFollowUp(card.querySelector(".qcard__text")); }
       return card;
     });
+    if (AHS.PassageLookup) { AHS.PassageLookup.attach(items[0].querySelector(".qcard__text"), unit[0]); }
     return el("section", { class: "card qcard qcard-group", "aria-label": "題組 " + range }, [
       el("div", { class: "qcard__head" }, [
         el("span", {

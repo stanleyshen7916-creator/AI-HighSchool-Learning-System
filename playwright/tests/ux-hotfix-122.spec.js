@@ -349,7 +349,7 @@ test("PAT-122-07（AI-144 重寫）：首頁教材資料夾「前往平時練習
   // carries mode=practice.
   await expect(page).toHaveURL(/quiz\.html\?examId=/);
   await expect(page).not.toHaveURL(/mode=practice/);
-  await expect(page.locator(".qcard")).toBeVisible();
+  await expect(page.locator(".qcard").first()).toBeVisible();
   await expect(page.locator('.qguide[aria-label="巧巧老師出題引導"]')).toHaveCount(0);
 
   expect(errors, "Console errors: " + errors.join(" | ")).toEqual([]);

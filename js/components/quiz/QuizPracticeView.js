@@ -534,6 +534,7 @@ AHS.QuizParts = AHS.QuizParts || {};
     return el("div", { class: "quiz-practice__group" }, unit.map(function (q, i) {
       var block = renderRealQuestionBody(q, onAnswered);
       if (i > 0) { AHS.QuestionCard.trimFollowUp(block.querySelector(".quiz-practice__q-text")); }
+      else if (AHS.PassageLookup) { AHS.PassageLookup.attach(block.querySelector(".quiz-practice__q-text"), q); }
       block.insertBefore(el("p", { class: "quiz-practice__meta", text: "第 " + (firstIndex + i + 1) + " 題" }), block.firstChild);
       return block;
     }));

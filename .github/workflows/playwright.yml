@@ -23,6 +23,10 @@ jobs:
   qa:
     name: Verify + Test + Playwright
     runs-on: ubuntu-latest
+    # 2026-12-17：jsdom 回歸測試載入全部教材後超過 Node 20 預設的約 2 GB
+    # 上限，npm test 會不定時 heap out of memory。
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - name: Checkout
         uses: actions/checkout@v4
