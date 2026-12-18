@@ -2,7 +2,7 @@
    內容依教材包 tm_84 summary.json（講義單元3 主題12～14，以自己的話改寫）；
    地震波速、板塊剖面、臺灣構造等圖皆為示意；小試身手答案已逐題核對。 */
 "use strict";
-module.exports = {
+const SPEC = {
   lessonId: "ESC_H2_Unit3_Geology",
   title: "地質圖解教材",
   eyebrow: "地球科學 ・ 單元3 主題 12～14 ・ 高二上",
@@ -453,3 +453,7 @@ widget('s-F11',{state:{},steps:3,rw:0.42,rn:0.85,
 });
 `
 };
+
+const GPT_FIGS = {"F1": "地震波：P 波與 S 波的粒子運動", "F2": "地球內部分層與不連續面（地震波速度隨深度）", "F3": "岩石圈、軟流圈與大陸／海洋地殼", "F4": "從大陸漂移到海底擴張與地磁條紋", "F5": "張裂型板塊邊界：中洋脊與裂谷", "F6": "聚合型板塊邊界：隱沒與碰撞", "F7": "錯動型板塊邊界：轉形斷層", "F8": "判斷正斷層、逆斷層與平移斷層", "F9": "熱點與板塊移動方向", "F10": "臺灣的雙向隱沒", "F11": "臺灣的地質分區與岩石"};
+SPEC.sections.forEach(sec=>sec.cards.forEach(c=>{ if(GPT_FIGS[c.id]) c.figs=[{src:"img/ESC3_"+c.id+"_gpt.jpg",cap:GPT_FIGS[c.id]}]; }));
+module.exports = SPEC;
