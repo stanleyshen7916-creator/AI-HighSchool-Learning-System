@@ -161,7 +161,7 @@ const SCRIPT = [
   "});"
 ].join("\n");
 
-module.exports = {
+const SPEC = {
   lessonId: "BIO_H2_Ch4_Growth",
   title: "高二生物第4章（4-2～4-4）・圖解教材",
   eyebrow: "生物 ・ 第4章 植物的生殖、生長與發育 ・ 高二上",
@@ -176,3 +176,22 @@ module.exports = {
   footer: ["<li>內容依長榮版生物課本第 135～165 頁改寫。</li>", "<li>卡片上的圖片取自課本，圖下的說明為重點提示。</li><li>圖為流程示意，數值以課本為準。</li>"],
   script: SCRIPT
 };
+
+const GPT_FIGS = {
+  F1: "<b>圖解總覽：</b>玉米與菜豆種子的構造，以及萌發過程。",
+  F2: "<b>圖解總覽：</b>生長素的濃度效應與頂芽優勢。",
+  F3: "<b>圖解總覽：</b>吉貝素讓糊粉層製造澱粉酶的過程與應用。",
+  F4: "<b>圖解總覽：</b>組織培養看 IAA/CK 比例，以及三種激素的作用。",
+  F5: "<b>圖解總覽：</b>莖與根的向性彎曲，以及含羞草的傾性。",
+  F6: "<b>圖解總覽：</b>光敏素 Pr、Pfr 的轉換與萵苣種子萌發。",
+  F7: "<b>圖解總覽：</b>長夜、短夜與半夜開燈時，菊花與菠菜是否開花。",
+  F8: "<b>圖解總覽：</b>缺水、淹水、高溫、病原與蟲咬的反應。",
+};
+
+SPEC.sections.forEach((sec) => {
+  sec.cards.forEach((c) => {
+    if (GPT_FIGS[c.id]) c.figs = [{ src: "img/BIO4_" + c.id + "_gpt.jpg", cap: GPT_FIGS[c.id] }];
+  });
+});
+
+module.exports = SPEC;
