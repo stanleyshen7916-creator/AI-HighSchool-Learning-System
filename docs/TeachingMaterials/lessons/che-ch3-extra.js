@@ -161,12 +161,22 @@ const SECTIONS = [
     plan: { goal: "會算沸點上升、凝固點下降、滲透壓，考慮電解質的 i。", prereq: "重量莫耳濃度與莫耳分率。", time: "約 3 至 4 節課。" } }
 ];
 
+const GPT_FIGS = {
+  F1: "<b>圖解總覽：</b>三態粒子排列、加熱曲線（橫軸按實際熱量比例）與名詞定義。",
+  F9: "<b>圖解總覽：</b>水與 CO₂ 相圖並排，比較固液線的傾斜方向與 1 atm 線的位置。",
+  F10: "<b>圖解總覽：</b>18 g 冰（−10 °C）加熱成 20 °C 水的三段計算。",
+  F11: "<b>圖解總覽：</b>固態、液晶態、液態的分子排列，以及液晶螢幕的光路。",
+};
+
 function arrange(spec) {
   const byId = {};
   spec.sections.forEach((s) => s.cards.forEach((c) => { byId[c.id] = c; }));
   [F9, F10, F11, F12, F13, F14, F15, F16, F17].forEach((c) => { byId[c.id] = c; });
   spec.sections = SECTIONS.map((s) => Object.assign({}, s, { cards: s.cards.map((id) => byId[id]) }));
   spec.script = spec.script + SCRIPT;
+  Object.keys(GPT_FIGS).forEach((id) => {
+    byId[id].figs = [{ src: "img/CHE3_" + id + "_gpt.jpg", cap: GPT_FIGS[id] }];
+  });
   return spec;
 }
 
