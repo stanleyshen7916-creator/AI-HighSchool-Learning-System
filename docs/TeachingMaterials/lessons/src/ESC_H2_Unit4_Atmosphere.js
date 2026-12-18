@@ -644,7 +644,7 @@ const SCRIPT = [
   "});"
 ].join("\n");
 
-module.exports = {
+const SPEC = {
  "lessonId": "ESC_H2_Unit4_Atmosphere",
  "title": "高二地科單元4 大氣・圖解教材",
  "eyebrow": "地球科學 ・ 單元4 大氣（主題15～17） ・ 高二上",
@@ -659,3 +659,7 @@ module.exports = {
  footer: ["<li>內容依長榮版地球科學單元4（p.104～119）改寫。</li>","<li>每張卡片上的圖片取自課本，圖下的說明為重點提示；其餘互動圖為流程示意，數值以課本為準。</li>"],
  script: SCRIPT
 };
+
+const GPT_FIGS = {"F1": "空氣的成分、氣壓與高度的關係", "F2": "四層大氣的溫度變化", "F3": "相對溼度、露點與乾溼球溫度", "F4": "空氣上升絕熱降溫與成雲", "F5": "氣壓梯度力與科氏力", "F6": "地轉風與地面風", "F7": "北半球高壓與低壓的氣流"};
+SPEC.sections.forEach(sec=>sec.cards.forEach(c=>{ if(GPT_FIGS[c.id]) c.figs=[{src:"img/ESC4_"+c.id+"_gpt.jpg",cap:GPT_FIGS[c.id]}]; }));
+module.exports = SPEC;
