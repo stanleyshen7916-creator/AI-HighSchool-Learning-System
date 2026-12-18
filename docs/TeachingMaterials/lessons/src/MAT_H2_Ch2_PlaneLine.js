@@ -3,7 +3,7 @@
 "use strict";
 const { card, HELP } = require("../helpers-m3.js");
 
-module.exports = {
+const SPEC = {
   lessonId: "MAT_H2_Ch2_PlaneLine",
   title: "空間中的平面與直線・圖解教材",
   eyebrow: "數學 4B ・ 第2章 2-1 平面方程式 ＋ 2-2 空間中的直線 ・ 高二上",
@@ -105,3 +105,7 @@ widget('w-F9',{state:{x:1},rw:0.55,rn:0.95,fmt:{x:String},draw:function(g,c,s){ 
 reveal('s-F9','P(1,2,3) 到 x 軸',[['垂足','H(1,0,0)'],['PH','(0,−2,−3)'],['長度','√13',GREEN]],['在軸上找最近點。','連成垂直線段。','算長度。']);
 `
 };
+
+const GPT_FIGS = {"F1": "法向量加一點決定一個平面：n·AP=0 與點法式", "F2": "三點決定平面與截距式 x/a+y/b+z/c=1", "F3": "兩平面夾角等於法向量夾角，取銳角", "F4": "點到平面的距離公式與計算範例", "F5": "直線的向量式、參數式、比例式", "F6": "兩平面的交線：方向為 n1×n2", "F7": "直線與平面的三種關係：相交、平行、含於平面", "F8": "兩直線的四種關係：重合、平行、相交、歪斜", "F9": "點到直線與歪斜線的距離"};
+SPEC.sections.forEach(sec=>sec.cards.forEach(c=>{ if(GPT_FIGS[c.id]) c.figs=[{src:"img/MAT2_"+c.id+"_gpt.jpg",cap:GPT_FIGS[c.id]}]; }));
+module.exports = SPEC;

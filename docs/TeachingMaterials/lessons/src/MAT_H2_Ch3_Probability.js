@@ -3,7 +3,7 @@
 "use strict";
 const { card, HELP } = require("../helpers-m3.js");
 
-module.exports = {
+const SPEC = {
   lessonId: "MAT_H2_Ch3_Probability",
   title: "條件機率與貝氏定理・圖解教材",
   eyebrow: "數學 4B ・ 第3章 3-1 條件機率與獨立事件 ＋ 3-2 貝氏定理與主觀、客觀機率 ・ 高二上",
@@ -75,3 +75,7 @@ widget('w-F6',{state:{n:5},rw:0.55,rn:0.95,fmt:{n:function(v){ return v*10+' 次
 reveal('s-F6','三種機率怎麼來',[['古典','均等結果用數的'],['客觀（頻率）','大量重複的相對次數'],['主觀','個人判斷的信心程度',GREEN]],['骰子、撲克牌。','硬幣實驗、不良率統計。','醫師、氣象或比賽預測的判斷。']);
 `
 };
+
+const GPT_FIGS = {"F1": "條件機率：把樣本空間縮小到 A", "F2": "乘法公式與樹狀圖：沿樹枝相乘、不同路徑相加", "F3": "獨立事件與互斥事件的差別", "F4": "全機率：把所有來源加起來", "F5": "貝氏定理：由結果反推原因", "F6": "古典、客觀與主觀機率"};
+SPEC.sections.forEach(sec=>sec.cards.forEach(c=>{ if(GPT_FIGS[c.id]) c.figs=[{src:"img/MAT3_"+c.id+"_gpt.jpg",cap:GPT_FIGS[c.id]}]; }));
+module.exports = SPEC;
