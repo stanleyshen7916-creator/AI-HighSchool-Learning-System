@@ -3,7 +3,7 @@
 "use strict";
 const { card, HELP } = require("../helpers-m3.js");
 
-module.exports = {
+const SPEC = {
   lessonId: "MAT_H2_Ch1_InnerCross",
   title: "空間向量的內積與外積・圖解教材",
   eyebrow: "數學 4B ・ 第1章 1-3 空間向量的內積 ＋ 1-4 外積、體積與行列式 ・ 高二上",
@@ -119,3 +119,24 @@ widget('w-F10',{state:{k:3},rw:0.55,rn:0.95,fmt:{k:String},draw:function(g,c,s){
 reveal('s-F10','(1,0,1)、(0,1,1)、(1,1,k)',[['依第一列','1×(k−1)＋1×(0×1−1×1)'],['整理','k−2'],['令為 0','k＝2',GREEN]],['展開行列式。','合併。','共平面時值為 0。']);
 `
 };
+
+const GPT_FIGS = {
+  F1: "<b>圖解總覽：</b>內積的兩種算法與夾角的正負。",
+  F2: "<b>圖解總覽：</b>垂直條件與求 k 的計算。",
+  F3: "<b>圖解總覽：</b>正射影在銳角、直角、鈍角時的樣子。",
+  F4: "<b>圖解總覽：</b>柯西不等式求 2x＋y＋2z 的最大最小值。",
+  F5: "<b>圖解總覽：</b>三角不等式：|a|＝3、|b|＝5 時 |a＋b| 的範圍。",
+  F6: "<b>圖解總覽：</b>外積同時垂直兩個向量與右手定則。",
+  F7: "<b>圖解總覽：</b>外積長度等於平行四邊形面積（30°、90°、150°）。",
+  F8: "<b>圖解總覽：</b>三重積與平行六面體、四面體體積。",
+  F9: "<b>圖解總覽：</b>三階行列式的降階展開與性質。",
+  F10: "<b>圖解總覽：</b>行列式為 0 時，三向量共平面。",
+};
+
+SPEC.sections.forEach((sec) => {
+  sec.cards.forEach((c) => {
+    if (GPT_FIGS[c.id]) c.figs = [{ src: "img/MAT1_" + c.id + "_gpt.jpg", cap: GPT_FIGS[c.id] }];
+  });
+});
+
+module.exports = SPEC;
