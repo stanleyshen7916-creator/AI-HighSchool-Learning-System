@@ -31,7 +31,7 @@ const spec = {
           sol: { id: "s-F1", aria: "逐步圖解：比較兩段平台長度" }
         },
         {
-          id: "F2", title: "飽和蒸氣壓與沸點", tags: ["src"],
+          id: "F2", title: "飽和蒸氣壓與沸點", page: "p.122～124", tags: ["src"],
           say: "液體一直有粒子從表面跑出去，也有粒子跑回來，兩者一樣快時的蒸氣壓力叫<b>飽和蒸氣壓</b>，只跟溫度和物質種類有關。<b>蒸氣壓 = 外界壓力</b>時，液體內部也能冒泡，就是沸騰。外界壓力越低（高山上），沸點越低。",
           formula: "沸騰條件：<i>P</i><sub>蒸氣</sub> = <i>P</i><sub>外界</sub>　　正常沸點：外壓 1 atm 時的沸點　　同溫下蒸氣壓越大 → 越容易揮發 → 沸點越低",
           widget: { id: "w-bp", aria: "兩種液體的蒸氣壓曲線與外界壓力水平線的交點即沸點", rw: 0.45, rn: 0.85,
@@ -46,7 +46,7 @@ const spec = {
           sol: { id: "s-F2", aria: "逐步圖解：哪條曲線先碰到 760" }
         },
         {
-          id: "F3", title: "相對溼度", tags: ["src"],
+          id: "F3", title: "相對溼度", page: "p.127", tags: ["src"],
           say: "空氣中的水蒸氣分壓，跟「這個溫度最多能有多少」比一比，就是<b>相對溼度</b>。同樣多的水氣，天氣一冷，最多能裝的變少，相對溼度就升高，到 100% 就開始凝結（起霧、結露）。",
           formula: "相對溼度 = <span class=\"fr\"><span><i>P</i><sub>水蒸氣</sub></span><span>該溫度水的飽和蒸氣壓 <i>P</i>°</span></span> × 100%",
           widget: { id: "w-rh", aria: "水蒸氣分壓與飽和蒸氣壓的比例", rw: 0.36, rn: 0.7,
@@ -67,7 +67,7 @@ const spec = {
       plan: { goal: "會用拉午耳定律、亨利定律，算沸點上升、凝固點下降、滲透壓，並考慮電解質的凡特何夫因子 i。", prereq: "莫耳分率；重量莫耳濃度 m 與體積莫耳濃度 M。", time: "約 4 節課。" },
       cards: [
         {
-          id: "F4", title: "拉午耳定律 P = X·P°", tags: ["src"],
+          id: "F4", title: "拉午耳定律 P = X·P°", page: "p.128～131", tags: ["src"],
           say: "溶液表面一部分位置被別的粒子佔走，溶劑粒子能跑出去的機會就變少。<b>每個成分的蒸氣壓 = 它的莫耳分率 × 純物質的蒸氣壓</b>。兩種都會揮發時，蒸氣裡比較會跑的那個（P° 大的）比例會更高。",
           formula: "<i>P</i><sub>A</sub> = <i>X</i><sub>A</sub> · <i>P</i>°<sub>A</sub>　　<i>P</i><sub>總</sub> = <i>P</i><sub>A</sub> + <i>P</i><sub>B</sub>　　氣相莫耳分率 <i>y</i><sub>A</sub> = <span class=\"fr\"><span><i>P</i><sub>A</sub></span><span><i>P</i><sub>總</sub></span></span>",
           widget: { id: "w-raoult", aria: "苯與甲苯理想溶液的分壓直線與總壓", rw: 0.45, rn: 0.85,
