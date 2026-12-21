@@ -31,7 +31,7 @@ const spec = {
           sol: { id: "s-F1", aria: "逐步圖解：比較兩段平台長度" }
         },
         {
-          id: "F2", title: "飽和蒸氣壓與沸點", tags: ["src"],
+          id: "F2", title: "飽和蒸氣壓與沸點", page: "p.122～124", tags: ["src"],
           say: "液體一直有粒子從表面跑出去，也有粒子跑回來，兩者一樣快時的蒸氣壓力叫<b>飽和蒸氣壓</b>，只跟溫度和物質種類有關。<b>蒸氣壓 = 外界壓力</b>時，液體內部也能冒泡，就是沸騰。外界壓力越低（高山上），沸點越低。",
           formula: "沸騰條件：<i>P</i><sub>蒸氣</sub> = <i>P</i><sub>外界</sub>　　正常沸點：外壓 1 atm 時的沸點　　同溫下蒸氣壓越大 → 越容易揮發 → 沸點越低",
           widget: { id: "w-bp", aria: "兩種液體的蒸氣壓曲線與外界壓力水平線的交點即沸點", rw: 0.45, rn: 0.85,
@@ -46,7 +46,7 @@ const spec = {
           sol: { id: "s-F2", aria: "逐步圖解：哪條曲線先碰到 760" }
         },
         {
-          id: "F3", title: "相對溼度", tags: ["src"],
+          id: "F3", title: "相對溼度", page: "p.127", tags: ["src"],
           say: "空氣中的水蒸氣分壓，跟「這個溫度最多能有多少」比一比，就是<b>相對溼度</b>。同樣多的水氣，天氣一冷，最多能裝的變少，相對溼度就升高，到 100% 就開始凝結（起霧、結露）。",
           formula: "相對溼度 = <span class=\"fr\"><span><i>P</i><sub>水蒸氣</sub></span><span>該溫度水的飽和蒸氣壓 <i>P</i>°</span></span> × 100%",
           widget: { id: "w-rh", aria: "水蒸氣分壓與飽和蒸氣壓的比例", rw: 0.36, rn: 0.7,
@@ -67,7 +67,7 @@ const spec = {
       plan: { goal: "會用拉午耳定律、亨利定律，算沸點上升、凝固點下降、滲透壓，並考慮電解質的凡特何夫因子 i。", prereq: "莫耳分率；重量莫耳濃度 m 與體積莫耳濃度 M。", time: "約 4 節課。" },
       cards: [
         {
-          id: "F4", title: "拉午耳定律 P = X·P°", tags: ["src"],
+          id: "F4", title: "拉午耳定律 P = X·P°", page: "p.128～131", tags: ["src"],
           say: "溶液表面一部分位置被別的粒子佔走，溶劑粒子能跑出去的機會就變少。<b>每個成分的蒸氣壓 = 它的莫耳分率 × 純物質的蒸氣壓</b>。兩種都會揮發時，蒸氣裡比較會跑的那個（P° 大的）比例會更高。",
           formula: "<i>P</i><sub>A</sub> = <i>X</i><sub>A</sub> · <i>P</i>°<sub>A</sub>　　<i>P</i><sub>總</sub> = <i>P</i><sub>A</sub> + <i>P</i><sub>B</sub>　　氣相莫耳分率 <i>y</i><sub>A</sub> = <span class=\"fr\"><span><i>P</i><sub>A</sub></span><span><i>P</i><sub>總</sub></span></span>",
           widget: { id: "w-raoult", aria: "苯與甲苯理想溶液的分壓直線與總壓", rw: 0.45, rn: 0.85,
@@ -82,7 +82,7 @@ const spec = {
           sol: { id: "s-F4", aria: "逐步圖解：分壓、總壓、再相除" }
         },
         {
-          id: "F5", title: "依數性質：蒸氣壓下降與沸點上升", tags: ["src", "add"],
+          id: "F5", title: "依數性質：蒸氣壓下降與沸點上升", page: "p.143～145", tags: ["src", "add"],
           say: "加入不會揮發的溶質（糖、鹽），溶液的蒸氣壓整條往下掉。要碰到外壓 760 mmHg，就得<b>再熱一點</b>，所以沸點上升；同理凝固點下降。這些變化只看<b>溶質粒子有多少</b>，不看是什麼粒子，叫依數性質。",
           formula: "Δ<i>T</i><sub>b</sub> = <i>K</i><sub>b</sub> · <i>C</i><sub>m</sub> · <i>i</i>　　Δ<i>T</i><sub>f</sub> = <i>K</i><sub>f</sub> · <i>C</i><sub>m</sub> · <i>i</i>　　水：<i>K</i><sub>b</sub> = 0.52、<i>K</i><sub>f</sub> = 1.86 °C/m<br><span style=\"font-size:.8em\"><i>C</i><sub>m</sub>：重量莫耳濃度（mol 溶質 / kg 溶劑）</span>",
           widget: { id: "w-colig", aria: "純水與溶液的蒸氣壓曲線，溶液要較高溫才達 760 mmHg", rw: 0.45, rn: 0.85,
@@ -97,7 +97,7 @@ const spec = {
           sol: { id: "s-F5", aria: "逐步圖解：ΔTb = Kb × Cm" }
         },
         {
-          id: "F6", title: "電解質與凡特何夫因子 i", tags: ["src"],
+          id: "F6", title: "電解質與凡特何夫因子 i", page: "p.152～153", tags: ["src"],
           say: "同樣 0.10 m，糖溶在水裡還是一個一個的分子；NaCl 會拆成 Na⁺ 和 Cl⁻ <b>兩個</b>粒子；CaCl₂ 拆成<b>三個</b>。依數性質只看粒子數，所以要乘上 i。",
           formula: "有效粒子濃度 = <i>i</i> × <i>C</i>　　非電解質 <i>i</i> = 1　　NaCl <i>i</i> ≈ 2　　CaCl<sub>2</sub> <i>i</i> ≈ 3",
           widget: { id: "w-vant", aria: "不同溶質溶解後的粒子數與凝固點下降", rw: 0.4, rn: 0.8,
@@ -112,8 +112,8 @@ const spec = {
           sol: { id: "s-F6", aria: "逐步圖解：數粒子" }
         },
         {
-          id: "F7", title: "亨利定律：氣體的溶解度", tags: ["src"],
-          say: "汽水打開會冒泡，因為瓶內的 CO₂ 壓力突然變小，水裡能溶的 CO₂ 也跟著變少。<b>難溶氣體的溶解度和它在液面上的分壓成正比</b>。另外，氣體溶解度隨溫度升高而<b>降低</b>，跟大多數固體相反。",
+          id: "F7", title: "亨利定律：氣體的溶解度", page: "p.115", tags: ["src"],
+          say: "汽水打開會冒泡，因為瓶內的 CO₂ 壓力突然變小，水裡能溶的 CO₂ 也跟著變少。<b>定溫下，難溶氣體的溶解度和它在液面上的分壓成正比</b>。另外，氣體溶解度隨溫度升高而<b>降低</b>，跟大多數固體相反。",
           formula: "<i>C</i> = <i>k</i> · <i>P</i>　　（<i>k</i>：亨利常數，與氣體種類、溫度有關）",
           widget: { id: "w-henry", aria: "液面上的氣體分壓與溶在水中的氣體粒子數成正比", rw: 0.42, rn: 0.85,
             controls: [{ k: "p", label: "氣體分壓 (atm)", min: 0.1, max: 2, step: 0.05 }] },
@@ -127,7 +127,7 @@ const spec = {
           sol: { id: "s-F7", aria: "逐步圖解：k × P" }
         },
         {
-          id: "F8", title: "滲透壓與細胞", tags: ["src", "add"],
+          id: "F8", title: "滲透壓與細胞", page: "p.148～149", tags: ["src", "add"],
           say: "半透膜只讓水通過。水會從<b>粒子少的一邊流向粒子多的一邊</b>，想把兩邊沖淡成一樣。要阻止這股水流需要的壓力就是滲透壓。紅血球放進濃的溶液（高張）會失水<b>皺縮</b>，放進稀的（低張）會吸水<b>脹破</b>。",
           formula: "π = <i>i</i> · <i>C</i><sub>M</sub> · <i>R</i> · <i>T</i>　　高張：外面有效粒子濃度較大 → 細胞失水皺縮　　低張 → 細胞吸水膨脹",
           widget: { id: "w-osmo", aria: "紅血球在不同濃度溶液中，水的移動方向與細胞大小", rw: 0.4, rn: 0.8,

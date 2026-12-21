@@ -1032,7 +1032,7 @@ const SCRIPT = [
   "});"
 ].join("\n");
 
-module.exports = {
+const SPEC = {
  "lessonId": "ENG_H2_S3",
  "title": "高二英文 Lessons 7–9・圖解教材",
  "eyebrow": "英文 ・ Lessons 7～9 ・ 高二上 ・ 第三次月考",
@@ -1047,3 +1047,22 @@ module.exports = {
  footer: ["<li>內容依長榮版英文 Lesson 7 Bodies Speak Louder Than Words、Lesson 8 Elephant Abuse、Lesson 9 Mazu Mania，p.162～229改寫。</li>","<li>圖為流程示意，內容以課本為準。</li>"],
  script: SCRIPT
 };
+
+const GPT_FIGS = {
+  A1: [["A1", "核心單字：詞性與衍生字"], ["A5", "Lesson 7 單字表（一）"], ["A6", "Lesson 7 單字表（二）"]],
+  A2: [["A2", "片語與句型：同位語子句、can't help"]],
+  A3: [["A3", "閱讀：身體比嘴巴更誠實"]],
+  A4: [["A4", "短文 Power Poses 與主要、次要細節"]],
+  B1: [["B1", "核心單字：易混字與動詞變化"], ["B5", "Lesson 8 單字表（一）"], ["B6", "Lesson 8 單字表（二）"]],
+  B2: [["B2", "片語與句型：of which/whom、high time"]],
+  B3: [["B3", "閱讀：大象觀光的黑暗面"]],
+  B4: [["B4", "短文 Ivory 與作者目的 PIE"]],
+  C1: [["C1", "核心單字：衍生字與不規則動詞"], ["C5", "Lesson 9 單字表（一）"], ["C6", "Lesson 9 單字表（二）"]],
+  C2: [["C2", "片語與句型：否定副詞倒裝"]],
+  C3: [["C3", "閱讀：大甲媽祖遶境"]],
+  C4: [["C4", "短文 The Hajj 與描述性文章"]]
+};
+SPEC.sections.forEach((sec) => sec.cards.forEach((c) => {
+  if (GPT_FIGS[c.id]) c.figs = GPT_FIGS[c.id].map(([k, cap]) => ({ src: "img/ENG3_" + k + "_gpt.jpg", cap: cap }));
+}));
+module.exports = SPEC;
