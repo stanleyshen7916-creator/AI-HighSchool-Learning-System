@@ -630,7 +630,7 @@ const SCRIPT = [
   "});"
 ].join("\n");
 
-module.exports = {
+const SPEC = {
  "lessonId": "HIS_H2_Ch5_ColdWar",
  "title": "高二歷史第5章・圖解教材",
  "eyebrow": "歷史 ・ 第5章 冷戰期間的世界局勢 ・ 高二上",
@@ -645,3 +645,16 @@ module.exports = {
  footer: ["<li>內容依長榮版歷史第5章（p.136～153）改寫。</li>","<li>卡片上的圖片取自課本，圖下的說明為重點提示。</li><li>圖為流程示意，史實以課本為準。</li>"],
  script: SCRIPT
 };
+
+const GPT_FIGS = {
+  F1: "冷戰開場：歐洲被切成兩半",
+  F2: "亞洲熱戰：韓戰和越戰",
+  F3: "古巴危機：差一點開打",
+  F5: "蘇聯倒下：冷戰結束",
+  F6: "第三世界與歐洲統合",
+  F7: "社會運動：權利越爭越多"
+};
+SPEC.sections.forEach((sec) => sec.cards.forEach((c) => {
+  if (GPT_FIGS[c.id]) c.figs = [{ src: "img/HIS5_" + c.id + "_gpt.jpg", cap: "圖解：" + GPT_FIGS[c.id] }].concat(c.figs || []);
+}));
+module.exports = SPEC;
