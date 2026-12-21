@@ -3,7 +3,7 @@
 "use strict";
 const { card, HELP } = require("../helpers-m3.js");
 
-module.exports = {
+const SPEC = {
   lessonId: "CIV_H2_Ch5_6_IncomeTrade",
   title: "國民所得與永續・國際貿易・圖解教材",
   eyebrow: "公民與社會 ・ 第5章 國民所得與永續 ＋ 第6章 國際貿易 ・ 高二上",
@@ -161,3 +161,22 @@ scen('w-F12',[
 reveal('s-F12','爭端怎麼處理',[['發生糾紛','先協商'],['協商不成','組成爭端解決小組',ORANGE],['裁決','具拘束力',PURPLE],['敗訴方','限期修改措施',GREEN]],['先談。','談不攏才進程序。','裁決不是建議。','弱國也有管道維護權益。']);
 `
 };
+
+const GPT_FIGS = {
+  F1: "GDP 的四個關卡",
+  F2: "支出面：C＋I＋G＋(X－M)",
+  F3: "GDP → GNI → NI",
+  F4: "人均與分配：平均數看不到的事",
+  F5: "GDP 的缺失與綠色 GDP",
+  F6: "全球化：遠方的事會影響本土",
+  F7: "永續發展與 SDGs",
+  F8: "比較利益：看機會成本，不看誰比較強",
+  F9: "自由貿易的利與弊",
+  F10: "開放貿易：牛肉的例子",
+  F11: "關稅、配額與貿易戰",
+  F12: "WTO：貿易的裁判"
+};
+SPEC.sections.forEach((sec) => sec.cards.forEach((c) => {
+  if (GPT_FIGS[c.id]) c.figs = [{ src: "img/CIV56_" + c.id + "_gpt.jpg", cap: "圖解：" + GPT_FIGS[c.id] }].concat(c.figs || []);
+}));
+module.exports = SPEC;
