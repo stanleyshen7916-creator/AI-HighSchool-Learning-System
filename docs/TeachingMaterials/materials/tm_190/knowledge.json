@@ -1,0 +1,591 @@
+{
+  "materialId": "tm_190",
+  "knowledgePoints": [
+    {
+      "name": "12/21 dislike (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 dislike (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 organize",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 recorder",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 reflect (vt.)",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "12/21 reflect on",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 smartphone",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 sort out",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/21 sort out / sort...out",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 attend (vi. 照顧)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 attend (參加，出席)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 attend (就讀)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 cheerful",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 found (find的動詞過去式、過去分詞)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 found (vt. 建立，創辦)",
+      "source": "question",
+      "refCount": 2
+    },
+    {
+      "name": "12/22 generation",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 get/be tired of + V-ing",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 image",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 legacy",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 manner (禮貌恆用複數)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 pass on sth to sb",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 privilege",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 run ((機器)運作)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/22 run (vt. 經營)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 a graduation ceremony",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 communicate",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 diploma",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 figure (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 figure (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 interact (with)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 joyful",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 make a living (= earn a living)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 makeup (不可數)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 mall",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 practical",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 program (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 program (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 reward (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 reward (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/23 unforgettable",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 classic (adj.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 classic (n. the classics)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 determine",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 draw (n. / 畫 / 拉)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 draw (n. 平局)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 draw (吸引)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 invite",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 label (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 label (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 matching",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 reveal",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 steal",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 unwrap",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/24 wrapped",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 absolutely",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 barely",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 breathe",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 chaos (不可數)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 fight over",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 manage to V",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 mug",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 no wonder",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 try out / try...out",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/25 turn out to be",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 delay",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 false information",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 feel like + S + V",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 information",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 put off + N/V-ing",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 rapidly",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 reliable",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 source",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 tend to V",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 tend to V (= be prone/inclined/likely to V)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/28 the public",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 appearance",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 fool (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 fool (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 give rise to (= contribute to = lead to = result in)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 have nothing to do with",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 immigrant",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 match (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 match (vt. & vi. 相配)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 misleading",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 sausage",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 sliced",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/29 surprisingly",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 be credited to",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 be named after",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 be topped with",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 birthplace",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 claim (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 claim (vt.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 claim A as B",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 credit (n.)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 credit (學分)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 debate",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 instead",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 instead of",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 pineapple",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/30 shop for",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 a fireworks display",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 add to sth",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 appreciate (vi. 升值)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 appreciate (vt. 感激)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 be on duty",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 behave",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 celebration",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 count down",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 countdown",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 crowd (n. / vt. 擠滿)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 crowd (vi. 聚集)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 crowded",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 firework (恆用複數 fireworks)",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 look back on",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 look forward to + N/V-ing",
+      "source": "question",
+      "refCount": 1
+    },
+    {
+      "name": "12/31 workload",
+      "source": "question",
+      "refCount": 1
+    }
+  ],
+  "generatedAt": "2026-12-21T14:08:45.256Z"
+}
