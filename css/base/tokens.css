@@ -94,3 +94,6 @@ svg {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* 腳本還在下載時的提示（2026-12-22）；頁面掛載後會被 AHS.UI.mount 換掉 */
+.app-loading { margin: 0; padding: 48px 16px; text-align: center; color: var(--text-muted); font-size: 16px; }
