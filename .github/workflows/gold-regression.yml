@@ -1,0 +1,30 @@
+# PLAT-M3 卡 111.3：題庫關卡的金標準回歸（ADR-002）。改到關卡或題庫時自動跑，另每週一固定跑一次。
+# 紀錄＝本 workflow 的 Actions 執行紀錄。金標準正本被淘汰（誤殺 > 0）即失敗。
+name: gold-regression
+
+on:
+  schedule:
+    - cron: "0 23 * * 0" # 台灣時間每週一 07:00
+  workflow_dispatch: {}
+  pull_request:
+    branches: [main]
+    paths:
+      - "ai-engine/council/platform/**"
+      - "ai-engine/council/config/**"
+      - "docs/TeachingMaterials/materials/**/questionbank.json"
+      - ".github/workflows/gold-regression.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  gold-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm ci --prefix ai-engine/council
+      - run: npm run test:engine -- tests/local_qa.test.js tests/quality_gates.test.js --verbose
