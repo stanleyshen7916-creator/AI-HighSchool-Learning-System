@@ -620,7 +620,7 @@ const SCRIPT = [
   "});"
 ].join("\n");
 
-module.exports = {
+const SPEC = {
  "lessonId": "HIS_H2_Ch6_PostColdWar",
  "title": "高二歷史第6章・圖解教材",
  "eyebrow": "歷史 ・ 第6章 冷戰後的世界局勢 ・ 高二上",
@@ -635,3 +635,17 @@ module.exports = {
  footer: ["<li>內容依長榮版歷史第6章（p.154～174）改寫。</li>","<li>卡片上的圖片取自課本，圖下的說明為重點提示。</li><li>圖為流程示意，史實以課本為準。</li>"],
  script: SCRIPT
 };
+
+const GPT_FIGS = {
+  F1: "現代性和現代主義",
+  F2: "看不懂的畫：流派對照",
+  F3: "文學與大眾文化",
+  F4: "伊斯蘭世界與西方",
+  F5: "戰爭、反恐與新秩序",
+  F6: "全球化的兩面",
+  F7: "在地化與多元文化"
+};
+SPEC.sections.forEach((sec) => sec.cards.forEach((c) => {
+  if (GPT_FIGS[c.id]) c.figs = [{ src: "img/HIS6_" + c.id + "_gpt.jpg", cap: "圖解：" + GPT_FIGS[c.id] }].concat(c.figs || []);
+}));
+module.exports = SPEC;

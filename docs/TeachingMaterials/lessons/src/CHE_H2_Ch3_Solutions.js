@@ -82,7 +82,7 @@ const spec = {
           sol: { id: "s-F4", aria: "逐步圖解：分壓、總壓、再相除" }
         },
         {
-          id: "F5", title: "依數性質：蒸氣壓下降與沸點上升", tags: ["src", "add"],
+          id: "F5", title: "依數性質：蒸氣壓下降與沸點上升", page: "p.143～145", tags: ["src", "add"],
           say: "加入不會揮發的溶質（糖、鹽），溶液的蒸氣壓整條往下掉。要碰到外壓 760 mmHg，就得<b>再熱一點</b>，所以沸點上升；同理凝固點下降。這些變化只看<b>溶質粒子有多少</b>，不看是什麼粒子，叫依數性質。",
           formula: "Δ<i>T</i><sub>b</sub> = <i>K</i><sub>b</sub> · <i>C</i><sub>m</sub> · <i>i</i>　　Δ<i>T</i><sub>f</sub> = <i>K</i><sub>f</sub> · <i>C</i><sub>m</sub> · <i>i</i>　　水：<i>K</i><sub>b</sub> = 0.52、<i>K</i><sub>f</sub> = 1.86 °C/m<br><span style=\"font-size:.8em\"><i>C</i><sub>m</sub>：重量莫耳濃度（mol 溶質 / kg 溶劑）</span>",
           widget: { id: "w-colig", aria: "純水與溶液的蒸氣壓曲線，溶液要較高溫才達 760 mmHg", rw: 0.45, rn: 0.85,
@@ -97,7 +97,7 @@ const spec = {
           sol: { id: "s-F5", aria: "逐步圖解：ΔTb = Kb × Cm" }
         },
         {
-          id: "F6", title: "電解質與凡特何夫因子 i", tags: ["src"],
+          id: "F6", title: "電解質與凡特何夫因子 i", page: "p.152～153", tags: ["src"],
           say: "同樣 0.10 m，糖溶在水裡還是一個一個的分子；NaCl 會拆成 Na⁺ 和 Cl⁻ <b>兩個</b>粒子；CaCl₂ 拆成<b>三個</b>。依數性質只看粒子數，所以要乘上 i。",
           formula: "有效粒子濃度 = <i>i</i> × <i>C</i>　　非電解質 <i>i</i> = 1　　NaCl <i>i</i> ≈ 2　　CaCl<sub>2</sub> <i>i</i> ≈ 3",
           widget: { id: "w-vant", aria: "不同溶質溶解後的粒子數與凝固點下降", rw: 0.4, rn: 0.8,
@@ -127,7 +127,7 @@ const spec = {
           sol: { id: "s-F7", aria: "逐步圖解：k × P" }
         },
         {
-          id: "F8", title: "滲透壓與細胞", tags: ["src", "add"],
+          id: "F8", title: "滲透壓與細胞", page: "p.148～149", tags: ["src", "add"],
           say: "半透膜只讓水通過。水會從<b>粒子少的一邊流向粒子多的一邊</b>，想把兩邊沖淡成一樣。要阻止這股水流需要的壓力就是滲透壓。紅血球放進濃的溶液（高張）會失水<b>皺縮</b>，放進稀的（低張）會吸水<b>脹破</b>。",
           formula: "π = <i>i</i> · <i>C</i><sub>M</sub> · <i>R</i> · <i>T</i>　　高張：外面有效粒子濃度較大 → 細胞失水皺縮　　低張 → 細胞吸水膨脹",
           widget: { id: "w-osmo", aria: "紅血球在不同濃度溶液中，水的移動方向與細胞大小", rw: 0.4, rn: 0.8,
