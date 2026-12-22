@@ -44,7 +44,7 @@ const LESSON = AHS.VisualLessonData[0];
 console.log("VisualLesson Regression — 圖解教材（互動）");
 
 /* PO 2026-12-22：文科圖解教材移除方塊步驟圖，只保留課本圖與 GPT 圖解。 */
-const NO_STEP_DIAGRAMS = ["HIS_H2_Ch5_ColdWar", "HIS_H2_Ch6_PostColdWar", "CIV_H2_Ch5_6_IncomeTrade", "CHI_H2_S3"];
+const NO_STEP_DIAGRAMS = ["HIS_H2_Ch5_ColdWar", "HIS_H2_Ch6_PostColdWar", "CIV_H2_Ch5_6_IncomeTrade", "CHI_H2_S3", "ENG_H2_S3"];
 console.log("\n[1] 資料與教材頁");
 {
   check("至少一份圖解教材", AHS.VisualLessonData.length >= 1);
