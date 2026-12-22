@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "ai-engine/council/platform/**"
+      - "ai-engine/council/config/**"
       - "docs/TeachingMaterials/materials/**/questionbank.json"
       - ".github/workflows/gold-regression.yml"
 
