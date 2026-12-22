@@ -62,6 +62,16 @@ async function loginAs(page, studentLabel, schoolLabel, semesterLabels) {
   await page.locator(".shell").waitFor({ state: "visible" });
 }
 
+/* 切換學期會整頁重新載入。要等載完再檢查：網址不變，toHaveURL 會在重新載入
+   之前就成立，機器忙的時候 5 秒不夠載完全部腳本（2026-12-22 CI 偶發逾時）。 */
+async function switchSemester(page, semesterLabel) {
+  await Promise.all([
+    page.waitForEvent("load"),
+    page.locator(".workspace-menu__item", { hasText: semesterLabel }).click()
+  ]);
+  await page.locator(".shell").waitFor({ state: "visible" });
+}
+
 test("Workspace PAT①：Student A 完成 教材→Practice→WrongBook→Analytics→Tutor 全部正常", async ({ page }) => {
   const errors = collectErrors(page);
   await loginAs(page, "Student A", "長榮中學", ["高一下學期"]);
@@ -122,7 +132,7 @@ test("Workspace PAT③：Topbar 快速切換學期（Student A 高一下 -> 高�
 
   // Topbar 快速切換 -> 高二上學期：真實點擊，不經過 Login Flow。
   await page.locator(".topbar__workspace-chip").click();
-  await page.locator(".workspace-menu__item", { hasText: "高二上學期" }).click();
+  await switchSemester(page, "高二上學期");
   await expect(page).toHaveURL(/index\.html/);
   await expect(page.locator(".topbar__workspace-chip")).toContainText("高二上學期");
   await expect(page.locator(".topbar__workspace-chip")).not.toContainText("高一下學期");
@@ -136,7 +146,7 @@ test("Workspace PAT③：Topbar 快速切換學期（Student A 高一下 -> 高�
 
   // 切回高一下學期：真實資料仍在（Workspace 切換 = 換命名空間，不是清空）。
   await page.locator(".topbar__workspace-chip").click();
-  await page.locator(".workspace-menu__item", { hasText: "高一下學期" }).click();
+  await switchSemester(page, "高一下學期");
   await expect(page.locator(".topbar__workspace-chip")).toContainText("高一下學期");
   const backAgain = await page.evaluate(() => window.AHS.MaterialRuntime.list().map((m) => m.title));
   expect(backAgain).toContain("高一下學期教材");
