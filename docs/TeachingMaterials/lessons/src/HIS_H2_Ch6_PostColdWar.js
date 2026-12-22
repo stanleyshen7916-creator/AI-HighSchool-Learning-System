@@ -1,5 +1,5 @@
 /* lessons/src/HIS_H2_Ch6_PostColdWar.js — 長榮版歷史第6章（p.154～174），tm_135。
-   說明為改寫；圖為流程示意。逐步圖解由資料表產生（steps）。 */
+   說明為改寫。 */
 "use strict";
 
 const CARDS = [
@@ -35,27 +35,7 @@ const CARDS = [
      "why": "它重視感受勝於客觀現實。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "中古：信仰為主",
-     "近代：理性抬頭",
-     "現代主義：反思理性"
-    ],
-    "hi": 1,
-    "out": "社會結構大改變。"
-   },
-   {
-    "list": [
-     "中古：信仰為主",
-     "近代：理性抬頭",
-     "現代主義：反思理性"
-    ],
-    "hi": 2,
-    "out": "人們發現理性不是萬能。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-1",
@@ -89,27 +69,7 @@ const CARDS = [
      "why": "代表是畢卡索。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "看見什麼畫什麼",
-     "畫出感受",
-     "打破藝術定義"
-    ],
-    "hi": 1,
-    "out": "畫家開始畫心裡的東西。"
-   },
-   {
-    "list": [
-     "看見什麼畫什麼",
-     "畫出感受",
-     "打破藝術定義"
-    ],
-    "hi": 2,
-    "out": "連現成物品都能是作品。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-1",
@@ -143,27 +103,7 @@ const CARDS = [
      "text": "融合藍調與鄉村音樂，打破種族界線"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "社會流動",
-     "大眾出現",
-     "文化變成商品"
-    ],
-    "hi": 0,
-    "out": "起因是民主化與工業化。"
-   },
-   {
-    "list": [
-     "社會流動",
-     "大眾出現",
-     "文化變成商品"
-    ],
-    "hi": 2,
-    "out": "文化可以賣錢了。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-2",
@@ -197,29 +137,7 @@ const CARDS = [
      "why": "與兩伊戰爭無關。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "巴勒維親西方",
-     "伊朗革命",
-     "人質危機",
-     "兩伊戰爭"
-    ],
-    "hi": 1,
-    "out": "西化政策引起不滿。"
-   },
-   {
-    "list": [
-     "巴勒維親西方",
-     "伊朗革命",
-     "人質危機",
-     "兩伊戰爭"
-    ],
-    "hi": 3,
-    "out": "戰爭打了八年。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-2",
@@ -253,29 +171,7 @@ const CARDS = [
      "why": "蘇聯 1991 年已解體。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "美蘇兩極",
-     "美國獨強",
-     "多國崛起",
-     "多極世界"
-    ],
-    "hi": 1,
-    "out": "冷戰剛結束時。"
-   },
-   {
-    "list": [
-     "美蘇兩極",
-     "美國獨強",
-     "多國崛起",
-     "多極世界"
-    ],
-    "hi": 3,
-    "out": "俄烏戰爭後更明顯。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-2",
@@ -309,29 +205,7 @@ const CARDS = [
      "why": "很多跨國運作。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "交通通訊進步",
-     "冷戰結束",
-     "網路普及",
-     "全球化加速"
-    ],
-    "hi": 0,
-    "out": "先有技術基礎。"
-   },
-   {
-    "list": [
-     "交通通訊進步",
-     "冷戰結束",
-     "網路普及",
-     "全球化加速"
-    ],
-    "hi": 3,
-    "out": "1990 年代後特別明顯。"
-   }
-  ]
+  }
  },
  {
   "sec": "6-2",
@@ -365,27 +239,7 @@ const CARDS = [
      "text": "配合當地文化的本土化策略"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "英語更強勢",
-     "少數語言危機",
-     "用網路推廣母語"
-    ],
-    "hi": 1,
-    "out": "全球化帶來壓力。"
-   },
-   {
-    "list": [
-     "英語更強勢",
-     "少數語言危機",
-     "用網路推廣母語"
-    ],
-    "hi": 2,
-    "out": "同一個工具也能保存文化。"
-   }
-  ]
+  }
  }
 ];
 
@@ -419,27 +273,11 @@ function toCard(c) {
   return {
     figs: (FIGS[c.id] || []).map((x) => ({ src: "img/" + x[0] + ".jpg", cap: x[1] })),
     id: c.id, title: c.title, page: c.page, tags: ["src"], say: c.say, formula: c.formula,
-    trap: c.trap, quiz: c.q,
-    sol: { id: "s-" + c.id, aria: "逐步圖解：" + c.title }
+    trap: c.trap, quiz: c.q
   };
 }
 
-const SCRIPT = [
-  "var ORANGE='#e08a2c', GREEN='#3f8f4a', PURPLE='#7d5ba6', YELLOW='#d4a017';",
-  "function arrow(g,x1,y1,x2,y2,c,w){ var a=Math.atan2(y2-y1,x2-x1), h=6+(w||2)*2; if(Math.hypot(x2-x1,y2-y1)<2) return; L(g,x1,y1,x2-Math.cos(a)*h*0.6,y2-Math.sin(a)*h*0.6,c,w||2); g.save(); g.fillStyle=c; g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4)); g.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4)); g.closePath(); g.fill(); g.restore(); }",
-  "function V(g,G,x1,y1,x2,y2,c,w){ arrow(g,G.X(x1),G.Y(y1),G.X(x2),G.Y(y2),c,w); }",
-  "function rbox(g,G,x,y,w,h,fill,stroke,lab,fs,col){ box(g,G.X(x),G.Y(y+h),w*G.sx,h*G.sx,fill,stroke,1.5); if(lab) T(g,lab,G.X(x+w/2),G.Y(y+h/2),col||'#333',fs,'center','700'); }",
-  "function flow(g,c,title,list,hi){ var C=c.C, G=frame(full(c),0,20,0,12,18,true), fs=c.narrow?11:14, gap=10.2/list.length, h=gap-0.7;",
-  "  T(g,title,G.X(10),G.Y(11.4),C.ink,fs+1,'center','700');",
-  "  list.forEach(function(s,i){ var y=10.5-(i+1)*gap+0.5; rbox(g,G,2.5,y,15,h,hi===i?alpha(GREEN,0.35):alpha(C.blue,0.10),hi===i?GREEN:C.blue,s,fs,C.ink);",
-  "    if(i<list.length-1){ V(g,G,1.4,y+h/2,1.4,y+h/2-gap+0.2,C.muted,2); } }); }",
-  "var DATA=" + JSON.stringify(CARDS.map((c) => ({ id: c.id, steps: c.steps }))) + ";",
-  "DATA.forEach(function(d){",
-  "  widget('s-'+d.id,{state:{},steps:d.steps.length,rw:0.6,rn:0.85,",
-  "    draw:function(g,c,s){ var v=d.steps[s.step||0]; flow(g,c,'第 '+((s.step||0)+1)+' 步',v.list,v.hi); },",
-  "    out:steps(d.steps.map(function(v){ return v.out; }))});",
-  "});"
-].join("\n");
+const SCRIPT = "";
 
 const SPEC = {
  "lessonId": "HIS_H2_Ch6_PostColdWar",

@@ -53,7 +53,13 @@ ${ctl}
       </div>` : "";
   const opts = q.options.map((o) => '          <button type="button" data-c="' + o.c + '"' + (q.multi ? ' aria-pressed="false"' : "") +
     (o.why ? ' data-why="' + esc(o.why) + '"' : "") + ">" + o.text + "</button>").join("\n");
-  const solCtl = (c.sol.controls || []).map((x) => slider(c.sol.id, x)).join("");
+  const solCtl = ((c.sol && c.sol.controls) || []).map((x) => slider(c.sol.id, x)).join("");
+  const sol = c.sol ? `
+        <details class="sol"><summary>看圖解（先自己想想再打開）</summary>
+          <div class="viz" id="${c.sol.id}"><div class="cv"><canvas aria-label="${esc(c.sol.aria)}"></canvas></div>
+            <div class="ctl"><button class="play" type="button" data-step="-1">◀ 上一步</button><button class="play" type="button" data-step="1">下一步 ▶</button><span class="stepno" data-stepno></span>${solCtl}</div>
+            <p class="out" data-out></p></div>
+        </details>` : "";
   return `
     <!-- ${c.id} -->
     <article class="card" id="${c.id}" data-ahs-formula="${spec.unit}-${sec.id}-${c.id}" data-ahs-source="${esc(c.page || "")}">
@@ -68,12 +74,7 @@ ${c.space ? `        <div class="space"><b>空間感</b>${c.space}</div>\n` : ""
         <div class="choices" data-answer="${q.answer}"${q.multi ? " data-multi" : ""}>
 ${opts}
         </div>${q.multi ? '\n        <button class="check" type="button" data-check>檢查</button>' : ""}
-        <p class="fb" aria-live="polite"></p>
-        <details class="sol"><summary>看圖解（先自己想想再打開）</summary>
-          <div class="viz" id="${c.sol.id}"><div class="cv"><canvas aria-label="${esc(c.sol.aria)}"></canvas></div>
-            <div class="ctl"><button class="play" type="button" data-step="-1">◀ 上一步</button><button class="play" type="button" data-step="1">下一步 ▶</button><span class="stepno" data-stepno></span>${solCtl}</div>
-            <p class="out" data-out></p></div>
-        </details>
+        <p class="fb" aria-live="polite"></p>${sol}
       </div>
       <label class="done"><input type="checkbox" id="done-${c.id}" data-done="${c.id}">我會了</label>
     </article>`;
