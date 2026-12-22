@@ -2741,6 +2741,553 @@ AHS.IvyClozeData = {
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-21",
+      "label": "12/21",
+      "words": [
+        {
+          "en": "recorder",
+          "kk": "rɪˋkɔrdɚ",
+          "pos": "n.",
+          "zh": "錄音機，記錄器"
+        },
+        {
+          "en": "organize",
+          "kk": "ˋɔrgə͵naɪz",
+          "pos": "vt.",
+          "zh": "組織；籌辦；安排"
+        },
+        {
+          "en": "dislike",
+          "kk": "dɪsˋlaɪk",
+          "pos": "vt. / n.",
+          "zh": "vt. 討厭；n. 嫌惡"
+        },
+        {
+          "en": "smartphone",
+          "kk": "ˋsmɑrt͵fon",
+          "pos": "n.",
+          "zh": "智慧型手機",
+          "extra": true
+        },
+        {
+          "en": "reflect",
+          "kk": "rɪˋflɛkt",
+          "pos": "vt. / vi.",
+          "zh": "vt. 反射；反應，反映；vi. 思考，深思（與介詞 on 並用）",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "reflect on...",
+          "zh": "思考/反省……，深思/考慮⋯⋯",
+          "example": "I need to reflect on my choices before making a decision.",
+          "exampleZh": "我需要仔細思考自己的選擇然後再做決定。"
+        },
+        {
+          "en": "sort out... / sort... out",
+          "zh": "清理；整理/挑選出⋯⋯",
+          "example": "Wendy helped her mom sort out the garbage.",
+          "exampleZh": "溫蒂幫她媽媽清理垃圾。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-21-p1",
+          "title": "Grandpa's Old Recorder",
+          "text": "Leo's desk was a mess, and his mother asked him to {1} before dinner. Under a pile of papers, he found an old voice {2} that his grandfather had given him. He pressed the button and heard his grandfather telling a funny story. Leo had always {3} doing chores, but that evening he cleaned for two hours without a word of complaint. Later, he sat quietly and {4} the happy times he had spent with his grandfather.",
+          "sentences": [
+            {
+              "en": "Leo's desk was a mess, and his mother asked him to sort it out before dinner.",
+              "zh": "李歐的書桌一團亂，媽媽要他在晚餐前把它整理好。"
+            },
+            {
+              "en": "Under a pile of papers, he found an old voice recorder that his grandfather had given him.",
+              "zh": "在一疊紙下面，他找到一台爺爺送他的舊錄音機。"
+            },
+            {
+              "en": "He pressed the button and heard his grandfather telling a funny story.",
+              "zh": "他按下按鈕，聽到爺爺在講一個好笑的故事。"
+            },
+            {
+              "en": "Leo had always disliked doing chores, but that evening he cleaned for two hours without a word of complaint.",
+              "zh": "李歐一向討厭做家事，但那天晚上他打掃了兩個小時，一句怨言也沒有。"
+            },
+            {
+              "en": "Later, he sat quietly and reflected on the happy times he had spent with his grandfather.",
+              "zh": "後來，他靜靜地坐著，深思他和爺爺共度的快樂時光。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "sort out... / sort... out",
+              "options": [
+                "sort it out",
+                "sort out it",
+                "record it",
+                "organize on it"
+              ],
+              "answer": "sort it out",
+              "why": "it 指前面的 desk，「把書桌整理好」用 sort out；受詞是代名詞時要放中間：sort it out。sort out it 代名詞位置錯；record it 是錄下來，organize on it 多了 on，都不合。"
+            },
+            {
+              "no": 2,
+              "target": "recorder",
+              "options": [
+                "reflection",
+                "recorder",
+                "smartphone",
+                "dislike"
+              ],
+              "answer": "recorder",
+              "why": "voice recorder 是「錄音機」，下一句按下按鈕就聽到爺爺說故事，正是錄音機。reflection 倒影、dislike 嫌惡都不是機器；smartphone 不會說 voice smartphone。"
+            },
+            {
+              "no": 3,
+              "target": "dislike",
+              "options": [
+                "organized",
+                "reflected",
+                "disliked",
+                "recorded"
+              ],
+              "answer": "disliked",
+              "why": "後面 but...without a word of complaint 是轉折，表示他平常「討厭」做家事，had always 後接過去分詞 disliked。organized、reflected、recorded 接 doing chores 都說不通。"
+            },
+            {
+              "no": 4,
+              "target": "reflect on...",
+              "options": [
+                "reflected",
+                "reflected to",
+                "disliked",
+                "reflected on"
+              ],
+              "answer": "reflected on",
+              "why": "人靜靜坐著「深思」美好時光，要用 reflect on（vi. 與 on 並用）。只用 reflected 是「反射；反映」，人不能反射時光；reflected to 介詞錯；disliked 討厭不合「快樂時光」的語意。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-21-p2",
+          "title": "Planning the Class Trip",
+          "text": "Our class decided to {1} a trip to the science museum. Amy, our class leader, used her {2} to check the bus times and send messages to everyone. At the museum, we learned how a mirror {3} light and why the sky looks blue. Even Ben, who has a strong {4} of long bus rides, said the trip was worth it. On the way home, everyone talked about the exhibits they liked most. We all agreed that it was one of the best days of the school year.",
+          "sentences": [
+            {
+              "en": "Our class decided to organize a trip to the science museum.",
+              "zh": "我們班決定籌辦一趟去科學博物館的校外教學。"
+            },
+            {
+              "en": "Amy, our class leader, used her smartphone to check the bus times and send messages to everyone.",
+              "zh": "班長艾咪用她的智慧型手機查公車時刻，並傳訊息給每個人。"
+            },
+            {
+              "en": "At the museum, we learned how a mirror reflects light and why the sky looks blue.",
+              "zh": "在博物館裡，我們學到鏡子如何反射光線，以及天空為什麼看起來是藍色的。"
+            },
+            {
+              "en": "Even Ben, who has a strong dislike of long bus rides, said the trip was worth it.",
+              "zh": "就連對長途搭車非常嫌惡的班恩，也說這趟旅程很值得。"
+            },
+            {
+              "en": "On the way home, everyone talked about the exhibits they liked most.",
+              "zh": "回家的路上，大家都在聊自己最喜歡的展覽品。"
+            },
+            {
+              "en": "We all agreed that it was one of the best days of the school year.",
+              "zh": "我們都同意那是這學年最棒的日子之一。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "organize",
+              "options": [
+                "organize",
+                "dislike",
+                "reflect",
+                "sort"
+              ],
+              "answer": "organize",
+              "why": "decided to 後接原形動詞，「籌辦」一趟校外教學用 organize。dislike a trip 討厭旅行不合「決定」；reflect a trip 說不通；sort 單獨使用要接 out 才是整理。"
+            },
+            {
+              "no": 2,
+              "target": "smartphone",
+              "options": [
+                "recorder",
+                "smartphone",
+                "reflection",
+                "dislike"
+              ],
+              "answer": "smartphone",
+              "why": "能查公車時刻又能傳訊息的是 smartphone「智慧型手機」。recorder 只能錄音，reflection 倒影，dislike 是嫌惡，都做不到。"
+            },
+            {
+              "no": 3,
+              "target": "reflect",
+              "options": [
+                "reflects on",
+                "organizes",
+                "reflects",
+                "dislikes"
+              ],
+              "answer": "reflects",
+              "why": "鏡子「反射」光線，reflect 當 vt. 直接接受詞 light，主詞 a mirror 單數加 s。reflects on 是「思考」，鏡子不會思考；organizes、dislikes 主詞不能是鏡子。"
+            },
+            {
+              "no": 4,
+              "target": "dislike",
+              "options": [
+                "disliked",
+                "recorder",
+                "reflect",
+                "dislike"
+              ],
+              "answer": "dislike",
+              "why": "a strong ___ of 中間要名詞，dislike 當 n.「嫌惡」：對長途搭車很嫌惡。disliked 是動詞過去式，reflect 是動詞，recorder 錄音機語意不合。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22",
+      "label": "12/22",
+      "words": [
+        {
+          "en": "cheerful",
+          "kk": "ˋtʃɪrfəl",
+          "pos": "a.",
+          "zh": "開朗的，愉快的"
+        },
+        {
+          "en": "found",
+          "kk": "faʊnd",
+          "pos": "vt.",
+          "zh": "find 的動詞過去式、過去分詞；vt. 建立，創辦"
+        },
+        {
+          "en": "manner",
+          "kk": "ˋmænɚ",
+          "pos": "n.",
+          "zh": "方法；態度；禮貌（恆用複數）"
+        },
+        {
+          "en": "image",
+          "kk": "ˋɪmɪdʒ",
+          "pos": "n.",
+          "zh": "形象；意象；影像，圖像"
+        },
+        {
+          "en": "run",
+          "kk": "rʌn",
+          "pos": "vi. / vt. / n.",
+          "zh": "vi. (機器)運作；vt. 經營；vt. & n. 跑，奔跑"
+        },
+        {
+          "en": "attend",
+          "kk": "əˋtɛnd",
+          "pos": "vt. / vi.",
+          "zh": "vt. 上、就讀（學等）；vt. & vi. 參加，出席；vi. 照顧"
+        },
+        {
+          "en": "legacy",
+          "kk": "ˋlɛgəsi",
+          "pos": "n.",
+          "zh": "遺產；歷史遺產；遺留物",
+          "extra": true
+        },
+        {
+          "en": "privilege",
+          "kk": "ˋprɪvlɪdʒ",
+          "pos": "n. / vt.",
+          "zh": "n. 特權；榮幸；vt. 給予……特權",
+          "extra": true
+        },
+        {
+          "en": "generation",
+          "kk": "͵dʒɛnəˋreʃən",
+          "pos": "n.",
+          "zh": "世代",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "get / be tired of...",
+          "zh": "對……感到厭煩",
+          "example": "We are tired of hearing Ben's complaints.",
+          "exampleZh": "我們對聽班的抱怨感到厭煩了。",
+          "example2": "I'm tired of all the arguments.",
+          "example2Zh": "我厭倦了所有的爭論。"
+        },
+        {
+          "en": "pass on sth to sb",
+          "zh": "將某物傳給某人",
+          "example": "It is important to pass on traditions and cultural values to younger generations.",
+          "exampleZh": "將傳統和文化價值觀傳承給較年輕的世代是很重要的。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-22-p1",
+          "title": "Grandpa's Noodle Shop",
+          "text": "My grandfather {1} a small noodle shop in 1975, when he was only twenty-two. For almost fifty years, he has {2} the shop with my grandmother. The old noodle machine in the kitchen still {3} every morning, although it makes a lot of noise. Customers love my grandfather because he is always {4} and greets everyone with a smile. He also has good {5}; he never forgets to say thank you. Next year, he plans to {6} his secret recipe to my father. The shop is his {7}, and our family hopes it will last for many {8} to come.",
+          "sentences": [
+            {
+              "en": "My grandfather founded a small noodle shop in 1975, when he was only twenty-two.",
+              "zh": "我爺爺在 1975 年創辦了一家小麵店，那時他才二十二歲。"
+            },
+            {
+              "en": "For almost fifty years, he has run the shop with my grandmother.",
+              "zh": "將近五十年來，他和奶奶一起經營這家店。"
+            },
+            {
+              "en": "The old noodle machine in the kitchen still runs every morning, although it makes a lot of noise.",
+              "zh": "廚房裡那台老製麵機每天早上仍在運作，雖然它很吵。"
+            },
+            {
+              "en": "Customers love my grandfather because he is always cheerful and greets everyone with a smile.",
+              "zh": "客人很喜歡我爺爺，因為他總是很開朗，笑著和每個人打招呼。"
+            },
+            {
+              "en": "He also has good manners; he never forgets to say thank you.",
+              "zh": "他也很有禮貌，從不忘記說謝謝。"
+            },
+            {
+              "en": "Next year, he plans to pass on his secret recipe to my father.",
+              "zh": "明年，他打算把他的祕密食譜傳給我爸爸。"
+            },
+            {
+              "en": "The shop is his legacy, and our family hopes it will last for many generations to come.",
+              "zh": "這家店是他的遺產，我們家希望它能延續好幾個世代。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "found",
+              "options": [
+                "founded",
+                "attended",
+                "privileged",
+                "cheered"
+              ],
+              "answer": "founded",
+              "why": "in 1975、when he was only twenty-two 指他當年「創辦」麵店，found（建立，創辦）的過去式是 founded。attended 是參加或就讀，privileged 是給予特權，cheered 是歡呼，都不能接 a noodle shop。"
+            },
+            {
+              "no": 2,
+              "target": "run",
+              "options": [
+                "ran",
+                "run",
+                "running",
+                "runs"
+              ],
+              "answer": "run",
+              "why": "has＋過去分詞是現在完成式，run 的過去分詞還是 run，has run the shop 是「經營這家店」。ran 是過去式，running、runs 都不能接在 has 後面。"
+            },
+            {
+              "no": 3,
+              "target": "run",
+              "options": [
+                "attends",
+                "founds",
+                "runs",
+                "manners"
+              ],
+              "answer": "runs",
+              "why": "機器「運作」用 run（vi.），主詞 machine 單數用 runs。attends、founds 後面都要接受詞，而且機器不會參加或創辦；manners 是名詞。"
+            },
+            {
+              "no": 4,
+              "target": "cheerful",
+              "options": [
+                "cheerfully",
+                "legacy",
+                "generation",
+                "cheerful"
+              ],
+              "answer": "cheerful",
+              "why": "is always 後面要接形容詞，又 greets everyone with a smile，所以是 cheerful「開朗的，愉快的」。cheerfully 是副詞不能當補語；legacy、generation 是名詞，語意不合。"
+            },
+            {
+              "no": 5,
+              "target": "manner",
+              "options": [
+                "manners",
+                "manner",
+                "generation",
+                "legacy"
+              ],
+              "answer": "manners",
+              "why": "never forgets to say thank you 說的是「禮貌」，manner 當禮貌恆用複數 manners。單數 manner 是「方法；態度」；generation、legacy 說不通。"
+            },
+            {
+              "no": 6,
+              "target": "pass on sth to sb",
+              "options": [
+                "attend",
+                "pass on",
+                "found",
+                "run"
+              ],
+              "answer": "pass on",
+              "why": "把食譜「傳給」爸爸是 pass on sth to sb，句中已有 to my father。attend、found、run 都不能和 ...to my father 搭配表示傳承。"
+            },
+            {
+              "no": 7,
+              "target": "legacy",
+              "options": [
+                "manners",
+                "cheerful",
+                "legacy",
+                "generation"
+              ],
+              "answer": "legacy",
+              "why": "開了五十年、要傳給下一代的店是他的「遺產」legacy。manners 是禮貌，cheerful 是形容詞，generation 是世代，放進 The shop is his ___ 都說不通。"
+            },
+            {
+              "no": 8,
+              "target": "generation",
+              "options": [
+                "generation",
+                "legacies",
+                "images",
+                "generations"
+              ],
+              "answer": "generations",
+              "why": "for many ___ to come 是「好幾個世代」，many 後面要接複數 generations。generation 少了 s；legacies、images 和 last for 搭配說不通。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-22-p2",
+          "title": "A Visit to an Old School",
+          "text": "Last month, my class {1} a ceremony at the oldest school in our city. My grandmother {2} this school seventy years ago, so she came with us. She said it was a {3} to return and share her memories with young students. In the hall, we {4} an old photo of her class, and everyone laughed at the funny hairstyles. The school's {5} has changed a lot; it is now famous for its modern science lab. When a student fell and hurt her knee, a teacher quickly {6} her. My grandmother never got {7} telling us stories about her school days.",
+          "sentences": [
+            {
+              "en": "Last month, my class attended a ceremony at the oldest school in our city.",
+              "zh": "上個月，我們班參加了我們城市最古老學校的一場典禮。"
+            },
+            {
+              "en": "My grandmother attended this school seventy years ago, so she came with us.",
+              "zh": "我奶奶七十年前就讀這所學校，所以她跟我們一起去。"
+            },
+            {
+              "en": "She said it was a privilege to return and share her memories with young students.",
+              "zh": "她說能回來和年輕學生分享回憶是一種榮幸。"
+            },
+            {
+              "en": "In the hall, we found an old photo of her class, and everyone laughed at the funny hairstyles.",
+              "zh": "在大廳裡，我們找到一張她們班的老照片，大家看到好笑的髮型都笑了。"
+            },
+            {
+              "en": "The school's image has changed a lot; it is now famous for its modern science lab.",
+              "zh": "這所學校的形象改變很多，現在以現代化的科學實驗室聞名。"
+            },
+            {
+              "en": "When a student fell and hurt her knee, a teacher quickly attended to her.",
+              "zh": "有個學生跌倒弄傷膝蓋時，一位老師很快就去照顧她。"
+            },
+            {
+              "en": "My grandmother never got tired of telling us stories about her school days.",
+              "zh": "我奶奶從來不會厭倦跟我們講她學生時代的故事。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "attend",
+              "options": [
+                "attended",
+                "attended to",
+                "privileged",
+                "generated"
+              ],
+              "answer": "attended",
+              "why": "「參加」典禮用 attend（vt.），直接接 a ceremony，Last month 用過去式 attended。attended to 是「照顧」；privileged 給予特權、generated 產生，都不能接典禮。"
+            },
+            {
+              "no": 2,
+              "target": "attend",
+              "options": [
+                "attended to",
+                "attended",
+                "attending",
+                "attends"
+              ],
+              "answer": "attended",
+              "why": "seventy years ago 在這所學校「就讀」，attend（vt.）直接接 this school，用過去式 attended。attended to 是照顧；attending 不能當主要動詞；attends 時態錯。"
+            },
+            {
+              "no": 3,
+              "target": "privilege",
+              "options": [
+                "legacy",
+                "manner",
+                "privilege",
+                "generation"
+              ],
+              "answer": "privilege",
+              "why": "it was a ___ to return... 是「能回來是一種榮幸」，privilege 當 n.「榮幸」。legacy 遺產、manner 方法、generation 世代，放進 it was a ___ to... 都說不通。"
+            },
+            {
+              "no": 4,
+              "target": "found",
+              "options": [
+                "attended",
+                "legacy",
+                "cheerful",
+                "found"
+              ],
+              "answer": "found",
+              "why": "在大廳「找到」一張老照片，find 的過去式是 found。attended 參加不能接照片；legacy 是名詞，cheerful 是形容詞，都不能當動詞。"
+            },
+            {
+              "no": 5,
+              "target": "image",
+              "options": [
+                "image",
+                "manners",
+                "cheerful",
+                "attend"
+              ],
+              "answer": "image",
+              "why": "後半句說它現在以科學實驗室聞名，表示學校的「形象」改變了，用 image。manners 是禮貌，學校沒有禮貌；cheerful 是形容詞、attend 是動詞，不能接在 The school's 後面。"
+            },
+            {
+              "no": 6,
+              "target": "attend",
+              "options": [
+                "founded",
+                "attended to",
+                "privileged",
+                "passed on"
+              ],
+              "answer": "attended to",
+              "why": "學生受傷，老師很快去「照顧」她，attend 當 vi.「照顧」要和 to 連用：attended to her。founded 創辦、privileged 給予特權、passed on 傳給，都不合受傷的情境。"
+            },
+            {
+              "no": 7,
+              "target": "get / be tired of...",
+              "options": [
+                "tired to",
+                "tiring of",
+                "tired of",
+                "tire of"
+              ],
+              "answer": "tired of",
+              "why": "get tired of＋V-ing「對……感到厭煩」，後面 telling 是 V-ing，所以用 tired of。tired to 介詞錯；got 後面不能接 tiring of 或原形 tire of。"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
