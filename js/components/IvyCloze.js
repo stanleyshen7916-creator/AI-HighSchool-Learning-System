@@ -49,14 +49,14 @@ AHS.IvyCloze = (function () {
     var main = day.words.filter(function (w) { return !w.extra; });
     var extra = day.words.filter(function (w) { return w.extra; });
     return el("details", { class: "ic-vocab card" }, [
-      el("summary", { text: day.label + " 單字與片語（" + day.words.length + " 個單字、" + day.phrases.length + " 個片語）" }),
+      el("summary", { text: day.label + " 單字與片語（" + day.words.length + " 個單字" + (day.phrases.length ? "、" + day.phrases.length + " 個片語" : "") + "）" }),
       el("div", { class: "ic-vocab__body" }, [
         el("h3", { class: "ic-h3", text: "Words in Use" }),
         el("ul", { class: "ic-words" }, main.map(wordItem)),
         extra.length ? el("h3", { class: "ic-h3", text: "Extra Words" }) : null,
         extra.length ? el("ul", { class: "ic-words" }, extra.map(wordItem)) : null,
-        el("h3", { class: "ic-h3", text: "Practical Phrases" }),
-        el("ul", { class: "ic-words" }, day.phrases.map(phraseItem))
+        day.phrases.length ? el("h3", { class: "ic-h3", text: "Practical Phrases" }) : null,
+        day.phrases.length ? el("ul", { class: "ic-words" }, day.phrases.map(phraseItem)) : null
       ])
     ]);
   }
@@ -205,6 +205,15 @@ AHS.IvyCloze = (function () {
     ].concat(day.passages.map(passageCard)));
   }
 
+  /* 題庫可能先放好未來日期：取 id <= 今天（本地時間）的最後一天；全在未來則取第一天 */
+  function todayIndex(days) {
+    var now = new Date();
+    var today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    var index = 0;
+    days.forEach(function (day, i) { if (day.id <= today) { index = i; } });
+    return index;
+  }
+
   function create() {
     var d = data();
     var root = el("section", { class: "ic", "aria-label": "常春藤克漏字" });
@@ -242,7 +251,7 @@ AHS.IvyCloze = (function () {
     if (d.days.length > 1) { addTab("全部", "all"); }
 
     AHS.UI.mount(root, el("div", { class: "ic-list" }, [head, tabs, panel]));
-    show(d.days.length - 1); /* 預設顯示最新一天 */
+    show(todayIndex(d.days)); /* 預設顯示今天（或之前最近一天） */
     return root;
   }
 
