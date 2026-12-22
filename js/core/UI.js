@@ -34,3 +34,10 @@ AHS.UI = (function () {
 
   return { el: el, mount: mount };
 })();
+
+/* 2026-12-22：線上版（https）註冊檔案快取 sw.js；file://、本機 http 與測試環境不啟用 */
+(function () {
+  "use strict";
+  if (window.location.protocol !== "https:" || !window.navigator || !window.navigator.serviceWorker) { return; }
+  window.navigator.serviceWorker.register("sw.js").catch(function () {});
+})();
