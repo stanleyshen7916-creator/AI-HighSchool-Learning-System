@@ -4330,8 +4330,8 @@ AHS.IvyClozeData = {
         {
           "en": "put off + N/V-ing",
           "zh": "暫緩……",
-          "example": "Don't put off doing your homework until Sunday night.",
-          "exampleZh": "不要把寫功課暫緩到星期天晚上。"
+          "example": "The manager is busy, so he put today's meeting off.",
+          "exampleZh": "經理很忙，所以他延後了今天的會議。"
         },
         {
           "en": "feel like + S + V",
