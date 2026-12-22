@@ -10,12 +10,13 @@ window.AHS = window.AHS || {};
     var shell = AHS.AppShell.create(AHS.AppConfig, { active: "ivycloze", onNavigate: function () {} });
     if (!shell) { return; } /* not logged in — AppShell already redirected to login.html */
     AHS.UI.mount(app, shell.root);
+    shell.main.appendChild(AHS.WordQuest.create()); /* 單字闖關（2026-12-22） */
     shell.main.appendChild(AHS.IvyCloze.create());
   }
 
   function coreReady() {
     return !!(window.AHS && AHS.UI && typeof AHS.UI.el === "function" &&
-              AHS.AppShell && typeof AHS.AppShell.create === "function" && AHS.IvyCloze);
+              AHS.AppShell && typeof AHS.AppShell.create === "function" && AHS.IvyCloze && AHS.WordQuest);
   }
 
   function guardedInit() {

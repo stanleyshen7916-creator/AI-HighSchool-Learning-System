@@ -79,3 +79,32 @@
 .ic-trans__title { margin: 0 0 var(--space-3); font-size: 15px; color: var(--text); }
 .ic-trans__en { margin: 0; font-size: 15px; line-height: 1.7; color: var(--text); }
 .ic-trans__zh { margin: 2px 0 var(--space-3); font-size: 14px; line-height: 1.7; color: var(--text-muted); }
+
+/* 單字闖關（2026-12-22） */
+.wq { max-width: 920px; }
+.wq-summary { cursor: pointer; font-weight: 800; font-size: 17px; color: var(--brand-ink); }
+.wq-stage { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+.wq-hint, .wq-status { margin: 0; font-size: 14px; color: var(--text-muted); }
+.wq-status { font-weight: 700; }
+.wq-prompt { margin: 0; font-size: 26px; font-weight: 800; color: var(--text); text-align: center; overflow-wrap: anywhere; }
+.wq-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.wq-level, .wq-opt, .wq-btn {
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); font-family: inherit;
+  background: var(--card); color: var(--text); cursor: pointer;
+}
+.wq-level { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; font-size: 14px; font-weight: 700; }
+.wq-level__stars { color: var(--gold); letter-spacing: 2px; }
+.wq-level:hover, .wq-opt:hover:not(:disabled), .wq-btn:hover { border-color: var(--brand); }
+.wq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.wq-opt { min-height: 48px; padding: 10px 14px; font-size: 16px; overflow-wrap: anywhere; }
+.wq-opt.is-answer { border-color: var(--ok); background: #e7f6ec; color: #18794e; font-weight: 700; }
+.wq-opt.is-wrong { border-color: #d93f3f; background: #fdeaea; color: #a32424; }
+.wq-opt:disabled { cursor: default; }
+.wq-feedback { margin: 0; min-height: 24px; font-size: 15px; font-weight: 700; }
+.wq-feedback.is-ok { color: #18794e; }
+.wq-feedback.is-bad { color: #a32424; }
+.wq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wq-btn { padding: 10px 18px; font-size: 14px; font-weight: 700; }
+.wq-btn--primary { border-color: var(--brand); background: var(--brand); color: #ffffff; }
+.wq-btn[hidden] { display: none; }
+.wq-missed { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.8; }
