@@ -43,6 +43,8 @@ const LESSON = AHS.VisualLessonData[0];
 
 console.log("VisualLesson Regression — 圖解教材（互動）");
 
+/* PO 2026-12-22：歷史第 5、6 章移除方塊步驟圖，只保留課本圖與 GPT 圖解。 */
+const NO_STEP_DIAGRAMS = ["HIS_H2_Ch5_ColdWar", "HIS_H2_Ch6_PostColdWar"];
 console.log("\n[1] 資料與教材頁");
 {
   check("至少一份圖解教材", AHS.VisualLessonData.length >= 1);
@@ -66,7 +68,7 @@ console.log("\n[1] 資料與教材頁");
     check(l.lessonId + "：沒有禁用的瀏覽器 API", !/\blocalStorage\b|\bindexedDB\b|\bfetch\s*\(|XMLHttpRequest|^\s*(import|export)\s/m.test(js));
     check(l.lessonId + "：支援 embed／card 模式並回報高度", /is-embed/.test(html) && /is-card/.test(html) && /ahs-visual-lesson:height/.test(html));
     check(l.lessonId + "：每張卡片都有可作答的小試身手與逐步圖解",
-      l.cards.every((c) => new RegExp('data-q="' + c.id + '"').test(html) && html.indexOf('id="s-' + c.id + '"') !== -1));
+      l.cards.every((c) => new RegExp('data-q="' + c.id + '"').test(html) && (NO_STEP_DIAGRAMS.indexOf(l.lessonId) !== -1 || html.indexOf('id="s-' + c.id + '"') !== -1)));
   });
 }
 

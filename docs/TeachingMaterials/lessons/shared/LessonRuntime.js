@@ -152,7 +152,7 @@ document.querySelectorAll('.qc').forEach(function(q){
     var ok = picked.length===ans.length && picked.every(function(p){ return ans.indexOf(p)>=0; }), why='';
     box.querySelectorAll('button[data-c]').forEach(function(b){ var c=b.getAttribute('data-c'); b.classList.toggle('right', ok && ans.indexOf(c)>=0); b.classList.toggle('wrong', picked.indexOf(c)>=0 && ans.indexOf(c)<0); if(picked.indexOf(c)>=0 && ans.indexOf(c)<0 && b.getAttribute('data-why')) why=b.getAttribute('data-why'); });
     if(!ok && !why && multi) why = picked.length<ans.length ? '還少選了，答案不只一個喔。' : '再檢查一下有沒有多選。';
-    fb.innerHTML = ok ? '<b class="ok">答對了！</b>打開下面的圖解，看看老師是怎麼想的。' : '<b class="no">再想一下。</b>'+why;
+    fb.innerHTML = ok ? '<b class="ok">答對了！</b>'+(sol?'打開下面的圖解，看看老師是怎麼想的。':'') : '<b class="no">再想一下。</b>'+why;
     if(ok && sol && !sol.open) sol.open = true;
     VL.answers = VL.answers || {}; VL.answers[q.getAttribute('data-q')] = {picked:picked, correct:ok};
   }

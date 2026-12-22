@@ -1,5 +1,5 @@
 /* lessons/src/HIS_H2_Ch5_ColdWar.js — 長榮版歷史第5章（p.136～153），tm_134。
-   說明為改寫；圖為流程示意。逐步圖解由資料表產生（steps）。 */
+   說明為改寫。 */
 "use strict";
 
 const CARDS = [
@@ -35,27 +35,7 @@ const CARDS = [
      "why": "那是 1991 年蘇聯解體後。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "蘇聯切斷水陸交通",
-     "西方用飛機運補",
-     "西德、東德分別建國"
-    ],
-    "hi": 0,
-    "out": "1948 年西柏林被封鎖。"
-   },
-   {
-    "list": [
-     "蘇聯切斷水陸交通",
-     "西方用飛機運補",
-     "西德、東德分別建國"
-    ],
-    "hi": 2,
-    "out": "1949 年兩個德國出現，對立定型。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-1",
@@ -89,29 +69,7 @@ const CARDS = [
      "why": "那是十九世紀的美洲政策。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "1961 起派兵",
-     "1968 兵力最多",
-     "1973 簽約撤出",
-     "1975 越南統一"
-    ],
-    "hi": 1,
-    "out": "兵力最多是 1968 年。"
-   },
-   {
-    "list": [
-     "1961 起派兵",
-     "1968 兵力最多",
-     "1973 簽約撤出",
-     "1975 越南統一"
-    ],
-    "hi": 3,
-    "out": "撤軍兩年後戰爭才真正結束。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-1",
@@ -145,29 +103,7 @@ const CARDS = [
      "text": "逐漸趨向和解"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "部署飛彈",
-     "封鎖古巴",
-     "雙方談判",
-     "進入低盪"
-    ],
-    "hi": 1,
-    "out": "對峙最緊張的時刻。"
-   },
-   {
-    "list": [
-     "部署飛彈",
-     "封鎖古巴",
-     "雙方談判",
-     "進入低盪"
-    ],
-    "hi": 3,
-    "out": "之後有戰略武器限制談判。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-1",
@@ -201,27 +137,7 @@ const CARDS = [
      "why": "歐元是 1999 年。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "聯合國分治決議",
-     "以色列建國",
-     "難民問題"
-    ],
-    "hi": 0,
-    "out": "一切從分治開始。"
-   },
-   {
-    "list": [
-     "聯合國分治決議",
-     "以色列建國",
-     "難民問題"
-    ],
-    "hi": 2,
-    "out": "難民問題延續到今天。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-2",
@@ -255,29 +171,7 @@ const CARDS = [
      "why": "那是冷戰高峰。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "經濟困難",
-     "戈巴契夫改革",
-     "東歐劇變",
-     "蘇聯解體"
-    ],
-    "hi": 0,
-    "out": "起點是民生經濟問題。"
-   },
-   {
-    "list": [
-     "經濟困難",
-     "戈巴契夫改革",
-     "東歐劇變",
-     "蘇聯解體"
-    ],
-    "hi": 3,
-    "out": "1991 年解體，另組獨立國協。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-2",
@@ -311,29 +205,7 @@ const CARDS = [
      "why": "1958 年，晚於煤鋼。"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "煤鋼共同體",
-     "經濟共同體",
-     "歐洲共同體",
-     "歐洲聯盟"
-    ],
-    "hi": 0,
-    "out": "從戰爭需要的原料開始管起。"
-   },
-   {
-    "list": [
-     "煤鋼共同體",
-     "經濟共同體",
-     "歐洲共同體",
-     "歐洲聯盟"
-    ],
-    "hi": 3,
-    "out": "馬斯垂克條約生效後成立歐盟。"
-   }
-  ]
+  }
  },
  {
   "sec": "5-2",
@@ -367,27 +239,7 @@ const CARDS = [
      "text": "民權法案"
     }
    ]
-  },
-  "steps": [
-   {
-    "list": [
-     "基本人權",
-     "參政權",
-     "工作、休閒、教育權"
-    ],
-    "hi": 0,
-    "out": "先爭活得下去、有自由。"
-   },
-   {
-    "list": [
-     "基本人權",
-     "參政權",
-     "工作、休閒、教育權"
-    ],
-    "hi": 2,
-    "out": "範圍越來越大。"
-   }
-  ]
+  }
  }
 ];
 
@@ -426,27 +278,11 @@ function toCard(c) {
   return {
     figs: (FIGS[c.id] || []).map((x) => ({ src: "img/" + x[0] + ".jpg", cap: x[1] })),
     id: c.id, title: c.title, page: c.page, tags: ["src"], say: c.say, formula: c.formula,
-    trap: c.trap, quiz: c.q,
-    sol: { id: "s-" + c.id, aria: "逐步圖解：" + c.title }
+    trap: c.trap, quiz: c.q
   };
 }
 
-const SCRIPT = [
-  "var ORANGE='#e08a2c', GREEN='#3f8f4a', PURPLE='#7d5ba6', YELLOW='#d4a017';",
-  "function arrow(g,x1,y1,x2,y2,c,w){ var a=Math.atan2(y2-y1,x2-x1), h=6+(w||2)*2; if(Math.hypot(x2-x1,y2-y1)<2) return; L(g,x1,y1,x2-Math.cos(a)*h*0.6,y2-Math.sin(a)*h*0.6,c,w||2); g.save(); g.fillStyle=c; g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-h*Math.cos(a-0.4),y2-h*Math.sin(a-0.4)); g.lineTo(x2-h*Math.cos(a+0.4),y2-h*Math.sin(a+0.4)); g.closePath(); g.fill(); g.restore(); }",
-  "function V(g,G,x1,y1,x2,y2,c,w){ arrow(g,G.X(x1),G.Y(y1),G.X(x2),G.Y(y2),c,w); }",
-  "function rbox(g,G,x,y,w,h,fill,stroke,lab,fs,col){ box(g,G.X(x),G.Y(y+h),w*G.sx,h*G.sx,fill,stroke,1.5); if(lab) T(g,lab,G.X(x+w/2),G.Y(y+h/2),col||'#333',fs,'center','700'); }",
-  "function flow(g,c,title,list,hi){ var C=c.C, G=frame(full(c),0,20,0,12,18,true), fs=c.narrow?11:14, gap=10.2/list.length, h=gap-0.7;",
-  "  T(g,title,G.X(10),G.Y(11.4),C.ink,fs+1,'center','700');",
-  "  list.forEach(function(s,i){ var y=10.5-(i+1)*gap+0.5; rbox(g,G,2.5,y,15,h,hi===i?alpha(GREEN,0.35):alpha(C.blue,0.10),hi===i?GREEN:C.blue,s,fs,C.ink);",
-  "    if(i<list.length-1){ V(g,G,1.4,y+h/2,1.4,y+h/2-gap+0.2,C.muted,2); } }); }",
-  "var DATA=" + JSON.stringify(CARDS.map((c) => ({ id: c.id, steps: c.steps }))) + ";",
-  "DATA.forEach(function(d){",
-  "  widget('s-'+d.id,{state:{},steps:d.steps.length,rw:0.6,rn:0.85,",
-  "    draw:function(g,c,s){ var v=d.steps[s.step||0]; flow(g,c,'第 '+((s.step||0)+1)+' 步',v.list,v.hi); },",
-  "    out:steps(d.steps.map(function(v){ return v.out; }))});",
-  "});"
-].join("\n");
+const SCRIPT = "";
 
 const SPEC = {
  "lessonId": "HIS_H2_Ch5_ColdWar",
