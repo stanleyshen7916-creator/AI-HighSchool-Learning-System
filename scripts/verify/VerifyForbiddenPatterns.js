@@ -23,7 +23,9 @@ const AUTHORIZED_EXCEPTIONS = {
   /* 2026-09-29 教材上傳併入學習平台: the one browser-side connection point
      to the Admin's local 教材上傳引擎 (ai-engine/council). Only
      js/components/CouncilUpload.js uses it, only on upload.html. */
-  "js/core/CouncilEngineClient.js": [/\bfetch\s*\(/]
+  "js/core/CouncilEngineClient.js": [/\bfetch\s*\(/],
+  /* 2026-12-22 (Stanley)：網站檔案快取 service worker，只能用 fetch。 */
+  "sw.js": [/\bfetch\s*\(/]
 };
 let bad = 0;
 function walk(dir, exts, rules) {
@@ -31,6 +33,10 @@ function walk(dir, exts, rules) {
     const p = path.join(dir, f.name);
     if (f.isDirectory()) { walk(p, exts, rules); continue; }
     if (!exts.some(e => f.name.endsWith(e))) continue;
+    check(p, rules);
+  }
+}
+function check(p, rules) {
     let src = fs.readFileSync(p, "utf8");
     /* strip comments — the project's own file headers legitimately
        DOCUMENT the forbidden APIs; only real code counts. */
@@ -49,9 +55,9 @@ function walk(dir, exts, rules) {
       }
       bad++; console.log("FORBIDDEN", r, "in", rel);
     }
-  }
 }
 walk(path.join(ROOT, "js"), [".js"], JS_BAD);
+check(path.join(ROOT, "sw.js"), JS_BAD);
 walk(path.join(ROOT, "css"), [".css"], CSS_BAD);
 console.log(bad === 0 ? "VerifyForbiddenPatterns: PASS" : "VerifyForbiddenPatterns: FAIL " + bad);
 process.exit(bad === 0 ? 0 : 1);
