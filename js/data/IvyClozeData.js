@@ -3288,6 +3288,2218 @@ AHS.IvyClozeData = {
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-23",
+      "label": "12/23",
+      "words": [
+        {
+          "en": "program",
+          "kk": "ˋprogræm",
+          "pos": "vt. / n.",
+          "zh": "vt. 為（電腦）設計程式〔美〕；n. 節目；（電腦）程式"
+        },
+        {
+          "en": "practical",
+          "kk": "ˋpræktɪkl",
+          "pos": "a.",
+          "zh": "實際的，實用的，有效的"
+        },
+        {
+          "en": "joyful",
+          "kk": "ˋdʒɔɪfəl",
+          "pos": "a.",
+          "zh": "喜悅的；歡樂的"
+        },
+        {
+          "en": "figure",
+          "kk": "ˋfɪgjɚ",
+          "pos": "vt. / n.",
+          "zh": "vt. 覺得，認為；n. 數字；身材；人物；圖形"
+        },
+        {
+          "en": "communicate",
+          "kk": "kəˋmjunə͵ket",
+          "pos": "vt. / vi.",
+          "zh": "vt. 傳達（意見、感受等）；vi. 溝通，交流"
+        },
+        {
+          "en": "interact",
+          "kk": "͵ɪntəˋrækt",
+          "pos": "vi.",
+          "zh": "互動（與介詞 with 並用）；交互作用"
+        },
+        {
+          "en": "mall",
+          "kk": "mɔl",
+          "pos": "n.",
+          "zh": "大型購物中心"
+        },
+        {
+          "en": "unforgettable",
+          "kk": "͵ʌnfɚˋgɛtəbl",
+          "pos": "a.",
+          "zh": "難忘的",
+          "extra": true
+        },
+        {
+          "en": "makeup",
+          "kk": "ˋmek͵ʌp",
+          "pos": "n.",
+          "zh": "化妝（不可數）；彩妝",
+          "extra": true
+        },
+        {
+          "en": "diploma",
+          "kk": "dɪˋplomə",
+          "pos": "n.",
+          "zh": "（有學位的）文憑",
+          "extra": true
+        },
+        {
+          "en": "reward",
+          "kk": "rɪˋwɔrd",
+          "pos": "n. / vt.",
+          "zh": "n. 報答，報償，回報；報酬；vt. 報答，獎賞",
+          "extra": true
+        },
+        {
+          "en": "a graduation ceremony",
+          "kk": "ə ͵grædʒʊˋeʃən ˋsɛrə͵monɪ",
+          "pos": "n.",
+          "zh": "畢業典禮",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "interact with",
+          "zh": "與……互動/交流",
+          "example": "Tom interacts well with other kids at school.",
+          "exampleZh": "湯姆在學校和其他的小朋友互動良好。"
+        },
+        {
+          "en": "make a living",
+          "zh": "維生（＝ earn a living）",
+          "example": "My uncle makes a living as a taxi driver.",
+          "exampleZh": "我叔叔以開計程車賺錢謀生。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-23-p1",
+          "title": "Graduation Day",
+          "text": "Last Saturday, my sister's university held {1} in the sports hall. She got up early to put on her {2}, but she used only a little lipstick and some powder. When her name was called, she walked onto the stage to receive her {3}. Our whole family cheered, and the {4} music made everyone smile. She said the diploma was a {5} for four years of hard work. None of us will ever forget that day; it was truly {6}.",
+          "sentences": [
+            {
+              "en": "Last Saturday, my sister's university held a graduation ceremony in the sports hall.",
+              "zh": "上週六，我姊姊的大學在體育館舉行了畢業典禮。"
+            },
+            {
+              "en": "She got up early to put on her makeup, but she used only a little lipstick and some powder.",
+              "zh": "她一早起床化妝，不過只擦了一點口紅和蜜粉。"
+            },
+            {
+              "en": "When her name was called, she walked onto the stage to receive her diploma.",
+              "zh": "叫到她的名字時，她走上台領取她的文憑。"
+            },
+            {
+              "en": "Our whole family cheered, and the joyful music made everyone smile.",
+              "zh": "我們全家都在歡呼，歡樂的音樂讓每個人都露出笑容。"
+            },
+            {
+              "en": "She said the diploma was a reward for four years of hard work.",
+              "zh": "她說這張文憑是她四年努力的回報。"
+            },
+            {
+              "en": "None of us will ever forget that day; it was truly unforgettable.",
+              "zh": "那一天我們誰都忘不了，真的很難忘。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "a graduation ceremony",
+              "options": [
+                "a graduation ceremony",
+                "a graduate ceremonial",
+                "a graduated ceremony",
+                "a graduation celebrate"
+              ],
+              "answer": "a graduation ceremony",
+              "why": "大學在體育館「舉行畢業典禮」是 held a graduation ceremony。ceremonial 是形容詞，graduated 不能修飾 ceremony，celebrate 是動詞，都不是正確的名詞片語。"
+            },
+            {
+              "no": 2,
+              "target": "makeup",
+              "options": [
+                "makeups",
+                "makeup",
+                "diploma",
+                "reward"
+              ],
+              "answer": "makeup",
+              "why": "後面說只擦了口紅和蜜粉，所以是「化妝」put on her makeup；makeup 不可數，不加 s。diploma 文憑、reward 回報都不能 put on 再擦口紅。"
+            },
+            {
+              "no": 3,
+              "target": "diploma",
+              "options": [
+                "makeup",
+                "mall",
+                "diploma",
+                "joyful"
+              ],
+              "answer": "diploma",
+              "why": "畢業典禮上台領的是「文憑」diploma。makeup 化妝、mall 購物中心不能上台領取；joyful 是形容詞，不能接在 her 後面當名詞。"
+            },
+            {
+              "no": 4,
+              "target": "joyful",
+              "options": [
+                "joyfully",
+                "practical",
+                "makeup",
+                "joyful"
+              ],
+              "answer": "joyful",
+              "why": "the ___ music 中間要形容詞，又讓大家笑了，所以是 joyful「歡樂的」。joyfully 是副詞；practical 實用的不能形容音樂讓人開心；makeup 是名詞。"
+            },
+            {
+              "no": 5,
+              "target": "reward",
+              "options": [
+                "reward",
+                "rewarded",
+                "makeup",
+                "mall"
+              ],
+              "answer": "reward",
+              "why": "a ___ for four years of hard work 是「四年努力的回報」，用名詞 reward。rewarded 是動詞過去式，不能接在 a 後面；makeup、mall 語意不合。"
+            },
+            {
+              "no": 6,
+              "target": "unforgettable",
+              "options": [
+                "unforgettably",
+                "unforgettable",
+                "forgettable",
+                "practical"
+              ],
+              "answer": "unforgettable",
+              "why": "前半句說沒有人會忘記那天，所以是 unforgettable「難忘的」。forgettable 意思相反；unforgettably 是副詞，不能放在 was truly 後面當補語；practical 實用的不合。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-p2",
+          "title": "Tom's Robot",
+          "text": "Tom's favorite TV {1} is a show about young inventors. Inspired by it, he learned to {2} a small robot that can sweep the floor. At first, he {3} it would be easy, but it took him weeks to fix all the problems. Now his robot can also {4} people: it says hello when someone walks by. Tom also uses a small screen on it to {5} simple messages, such as \"Please move your feet.\" Last month, he showed the robot at a shopping {6}, and many people stopped to watch. The robot is not only fun but also {7}, because it really cleans the floor.",
+          "sentences": [
+            {
+              "en": "Tom's favorite TV program is a show about young inventors.",
+              "zh": "湯姆最喜歡的電視節目是一個介紹年輕發明家的節目。"
+            },
+            {
+              "en": "Inspired by it, he learned to program a small robot that can sweep the floor.",
+              "zh": "受到這個節目的啟發，他學會為一台會掃地的小機器人設計程式。"
+            },
+            {
+              "en": "At first, he figured it would be easy, but it took him weeks to fix all the problems.",
+              "zh": "一開始，他覺得這會很容易，但他花了好幾個星期才解決所有的問題。"
+            },
+            {
+              "en": "Now his robot can also interact with people: it says hello when someone walks by.",
+              "zh": "現在他的機器人也能和人互動：有人經過時，它會打招呼。"
+            },
+            {
+              "en": "Tom also uses a small screen on it to communicate simple messages, such as \"Please move your feet.\"",
+              "zh": "湯姆也用機器人身上的小螢幕傳達簡單的訊息，例如「請把腳移開」。"
+            },
+            {
+              "en": "Last month, he showed the robot at a shopping mall, and many people stopped to watch.",
+              "zh": "上個月，他在一家購物中心展示這台機器人，許多人停下來觀看。"
+            },
+            {
+              "en": "The robot is not only fun but also practical, because it really cleans the floor.",
+              "zh": "這台機器人不但好玩，而且很實用，因為它真的會把地板掃乾淨。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "program",
+              "options": [
+                "programmer",
+                "mall",
+                "program",
+                "diploma"
+              ],
+              "answer": "program",
+              "why": "TV program 是電視「節目」，後面 is a show 也說明是節目。programmer 是程式設計師，mall、diploma 都不能接在 TV 後面。"
+            },
+            {
+              "no": 2,
+              "target": "program",
+              "options": [
+                "programs",
+                "programmer",
+                "programming",
+                "program"
+              ],
+              "answer": "program",
+              "why": "learned to 後接原形動詞，program 當 vt.「為（電腦）設計程式」：替機器人寫程式。programs、programming 不是原形，programmer 是名詞。"
+            },
+            {
+              "no": 3,
+              "target": "figure",
+              "options": [
+                "figured",
+                "figures",
+                "rewarded",
+                "interacted"
+              ],
+              "answer": "figured",
+              "why": "he ___ it would be easy 是「他覺得會很容易」，figure 當 vt.「覺得，認為」，過去的事用 figured。figures 時態錯；rewarded 獎賞、interacted 互動都不能接 it would be easy。"
+            },
+            {
+              "no": 4,
+              "target": "interact with",
+              "options": [
+                "interact",
+                "interact with",
+                "interacts with",
+                "communicate"
+              ],
+              "answer": "interact with",
+              "why": "機器人「和人互動」是 interact with people，can 後接原形。interact 少了 with；interacts with 不能接在 can 後面；communicate 要說 communicate with，少了 with 也不對。"
+            },
+            {
+              "no": 5,
+              "target": "communicate",
+              "options": [
+                "interact",
+                "communication",
+                "communicate",
+                "figure"
+              ],
+              "answer": "communicate",
+              "why": "用螢幕「傳達」簡單訊息，communicate 當 vt. 直接接 messages。interact 不能直接接受詞；communication 是名詞；figure 不能接 messages。"
+            },
+            {
+              "no": 6,
+              "target": "mall",
+              "options": [
+                "figure",
+                "diploma",
+                "makeup",
+                "mall"
+              ],
+              "answer": "mall",
+              "why": "a shopping mall 是「購物中心」，很多人停下來看也合理。figure、diploma、makeup 都不能和 shopping 組成地點。"
+            },
+            {
+              "no": 7,
+              "target": "practical",
+              "options": [
+                "practical",
+                "practically",
+                "diploma",
+                "communicate"
+              ],
+              "answer": "practical",
+              "why": "not only fun but also ___ 要形容詞，後面 because it really cleans the floor 表示「實用」practical。practically 是副詞；diploma 是名詞、communicate 是動詞。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-23-p3",
+          "title": "A Friendly Taxi Driver",
+          "text": "Mr. Lin has {1} as a taxi driver for twenty years. He enjoys talking with passengers, and he can {2} in English, Japanese, and Taiwanese. Last year, the {3} showed that tourists took more than 3,000 rides in his taxi. To thank him for his kindness, the city {4} him with a special prize. Mr. Lin says the best part of his job is meeting people from all over the world. He hopes to keep driving for many more years.",
+          "sentences": [
+            {
+              "en": "Mr. Lin has made a living as a taxi driver for twenty years.",
+              "zh": "林先生開計程車維生已經二十年了。"
+            },
+            {
+              "en": "He enjoys talking with passengers, and he can communicate in English, Japanese, and Taiwanese.",
+              "zh": "他喜歡和乘客聊天，而且會用英語、日語和台語溝通。"
+            },
+            {
+              "en": "Last year, the figures showed that tourists took more than 3,000 rides in his taxi.",
+              "zh": "去年的數字顯示，觀光客搭他的計程車超過三千趟。"
+            },
+            {
+              "en": "To thank him for his kindness, the city rewarded him with a special prize.",
+              "zh": "為了感謝他的親切，市政府頒了一個特別獎來獎賞他。"
+            },
+            {
+              "en": "Mr. Lin says the best part of his job is meeting people from all over the world.",
+              "zh": "林先生說，他工作中最棒的部分就是認識來自世界各地的人。"
+            },
+            {
+              "en": "He hopes to keep driving for many more years.",
+              "zh": "他希望能再開很多年的車。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "make a living",
+              "options": [
+                "made living",
+                "made a living",
+                "made a live",
+                "making a living"
+              ],
+              "answer": "made a living",
+              "why": "has＋過去分詞，「以開計程車維生」是 make a living as...，所以用 has made a living。made living 少了 a；live 不是名詞「生計」；has 後面不能接 making。"
+            },
+            {
+              "no": 2,
+              "target": "communicate",
+              "options": [
+                "communication",
+                "communicates",
+                "communicate",
+                "figure"
+              ],
+              "answer": "communicate",
+              "why": "can 後接原形動詞，communicate 當 vi.「溝通，交流」：能用三種語言溝通。communication 是名詞；communicates 不能接在 can 後面；figure 意思不合。"
+            },
+            {
+              "no": 3,
+              "target": "figure",
+              "options": [
+                "diplomas",
+                "makeup",
+                "malls",
+                "figures"
+              ],
+              "answer": "figures",
+              "why": "顯示搭乘次數的是「數字」figures（figure 當 n.）。diplomas 文憑、makeup 化妝、malls 購物中心都不能 showed 搭車次數。"
+            },
+            {
+              "no": 4,
+              "target": "reward",
+              "options": [
+                "rewarded",
+                "communicated",
+                "figured",
+                "interacted"
+              ],
+              "answer": "rewarded",
+              "why": "reward＋人＋with＋獎品「獎賞某人」，過去式 rewarded。communicated 傳達、figured 覺得、interacted 互動，都不能用 ___ him with a special prize。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-24",
+      "label": "12/24",
+      "words": [
+        {
+          "en": "invite",
+          "kk": "ɪnˋvaɪt",
+          "pos": "vt.",
+          "zh": "邀請；引誘，招致"
+        },
+        {
+          "en": "classic",
+          "kk": "ˋklæsɪk",
+          "pos": "n. / adj.",
+          "zh": "n. 經典之作；古典文學名著（此意恆用複數，前面加定冠詞 the）；adj. 經典的，優秀的；典型的；典雅的"
+        },
+        {
+          "en": "draw",
+          "kk": "drɔ",
+          "pos": "vt. / n. / vt. & vi.",
+          "zh": "vt. 吸引；拉；n. 有吸引力的人/事/物；平局；vt. & vi. 畫"
+        },
+        {
+          "en": "reveal",
+          "kk": "rɪˋvil",
+          "pos": "vt.",
+          "zh": "透露，揭露"
+        },
+        {
+          "en": "wrapped",
+          "kk": "ræpt",
+          "pos": "—",
+          "zh": "wrap的動詞過去式、過去分詞"
+        },
+        {
+          "en": "unwrap",
+          "kk": "ʌnˋræp",
+          "pos": "vt.",
+          "zh": "打開/拆開（包裝）"
+        },
+        {
+          "en": "label",
+          "kk": "ˋlebl",
+          "pos": "vt. / n.",
+          "zh": "vt. 貼標籤；歸類；n. 標籤；唱片公司"
+        },
+        {
+          "en": "determine",
+          "kk": "dɪˋtɝmɪn",
+          "pos": "vt.",
+          "zh": "決定；確定；判定"
+        },
+        {
+          "en": "steal",
+          "kk": "stil",
+          "pos": "vt.",
+          "zh": "偷竊"
+        },
+        {
+          "en": "matching",
+          "kk": "ˋmætʃɪŋ",
+          "pos": "adj.",
+          "zh": "(顏色或樣式)相配的",
+          "extra": true
+        }
+      ],
+      "phrases": [],
+      "passages": [
+        {
+          "id": "2026-12-24-p1",
+          "title": "Emma's Christmas Party",
+          "text": "Emma {1} ten friends to a Christmas party at her house. Every guest brought a small gift {2} in colorful paper. Emma had {3} each gift with a number, so nobody knew who it was from. After dinner, everyone sat in a circle and started to {4} the presents. Lily and Kate laughed when they found they had bought {5} scarves for each other. Then Emma {6} a secret: she had baked all the cookies herself. Her little brother tried to {7} a cookie before dessert time, but she caught him.",
+          "sentences": [
+            {
+              "en": "Emma invited ten friends to a Christmas party at her house.",
+              "zh": "艾瑪邀請了十個朋友來她家參加聖誕派對。"
+            },
+            {
+              "en": "Every guest brought a small gift wrapped in colorful paper.",
+              "zh": "每位客人都帶了一份用彩色紙包好的小禮物。"
+            },
+            {
+              "en": "Emma had labeled each gift with a number, so nobody knew who it was from.",
+              "zh": "艾瑪在每份禮物上貼了寫著號碼的標籤，所以沒人知道禮物是誰送的。"
+            },
+            {
+              "en": "After dinner, everyone sat in a circle and started to unwrap the presents.",
+              "zh": "晚餐後，大家坐成一圈，開始拆禮物。"
+            },
+            {
+              "en": "Lily and Kate laughed when they found they had bought matching scarves for each other.",
+              "zh": "莉莉和凱特發現她們買給對方的圍巾是相配的一對時，都笑了。"
+            },
+            {
+              "en": "Then Emma revealed a secret: she had baked all the cookies herself.",
+              "zh": "接著艾瑪透露了一個祕密：所有的餅乾都是她自己烤的。"
+            },
+            {
+              "en": "Her little brother tried to steal a cookie before dessert time, but she caught him.",
+              "zh": "她弟弟想在點心時間前偷拿一塊餅乾，但被她抓到了。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "invite",
+              "options": [
+                "invited",
+                "revealed",
+                "labeled",
+                "determined"
+              ],
+              "answer": "invited",
+              "why": "invite＋人＋to＋活動是「邀請某人參加」，派對是過去的事用 invited。revealed 透露、labeled 貼標籤、determined 決定，都不能接 ten friends to a party。"
+            },
+            {
+              "no": 2,
+              "target": "wrapped",
+              "options": [
+                "wrap",
+                "wrapped",
+                "wrapping",
+                "wraps"
+              ],
+              "answer": "wrapped",
+              "why": "禮物是「被包」在彩色紙裡，用過去分詞 wrapped 修飾 gift（wrap 的動詞過去式、過去分詞）。wrap、wraps 是動詞原形和現在式；wrapping 放這裡變成禮物主動在包東西。"
+            },
+            {
+              "no": 3,
+              "target": "label",
+              "options": [
+                "invited",
+                "stolen",
+                "labeled",
+                "matched"
+              ],
+              "answer": "labeled",
+              "why": "had＋過去分詞，在每份禮物上「貼標籤」寫號碼是 label...with a number。invited 邀請、stolen 偷走都不合，matched 相配也不能 with a number。"
+            },
+            {
+              "no": 4,
+              "target": "unwrap",
+              "options": [
+                "unwraps",
+                "unwrapped",
+                "invite",
+                "unwrap"
+              ],
+              "answer": "unwrap",
+              "why": "started to 後接原形動詞，大家坐成一圈開始「拆」禮物，用 unwrap。unwraps、unwrapped 不能接在 to 後面；invite the presents 說不通。"
+            },
+            {
+              "no": 5,
+              "target": "matching",
+              "options": [
+                "matching",
+                "match",
+                "matches",
+                "stealing"
+              ],
+              "answer": "matching",
+              "why": "scarves 前面要形容詞，兩人互送的圍巾剛好是一對，用 matching「(顏色或樣式)相配的」。match、matches 是名詞或動詞；stealing 偷竊不合句意。"
+            },
+            {
+              "no": 6,
+              "target": "reveal",
+              "options": [
+                "invited",
+                "revealed",
+                "matched",
+                "labeled"
+              ],
+              "answer": "revealed",
+              "why": "冒號後面說出祕密，是「透露」祕密 revealed a secret。invited、matched、labeled 都不能接 a secret 表示說出來。"
+            },
+            {
+              "no": 7,
+              "target": "steal",
+              "options": [
+                "stole",
+                "stolen",
+                "steal",
+                "reveal"
+              ],
+              "answer": "steal",
+              "why": "tried to 後接原形動詞，弟弟想「偷」拿餅乾被抓到，用 steal。stole、stolen 不能接在 to 後面；reveal a cookie 說不通。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-24-p2",
+          "title": "Friday Night at the Old Cinema",
+          "text": "Our town's old cinema shows {1} movies every Friday night. These films {2} large crowds, especially older people. Before each show, a worker {3} the heavy red curtains open. Last week, they played a film about a chess match that ended in a {4}. The cinema also sells old records from a famous music {5}. Students can borrow {6} from its small library, too. Tickets cost only one hundred dollars, so many families come together. Next month, the audience will vote to {7} which film to show at Christmas.",
+          "sentences": [
+            {
+              "en": "Our town's old cinema shows classic movies every Friday night.",
+              "zh": "我們鎮上的老電影院每個星期五晚上都播經典電影。"
+            },
+            {
+              "en": "These films draw large crowds, especially older people.",
+              "zh": "這些電影吸引了大批觀眾，尤其是年長的人。"
+            },
+            {
+              "en": "Before each show, a worker draws the heavy red curtains open.",
+              "zh": "每次放映前，都會有一位工作人員把厚重的紅色布幕拉開。"
+            },
+            {
+              "en": "Last week, they played a film about a chess match that ended in a draw.",
+              "zh": "上週，他們播了一部關於一場棋賽的電影，那場比賽最後是平局。"
+            },
+            {
+              "en": "The cinema also sells old records from a famous music label.",
+              "zh": "電影院也賣一家知名唱片公司出的老唱片。"
+            },
+            {
+              "en": "Students can borrow the classics from its small library, too.",
+              "zh": "學生也可以從它的小圖書館借古典文學名著。"
+            },
+            {
+              "en": "Tickets cost only one hundred dollars, so many families come together.",
+              "zh": "票價只要一百元，所以很多家庭會一起來看。"
+            },
+            {
+              "en": "Next month, the audience will vote to determine which film to show at Christmas.",
+              "zh": "下個月，觀眾會投票決定聖誕節要播哪一部電影。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "classic",
+              "options": [
+                "classics",
+                "classify",
+                "classically",
+                "classic"
+              ],
+              "answer": "classic",
+              "why": "movies 前面要形容詞，classic「經典的」：經典電影。classics 是名詞複數，classify 是動詞，classically 是副詞，都不能修飾 movies。"
+            },
+            {
+              "no": 2,
+              "target": "draw",
+              "options": [
+                "draw",
+                "draws",
+                "drawn",
+                "drawing"
+              ],
+              "answer": "draw",
+              "why": "draw 當 vt.「吸引」，主詞 These films 是複數，用原形 draw。draws 是單數形，drawn、drawing 不能當主要動詞。"
+            },
+            {
+              "no": 3,
+              "target": "draw",
+              "options": [
+                "draw",
+                "draws",
+                "drawn",
+                "drawing"
+              ],
+              "answer": "draws",
+              "why": "draw the curtains open 是把布幕「拉」開，主詞 a worker 單數、全文是現在式，用 draws。draw 少了 s，drawn、drawing 不能當主要動詞。"
+            },
+            {
+              "no": 4,
+              "target": "draw",
+              "options": [
+                "drew",
+                "drawn",
+                "draw",
+                "drawing"
+              ],
+              "answer": "draw",
+              "why": "ended in a ___ 是比賽「平局」收場，名詞 draw。drew、drawn 是動詞形，不能接在 a 後面；drawing 是圖畫，不是比賽結果。"
+            },
+            {
+              "no": 5,
+              "target": "label",
+              "options": [
+                "labels",
+                "reveal",
+                "steal",
+                "label"
+              ],
+              "answer": "label",
+              "why": "賣唱片的 music label 是「唱片公司」，label 當名詞，a famous 後接單數。labels 是複數不能接 a；reveal、steal 是動詞。"
+            },
+            {
+              "no": 6,
+              "target": "classic",
+              "options": [
+                "the classics",
+                "the classic",
+                "a classics",
+                "the classical"
+              ],
+              "answer": "the classics",
+              "why": "classic 當「古典文學名著」恆用複數，前面加定冠詞 the：the classics，圖書館借的是書。the classic 少了 s，a 不能接複數，classical 是形容詞。"
+            },
+            {
+              "no": 7,
+              "target": "determine",
+              "options": [
+                "determined",
+                "determine",
+                "determines",
+                "determination"
+              ],
+              "answer": "determine",
+              "why": "vote to 後接原形動詞，「決定」要播哪部電影用 determine。determined、determines 不是原形，determination 是名詞。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25",
+      "label": "12/25",
+      "words": [
+        {
+          "en": "mug",
+          "kk": "mʌg",
+          "pos": "n.",
+          "zh": "馬克杯，大杯子"
+        },
+        {
+          "en": "barely",
+          "kk": "ˋbɛrlɪ",
+          "pos": "adv.",
+          "zh": "僅僅；勉強，幾乎不"
+        },
+        {
+          "en": "breathe",
+          "kk": "brið",
+          "pos": "vt. & vi.",
+          "zh": "呼吸"
+        },
+        {
+          "en": "chaos",
+          "kk": "ˋkeɑs",
+          "pos": "n.",
+          "zh": "混亂（不可數）",
+          "extra": true
+        },
+        {
+          "en": "absolutely",
+          "kk": "ˋæbsə͵lutlɪ",
+          "pos": "adv.",
+          "zh": "絕對的，完全的",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "fight over...",
+          "zh": "為……吵架",
+          "example": "My parents fought over money last night.",
+          "exampleZh": "昨晚我爸媽為錢吵架。"
+        },
+        {
+          "en": "manage to V",
+          "zh": "成功做到/設法做到⋯⋯",
+          "example": "Jamie managed to contact the busy manager in that company.",
+          "exampleZh": "傑米成功聯絡到了那家公司業務很繁忙的經理了。"
+        },
+        {
+          "en": "no wonder",
+          "zh": "難怪",
+          "example": "No wonder the remote doesn't work. The batteries are dead.",
+          "exampleZh": "難怪遙控器不能用。電池沒電了。"
+        },
+        {
+          "en": "try out... / try... out",
+          "zh": "試用某物（機器設備或點子想法）",
+          "example": "Mom is trying out the new recipe that she read about in the magazine.",
+          "exampleZh": "媽媽正在試做她在雜誌裡看到的新食譜。",
+          "example2": "We tried out the new copy machine, but my boss didn't like it.",
+          "example2Zh": "我們試用了那部新的影印機，但我的老闆不喜歡它。"
+        },
+        {
+          "en": "turn out to be",
+          "zh": "結果/竟然是⋯⋯",
+          "example": "All of the townspeople believed in Tony, but he turned out to be a thief.",
+          "exampleZh": "所有的鎮民都信任東尼，但他竟然是個小偷。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-25-p1",
+          "title": "A Crazy Morning",
+          "text": "This morning, our kitchen was in complete {1}. My two little brothers were {2} the last piece of toast. Dad was so busy that he {3} had time to drink his coffee. When he finally picked up his {4}, he found it was empty. My little brother had drunk the coffee by mistake! {5} Dad looked so tired when he left home. Then Mom came in and asked everyone to calm down. Tomorrow, Mom says, everyone will get up thirty minutes earlier.",
+          "sentences": [
+            {
+              "en": "This morning, our kitchen was in complete chaos.",
+              "zh": "今天早上，我們家的廚房一片混亂。"
+            },
+            {
+              "en": "My two little brothers were fighting over the last piece of toast.",
+              "zh": "我的兩個弟弟正在為最後一片吐司吵架。"
+            },
+            {
+              "en": "Dad was so busy that he barely had time to drink his coffee.",
+              "zh": "爸爸忙到幾乎沒時間喝咖啡。"
+            },
+            {
+              "en": "When he finally picked up his mug, he found it was empty.",
+              "zh": "他終於拿起他的馬克杯時，發現裡面是空的。"
+            },
+            {
+              "en": "My little brother had drunk the coffee by mistake!",
+              "zh": "原來是我弟弟不小心把咖啡喝掉了！"
+            },
+            {
+              "en": "No wonder Dad looked so tired when he left home.",
+              "zh": "難怪爸爸出門時看起來那麼累。"
+            },
+            {
+              "en": "Then Mom came in and asked everyone to calm down.",
+              "zh": "接著媽媽走進來，要大家冷靜下來。"
+            },
+            {
+              "en": "Tomorrow, Mom says, everyone will get up thirty minutes earlier.",
+              "zh": "媽媽說，明天大家都要早起三十分鐘。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "chaos",
+              "options": [
+                "chaos",
+                "a chaos",
+                "chaoses",
+                "chaotic"
+              ],
+              "answer": "chaos",
+              "why": "in complete ___ 要接名詞，chaos「混亂」不可數，不加 a 也不加 s。chaotic 是形容詞，不能放在 complete 後面當名詞。"
+            },
+            {
+              "no": 2,
+              "target": "fight over...",
+              "options": [
+                "fought over",
+                "fighting over",
+                "fighting to",
+                "fight over"
+              ],
+              "answer": "fighting over",
+              "why": "were＋V-ing 是過去進行式，兩個弟弟正在「為」吐司吵架：fighting over。were fought over 變成被動，主詞弟弟不是被爭奪的東西；fighting to 介詞錯；were 後面不能接原形 fight。"
+            },
+            {
+              "no": 3,
+              "target": "barely",
+              "options": [
+                "absolutely",
+                "bare",
+                "barely",
+                "barley"
+              ],
+              "answer": "barely",
+              "why": "so busy that... 表示忙到「幾乎沒有」時間喝咖啡，用 barely。absolutely had time 和「很忙」矛盾；bare 是形容詞，barley 是大麥。"
+            },
+            {
+              "no": 4,
+              "target": "mug",
+              "options": [
+                "rug",
+                "hug",
+                "bug",
+                "mug"
+              ],
+              "answer": "mug",
+              "why": "拿起來裝咖啡的是 mug「馬克杯」。rug 地毯、hug 擁抱、bug 蟲子，都不能裝咖啡。"
+            },
+            {
+              "no": 5,
+              "target": "no wonder",
+              "options": [
+                "No wonder",
+                "No matter",
+                "No way",
+                "Wonder"
+              ],
+              "answer": "No wonder",
+              "why": "前面說咖啡被喝掉了，所以「難怪」爸爸看起來很累：No wonder＋句子。No matter 要接 what/how 等，No way 是「不可能」，單獨 Wonder 不能這樣用。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-25-p2",
+          "title": "A Ride by the River",
+          "text": "On Sunday, my cousin and I decided to {1} the new bike path by the river. The path was longer than we expected, and soon we could hardly {2}. Still, we {3} reach the end of the path before sunset. The view there {4} the most beautiful one I had ever seen. We sat on the grass and watched the sun go down over the water. It was {5} worth the long ride. On the way home, we were tired but very happy.",
+          "sentences": [
+            {
+              "en": "On Sunday, my cousin and I decided to try out the new bike path by the river.",
+              "zh": "星期天，我和表哥決定去試騎河邊新的自行車道。"
+            },
+            {
+              "en": "The path was longer than we expected, and soon we could hardly breathe.",
+              "zh": "車道比我們預期的還長，沒多久我們就累得幾乎無法呼吸。"
+            },
+            {
+              "en": "Still, we managed to reach the end of the path before sunset.",
+              "zh": "不過，我們還是在日落前成功騎到了車道的盡頭。"
+            },
+            {
+              "en": "The view there turned out to be the most beautiful one I had ever seen.",
+              "zh": "那裡的景色竟然是我看過最美的。"
+            },
+            {
+              "en": "We sat on the grass and watched the sun go down over the water.",
+              "zh": "我們坐在草地上，看著太陽在水面上落下。"
+            },
+            {
+              "en": "It was absolutely worth the long ride.",
+              "zh": "這趟長途騎車絕對值得。"
+            },
+            {
+              "en": "On the way home, we were tired but very happy.",
+              "zh": "回家的路上，我們雖然很累，卻非常開心。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "try out... / try... out",
+              "options": [
+                "try on",
+                "try out",
+                "turn out",
+                "tried out"
+              ],
+              "answer": "try out",
+              "why": "decided to 後接原形，「試用」新的自行車道是 try out＋受詞。try on 是試穿衣物；turn out 是結果是；tried out 不能接在 to 後面。"
+            },
+            {
+              "no": 2,
+              "target": "breathe",
+              "options": [
+                "breath",
+                "breathing",
+                "breathe",
+                "breathes"
+              ],
+              "answer": "breathe",
+              "why": "could hardly 後接原形動詞，breathe「呼吸」：累到幾乎無法呼吸。breath 是名詞，breathing、breathes 不能接在 could 後面。"
+            },
+            {
+              "no": 3,
+              "target": "manage to V",
+              "options": [
+                "managed",
+                "managing to",
+                "manage for",
+                "managed to"
+              ],
+              "answer": "managed to",
+              "why": "「成功做到」在日落前騎到終點是 manage to V，過去的事用 managed to＋原形 reach。managed 少了 to；managing to 不能當主要動詞；manage for 介詞錯。"
+            },
+            {
+              "no": 4,
+              "target": "turn out to be",
+              "options": [
+                "turned out to be",
+                "was turned out to be",
+                "turned to be",
+                "turns out be"
+              ],
+              "answer": "turned out to be",
+              "why": "turn out to be「結果/竟然是」，過去的事用 turned out to be。它不用被動，was turned out to be 錯；turned to be 少了 out；turns out be 少了 to 且時態錯。"
+            },
+            {
+              "no": 5,
+              "target": "absolutely",
+              "options": [
+                "absolute",
+                "absolutely",
+                "absoluteness",
+                "chaos"
+              ],
+              "answer": "absolutely",
+              "why": "修飾 worth（值得的）要用副詞 absolutely「絕對的，完全的」。absolute 是形容詞，absoluteness、chaos 是名詞，都不能這樣修飾 worth。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-28",
+      "label": "12/28",
+      "words": [
+        {
+          "en": "delay",
+          "kk": "dɪˋle",
+          "pos": "vt. & vi. & n.",
+          "zh": "（使）延誤/延期"
+        },
+        {
+          "en": "information",
+          "kk": "͵ɪnfɚˋmeʃən",
+          "pos": "n.",
+          "zh": "消息，資料"
+        },
+        {
+          "en": "rapidly",
+          "kk": "ˋræpɪdlɪ",
+          "pos": "adv.",
+          "zh": "快速地"
+        },
+        {
+          "en": "reliable",
+          "kk": "rɪˋlaɪəbl",
+          "pos": "a.",
+          "zh": "可信賴的，穩定的，可靠的"
+        },
+        {
+          "en": "source",
+          "kk": "sors",
+          "pos": "n.",
+          "zh": "來源；消息來源，消息人士；（文章中引文的）出處"
+        }
+      ],
+      "phrases": [
+        {
+          "en": "tend to V",
+          "zh": "容易……/往往會⋯⋯；有……的傾向（＝ be prone to V ＝ be inclined to V ＝ be likely to V）",
+          "example": "We tend to take natural resources for granted nowadays.",
+          "exampleZh": "現今，我們往往將自然資源視為理所當然。",
+          "example2": "My brother tends to stay up late on weekends.",
+          "example2Zh": "我弟弟週末往往會熬夜。"
+        },
+        {
+          "en": "put off + N/V-ing",
+          "zh": "暫緩……",
+          "example": "The manager is busy, so he put today's meeting off.",
+          "exampleZh": "經理很忙，所以他延後了今天的會議。"
+        },
+        {
+          "en": "feel like + S + V",
+          "zh": "感覺好像⋯⋯",
+          "example": "Gary feels like he is being followed.",
+          "exampleZh": "蓋瑞感覺好像自己被跟蹤了。"
+        },
+        {
+          "en": "the public",
+          "zh": "大眾",
+          "example": "The public has the right to know what happened.",
+          "exampleZh": "大眾有權利知道發生了什麼事。"
+        },
+        {
+          "en": "false information",
+          "zh": "虛假資訊",
+          "example": "People should watch out for false information.",
+          "exampleZh": "人們應該小心假消息。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-28-p1",
+          "title": "Think Before You Share",
+          "text": "On social media, news can spread {1} around the world. Sadly, some posts contain {2}, such as made-up stories about famous people. People {3} believe a story if many of their friends share it. Before you share a post, check whether it comes from a {4} website. A good news report should also tell you the {5} of its facts, such as a doctor or a government office. Spreading lies can hurt {6}, so think twice before you click \"share.\"",
+          "sentences": [
+            {
+              "en": "On social media, news can spread rapidly around the world.",
+              "zh": "在社群媒體上，新聞可以快速地傳遍全世界。"
+            },
+            {
+              "en": "Sadly, some posts contain false information, such as made-up stories about famous people.",
+              "zh": "遺憾的是，有些貼文含有虛假資訊，像是關於名人的捏造故事。"
+            },
+            {
+              "en": "People tend to believe a story if many of their friends share it.",
+              "zh": "如果很多朋友都分享某則故事，人們往往就會相信它。"
+            },
+            {
+              "en": "Before you share a post, check whether it comes from a reliable website.",
+              "zh": "分享貼文之前，先確認它是不是來自可靠的網站。"
+            },
+            {
+              "en": "A good news report should also tell you the source of its facts, such as a doctor or a government office.",
+              "zh": "好的新聞報導也應該告訴你事實的來源，例如醫生或政府機關。"
+            },
+            {
+              "en": "Spreading lies can hurt the public, so think twice before you click \"share.\"",
+              "zh": "散播謊言會傷害大眾，所以按下「分享」之前要三思。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "rapidly",
+              "options": [
+                "rapidly",
+                "rapid",
+                "reliable",
+                "rapidity"
+              ],
+              "answer": "rapidly",
+              "why": "修飾動詞 spread 要用副詞 rapidly「快速地」。rapid、reliable 是形容詞，rapidity 是名詞。"
+            },
+            {
+              "no": 2,
+              "target": "false information",
+              "options": [
+                "false informations",
+                "false information",
+                "a false information",
+                "falsely information"
+              ],
+              "answer": "false information",
+              "why": "捏造的故事就是「虛假資訊」false information；information 不可數，不加 s 也不加 a；修飾名詞要用形容詞 false，不能用副詞 falsely。"
+            },
+            {
+              "no": 3,
+              "target": "tend to V",
+              "options": [
+                "tends to",
+                "tend",
+                "tend to",
+                "tending to"
+              ],
+              "answer": "tend to",
+              "why": "tend to V「往往會……」，主詞 People 是複數，用 tend to＋原形 believe。tends to 是單數形；tend 少了 to；tending to 不能當主要動詞。"
+            },
+            {
+              "no": 4,
+              "target": "reliable",
+              "options": [
+                "reliably",
+                "rely",
+                "rapidly",
+                "reliable"
+              ],
+              "answer": "reliable",
+              "why": "website 前面要形容詞，分享前要確認來源「可靠」，用 reliable。reliably、rapidly 是副詞，rely 是動詞。"
+            },
+            {
+              "no": 5,
+              "target": "source",
+              "options": [
+                "source",
+                "sauce",
+                "course",
+                "delay"
+              ],
+              "answer": "source",
+              "why": "醫生或政府機關是事實的「來源；消息來源」source。sauce 醬汁、course 課程、delay 延誤，都不能指資訊從哪裡來。"
+            },
+            {
+              "no": 6,
+              "target": "the public",
+              "options": [
+                "public",
+                "the public",
+                "a public",
+                "the publics"
+              ],
+              "answer": "the public",
+              "why": "散播謊言會傷害「大眾」，要說 the public，一定加 the、不加 s。public 少了 the，a public 冠詞錯，the publics 不能加 s。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-28-p2",
+          "title": "A Long Wait at the Airport",
+          "text": "Our flight to Japan was {1} for five hours because of a typhoon. We had to {2} visiting the famous temple until the next day. At the airport, my little sister said she {3} she had been waiting for a whole year. Mom bought us some snacks to make the wait easier. Dad went to the counter and asked the staff for more {4} about the new departure time. Finally, the plane took off at midnight, and everyone on board cheered.",
+          "sentences": [
+            {
+              "en": "Our flight to Japan was delayed for five hours because of a typhoon.",
+              "zh": "我們飛往日本的班機因為颱風延誤了五個小時。"
+            },
+            {
+              "en": "We had to put off visiting the famous temple until the next day.",
+              "zh": "我們只好把參觀那座知名寺廟的行程暫緩到隔天。"
+            },
+            {
+              "en": "At the airport, my little sister said she felt like she had been waiting for a whole year.",
+              "zh": "在機場，我妹妹說她感覺好像已經等了一整年。"
+            },
+            {
+              "en": "Mom bought us some snacks to make the wait easier.",
+              "zh": "媽媽買了一些零食，讓等待不那麼難熬。"
+            },
+            {
+              "en": "Dad went to the counter and asked the staff for more information about the new departure time.",
+              "zh": "爸爸到櫃檯向工作人員詢問更多關於新起飛時間的資料。"
+            },
+            {
+              "en": "Finally, the plane took off at midnight, and everyone on board cheered.",
+              "zh": "最後，飛機在午夜起飛，機上的每個人都歡呼了起來。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "delay",
+              "options": [
+                "delay",
+                "delaying",
+                "delayed",
+                "delays"
+              ],
+              "answer": "delayed",
+              "why": "班機「被延誤」，was＋過去分詞 delayed。delay、delays 不能接在 was 後面表示被動；delaying 會變成班機主動延誤別的東西。"
+            },
+            {
+              "no": 2,
+              "target": "put off + N/V-ing",
+              "options": [
+                "put on",
+                "put out",
+                "put up",
+                "put off"
+              ],
+              "answer": "put off",
+              "why": "put off＋V-ing「暫緩……」：把參觀寺廟延到隔天，後面 visiting 正是 V-ing。put on 穿上、put out 熄滅、put up 張貼或搭建，都不合句意。"
+            },
+            {
+              "no": 3,
+              "target": "feel like + S + V",
+              "options": [
+                "felt like",
+                "felt likely",
+                "feeling like",
+                "felt as"
+              ],
+              "answer": "felt like",
+              "why": "feel like＋S＋V「感覺好像……」，後面接句子 she had been waiting...，過去式 felt like。likely 是形容詞，不能這樣接句子；feeling like 不能當主要動詞；felt as 要說 felt as if。"
+            },
+            {
+              "no": 4,
+              "target": "information",
+              "options": [
+                "informations",
+                "information",
+                "an information",
+                "informed"
+              ],
+              "answer": "information",
+              "why": "more 後面接「資料」information，不可數，不加 s 也不加 an。informed 是形容詞或過去分詞，不能當名詞。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-29",
+      "label": "12/29",
+      "words": [
+        {
+          "en": "fool",
+          "kk": "ful",
+          "pos": "n. / vt.",
+          "zh": "n. 傻瓜；vt. 欺騙"
+        },
+        {
+          "en": "match",
+          "kk": "mætʃ",
+          "pos": "vt. & vi. / vt. / n.",
+          "zh": "vt. & vi. （與……）相配；vt. 比得上；使競賽；n. 比賽〔英〕（＝game〔美〕）；火柴；（實力相當的）對手；相配的人/物"
+        },
+        {
+          "en": "sausage",
+          "kk": "ˋsɔsɪdʒ",
+          "pos": "n.",
+          "zh": "香腸"
+        },
+        {
+          "en": "sliced",
+          "kk": "slaɪst",
+          "pos": "a.",
+          "zh": "切開的；切片的"
+        },
+        {
+          "en": "appearance",
+          "kk": "əˋpɪrəns",
+          "pos": "n.",
+          "zh": "出現，露面；外表；外觀"
+        },
+        {
+          "en": "misleading",
+          "kk": "mɪsˋlidɪŋ",
+          "pos": "a.",
+          "zh": "誤導人的，給錯誤印象的",
+          "extra": true
+        },
+        {
+          "en": "immigrant",
+          "kk": "ˋɪməgrənt",
+          "pos": "n.",
+          "zh": "（自外地移入的）移民",
+          "extra": true
+        },
+        {
+          "en": "surprisingly",
+          "kk": "sɚˋpraɪzɪŋlɪ",
+          "pos": "adv.",
+          "zh": "出乎意料地，令人驚訝地",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "have nothing to do with",
+          "zh": "與⋯⋯一點關係都沒有",
+          "example": "Evidence has shown that Kevin has nothing to do with the case.",
+          "exampleZh": "證據顯示凱文和這個案子一點關係都沒有。"
+        },
+        {
+          "en": "give rise to...",
+          "zh": "引起/導致……（＝ contribute to ＝ lead to ＝ result in）",
+          "example": "The mayor's speech gave rise to a heated discussion.",
+          "exampleZh": "市長的演說引發熱烈的討論。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-29-p1",
+          "title": "Why Is It Called a Hot Dog?",
+          "text": "A hot dog is a {1} in a long bun, often served with {2} onions. {3}, the food has {4} dogs. Some people think the name came from German {5} who sold sausages in New York more than a hundred years ago. Others believe the name started in a newspaper cartoon. The funny name was {6}, and it {7} many silly jokes. Either way, the hot dog is still one of the most popular street foods in America today.",
+          "sentences": [
+            {
+              "en": "A hot dog is a sausage in a long bun, often served with sliced onions.",
+              "zh": "熱狗是夾在長麵包裡的香腸，常常搭配切片的洋蔥。"
+            },
+            {
+              "en": "Surprisingly, the food has nothing to do with dogs.",
+              "zh": "令人意外的是，這種食物和狗一點關係都沒有。"
+            },
+            {
+              "en": "Some people think the name came from German immigrants who sold sausages in New York more than a hundred years ago.",
+              "zh": "有些人認為這個名字來自一百多年前在紐約賣香腸的德國移民。"
+            },
+            {
+              "en": "Others believe the name started in a newspaper cartoon.",
+              "zh": "也有人認為這個名字最早出自報紙上的一幅漫畫。"
+            },
+            {
+              "en": "The funny name was misleading, and it gave rise to many silly jokes.",
+              "zh": "這個好笑的名字容易誤導人，也引發了許多無厘頭的笑話。"
+            },
+            {
+              "en": "Either way, the hot dog is still one of the most popular street foods in America today.",
+              "zh": "不管怎樣，熱狗至今仍是美國最受歡迎的街頭小吃之一。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "sausage",
+              "options": [
+                "sausage",
+                "sausages",
+                "message",
+                "passage"
+              ],
+              "answer": "sausage",
+              "why": "夾在麵包裡的是 sausage「香腸」，a 後面接單數。sausages 是複數不能接 a；message 訊息、passage 段落不能吃。"
+            },
+            {
+              "no": 2,
+              "target": "sliced",
+              "options": [
+                "slice",
+                "sliced",
+                "slicing",
+                "slices"
+              ],
+              "answer": "sliced",
+              "why": "onions 前面要形容詞，sliced「切片的」洋蔥。slice、slices 是名詞或動詞；slicing 是切的動作，不是洋蔥的狀態。"
+            },
+            {
+              "no": 3,
+              "target": "surprisingly",
+              "options": [
+                "Surprising",
+                "Surprised",
+                "Surprisingly",
+                "Surprise to all"
+              ],
+              "answer": "Surprisingly",
+              "why": "放句首、用逗號隔開修飾整句，要用副詞 Surprisingly「出乎意料地」。Surprising、Surprised 是形容詞；Surprise to all 不是正確說法。"
+            },
+            {
+              "no": 4,
+              "target": "have nothing to do with",
+              "options": [
+                "anything to do with",
+                "nothing to do",
+                "nothing with",
+                "nothing to do with"
+              ],
+              "answer": "nothing to do with",
+              "why": "has nothing to do with「與……一點關係都沒有」：熱狗和狗無關。肯定句不能用 anything；nothing to do 少了 with 不能接 dogs；nothing with 少了 to do。"
+            },
+            {
+              "no": 5,
+              "target": "immigrant",
+              "options": [
+                "immigrants",
+                "immigrant",
+                "immigration",
+                "immigrate"
+              ],
+              "answer": "immigrants",
+              "why": "German ___ who sold sausages 指「人」，而且是一群人，用複數 immigrants「移民」。immigrant 少了 s；immigration 是移民這件事，immigrate 是動詞。"
+            },
+            {
+              "no": 6,
+              "target": "misleading",
+              "options": [
+                "mislead",
+                "misleading",
+                "misleads",
+                "misleadingly"
+              ],
+              "answer": "misleading",
+              "why": "was 後接形容詞，名字叫 hot dog 卻和狗無關，所以是 misleading「誤導人的」。mislead、misleads 是動詞，misleadingly 是副詞，不能當補語。"
+            },
+            {
+              "no": 7,
+              "target": "give rise to...",
+              "options": [
+                "gave rise",
+                "rose to",
+                "gave rise to",
+                "gave up to"
+              ],
+              "answer": "gave rise to",
+              "why": "give rise to「引起/導致」（＝ lead to），過去式 gave rise to many jokes。gave rise 少了 to 不能接受詞；rose to 是上升到；gave up to 說不通。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29-p2",
+          "title": "The Big Game",
+          "text": "Our school's basketball team had an important {1} last Friday. Our new uniforms were blue and white, and our shoes {2} them perfectly. The other team looked strong, and at first we thought nobody on our team could {3} their tall center. But a player's {4} does not tell you everything. Our point guard {5} him with a quick fake pass and scored the winning shot. After the game, the center laughed and said, \"I felt like a {6}!\" Everyone on our team was very proud.",
+          "sentences": [
+            {
+              "en": "Our school's basketball team had an important match last Friday.",
+              "zh": "我們學校的籃球隊上週五有一場重要的比賽。"
+            },
+            {
+              "en": "Our new uniforms were blue and white, and our shoes matched them perfectly.",
+              "zh": "我們的新球衣是藍白色的，鞋子和球衣搭配得剛剛好。"
+            },
+            {
+              "en": "The other team looked strong, and at first we thought nobody on our team could match their tall center.",
+              "zh": "對方看起來很強，一開始我們以為我們隊上沒有人比得上他們的高個子中鋒。"
+            },
+            {
+              "en": "But a player's appearance does not tell you everything.",
+              "zh": "但是球員的外表並不能說明一切。"
+            },
+            {
+              "en": "Our point guard fooled him with a quick fake pass and scored the winning shot.",
+              "zh": "我們的控球後衛用一個快速的假傳球騙過他，投進了致勝的一球。"
+            },
+            {
+              "en": "After the game, the center laughed and said, \"I felt like a fool!\"",
+              "zh": "比賽結束後，那位中鋒笑著說：「我覺得自己像個傻瓜！」"
+            },
+            {
+              "en": "Everyone on our team was very proud.",
+              "zh": "我們隊上每個人都非常驕傲。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "match",
+              "options": [
+                "matches",
+                "fool",
+                "sliced",
+                "match"
+              ],
+              "answer": "match",
+              "why": "籃球隊有一場「比賽」，an important 後接單數名詞 match（＝game）。matches 是複數不能接 an；fool 傻瓜、sliced 切片的都不合。"
+            },
+            {
+              "no": 2,
+              "target": "match",
+              "options": [
+                "matched",
+                "matching",
+                "matches",
+                "sliced"
+              ],
+              "answer": "matched",
+              "why": "鞋子和球衣「相配」，match 當 vt.，過去式 matched。matching 不能當主要動詞；matches 時態不合且主詞 shoes 是複數；sliced 切片的不合。"
+            },
+            {
+              "no": 3,
+              "target": "match",
+              "options": [
+                "matches",
+                "match",
+                "matching",
+                "appearance"
+              ],
+              "answer": "match",
+              "why": "could 後接原形，match 當 vt.「比得上」：沒人比得上對方中鋒。matches、matching 不能接在 could 後面；appearance 是名詞。"
+            },
+            {
+              "no": 4,
+              "target": "appearance",
+              "options": [
+                "appear",
+                "apparent",
+                "appearance",
+                "apparently"
+              ],
+              "answer": "appearance",
+              "why": "a player's 後面要名詞，appearance「外表」不能說明一切。appear 是動詞，apparent 是形容詞，apparently 是副詞。"
+            },
+            {
+              "no": 5,
+              "target": "fool",
+              "options": [
+                "foolish",
+                "fool",
+                "fooling",
+                "fooled"
+              ],
+              "answer": "fooled",
+              "why": "fool 當 vt.「欺騙」，用假傳球騙過對方，前後都是過去式，用 fooled。foolish 是形容詞；fool 時態錯；fooling 不能當主要動詞。"
+            },
+            {
+              "no": 6,
+              "target": "fool",
+              "options": [
+                "fool",
+                "foolish",
+                "fooled",
+                "fools"
+              ],
+              "answer": "fool",
+              "why": "a 後面接單數名詞 fool「傻瓜」：我覺得自己像個傻瓜。foolish 是形容詞，fooled 是動詞，fools 是複數不能接 a。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-30",
+      "label": "12/30",
+      "words": [
+        {
+          "en": "pineapple",
+          "kk": "ˋpaɪn͵æpl",
+          "pos": "n.",
+          "zh": "鳳梨"
+        },
+        {
+          "en": "credit",
+          "kk": "ˋkrɛdɪt",
+          "pos": "n. / vt.",
+          "zh": "n. 信譽，讚揚，讚許（不可數）；學分（可數）、點數；vt. 將功勞歸因於……（常用被動）"
+        },
+        {
+          "en": "instead",
+          "kk": "ɪnˋstɛd",
+          "pos": "adv.",
+          "zh": "作為替代，反而"
+        },
+        {
+          "en": "claim",
+          "kk": "klem",
+          "pos": "vt. / n.",
+          "zh": "vt. 宣稱；索取（錢）；領取；奪取（生命）；n. 說法，聲稱"
+        },
+        {
+          "en": "debate",
+          "kk": "dɪˋbet",
+          "pos": "n. & vt. & vi.",
+          "zh": "辯論"
+        },
+        {
+          "en": "birthplace",
+          "kk": "ˋbɝθ͵ples",
+          "pos": "n.",
+          "zh": "產地，發源地",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "be named after",
+          "zh": "以⋯⋯命名",
+          "example": "Taylor was named after her mom's favorite singer.",
+          "exampleZh": "泰勒是以她媽媽最喜歡的歌手來命名。"
+        },
+        {
+          "en": "be topped with",
+          "zh": "（食物上）覆蓋了⋯⋯",
+          "example": "The vanilla ice cream is topped with chocolate sauce.",
+          "exampleZh": "那支香草冰淇淋淋上了巧克力醬。"
+        },
+        {
+          "en": "be credited to...",
+          "zh": "（作品）出自於⋯⋯（某人之手）；歸功/起因於⋯⋯",
+          "example": "This song is credited to Molly and James—the former composed the tune while the latter wrote the lyrics.",
+          "exampleZh": "這首歌出自茉莉和詹姆斯之手——前者譜曲，後者填詞。",
+          "example2": "The Oscar winner said that his success should be credited to his parents.",
+          "example2Zh": "那位奧斯卡得主說，他的成功應歸功於他的父母。"
+        },
+        {
+          "en": "instead of...",
+          "zh": "取代……；而非……",
+          "example": "Some say that happiness, instead of working hard, is the key to success.",
+          "exampleZh": "有人說快樂，而非努力，才是成功的祕訣。"
+        },
+        {
+          "en": "shop for...",
+          "zh": "買……",
+          "example": "Suzie likes to shop for clothes with her friends.",
+          "exampleZh": "蘇琪喜歡和朋友一起買衣服。"
+        },
+        {
+          "en": "claim A as B",
+          "zh": "聲稱 A 是 B",
+          "example": "The company claimed the idea as their own.",
+          "exampleZh": "這家公司聲稱這個想法是他們自己的。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-30-p1",
+          "title": "The Story of Hawaiian Pizza",
+          "text": "Hawaiian pizza is {1} ham and {2}. Many people love its sweet and salty taste. Surprisingly, it was not invented in Hawaii; its {3} is actually Canada. It {4} a brand of canned pineapple from Hawaii, not the place where it was created. A Greek-Canadian cook usually gets the {5} for this idea. However, a few other restaurants also {6} the pizza as their own invention. Today, people still {7} whether fruit belongs on pizza at all.",
+          "sentences": [
+            {
+              "en": "Hawaiian pizza is topped with ham and pineapple.",
+              "zh": "夏威夷披薩上面鋪了火腿和鳳梨。"
+            },
+            {
+              "en": "Many people love its sweet and salty taste.",
+              "zh": "很多人喜歡它又甜又鹹的味道。"
+            },
+            {
+              "en": "Surprisingly, it was not invented in Hawaii; its birthplace is actually Canada.",
+              "zh": "出乎意料的是，它不是在夏威夷發明的，它的發源地其實是加拿大。"
+            },
+            {
+              "en": "It is named after a brand of canned pineapple from Hawaii, not the place where it was created.",
+              "zh": "它是以一個夏威夷鳳梨罐頭品牌命名的，而不是以它誕生的地方命名。"
+            },
+            {
+              "en": "A Greek-Canadian cook usually gets the credit for this idea.",
+              "zh": "通常是一位希臘裔加拿大廚師因為這個點子而受到讚揚。"
+            },
+            {
+              "en": "However, a few other restaurants also claim the pizza as their own invention.",
+              "zh": "不過，也有幾家餐廳聲稱這種披薩是他們自己的發明。"
+            },
+            {
+              "en": "Today, people still debate whether fruit belongs on pizza at all.",
+              "zh": "時至今日，人們仍在辯論水果到底該不該放在披薩上。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "be topped with",
+              "options": [
+                "topped with",
+                "top with",
+                "topping with",
+                "tops with"
+              ],
+              "answer": "topped with",
+              "why": "be topped with「（食物上）覆蓋了……」，is 後接過去分詞 topped with。top with、tops with 放在 is 後面文法錯；topping with 會變成披薩主動在鋪東西。"
+            },
+            {
+              "no": 2,
+              "target": "pineapple",
+              "options": [
+                "pinecone",
+                "pineapple",
+                "birthplace",
+                "debate"
+              ],
+              "answer": "pineapple",
+              "why": "夏威夷披薩上和火腿一起的是 pineapple「鳳梨」，下一句也提到鳳梨罐頭。pinecone 松果不能吃；birthplace、debate 不是食材。"
+            },
+            {
+              "no": 3,
+              "target": "birthplace",
+              "options": [
+                "birthday",
+                "birthrate",
+                "birthplace",
+                "debate"
+              ],
+              "answer": "birthplace",
+              "why": "它的「發源地」其實是加拿大，用 birthplace。birthday 生日、birthrate 出生率、debate 辯論，都不能等於一個國家。"
+            },
+            {
+              "no": 4,
+              "target": "be named after",
+              "options": [
+                "is named by",
+                "names after",
+                "is naming after",
+                "is named after"
+              ],
+              "answer": "is named after",
+              "why": "披薩「以……命名」是 be named after，用被動 is named after。is named by 是「被……取名」，罐頭品牌不會取名；names after、is naming after 主被動錯。"
+            },
+            {
+              "no": 5,
+              "target": "credit",
+              "options": [
+                "credit",
+                "debate",
+                "birthplace",
+                "credited"
+              ],
+              "answer": "credit",
+              "why": "gets the ___ for this idea 是「因這個點子得到讚揚（功勞）」，credit 當不可數名詞。credited 是動詞形，不能接在 the 後面；debate、birthplace 語意不合。"
+            },
+            {
+              "no": 6,
+              "target": "claim A as B",
+              "options": [
+                "claims",
+                "claim",
+                "claiming",
+                "debate"
+              ],
+              "answer": "claim",
+              "why": "claim A as B「聲稱 A 是 B」：聲稱披薩是自己的發明。主詞 restaurants 是複數、現在式用 claim。claims 是單數形；claiming 不能當主要動詞；debate 不能接 A as B。"
+            },
+            {
+              "no": 7,
+              "target": "debate",
+              "options": [
+                "debates",
+                "debating",
+                "debate",
+                "claim"
+              ],
+              "answer": "debate",
+              "why": "人們仍在「辯論」水果該不該放披薩，debate 接 whether 子句，主詞 people 用原形 debate。debates 是單數形；debating 不能當主要動詞；claim 後面不接 whether。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-30-p2",
+          "title": "A Gift for Mom",
+          "text": "Last weekend, I went to the mall to {1} a birthday gift for my mom. I wanted to buy her a scarf, but I bought a cookbook {2}. At the counter, I used my points to {3} a free gift bag. {4} taking the bus home, I walked so I could save money for a cake. Mom loved the cookbook, and that night she made a delicious dish from it. She said the success of the dinner should be {5} me.",
+          "sentences": [
+            {
+              "en": "Last weekend, I went to the mall to shop for a birthday gift for my mom.",
+              "zh": "上週末，我去購物中心買要送媽媽的生日禮物。"
+            },
+            {
+              "en": "I wanted to buy her a scarf, but I bought a cookbook instead.",
+              "zh": "我原本想買圍巾給她，結果反而買了一本食譜。"
+            },
+            {
+              "en": "At the counter, I used my points to claim a free gift bag.",
+              "zh": "在櫃檯，我用點數領取了一個免費的禮物袋。"
+            },
+            {
+              "en": "Instead of taking the bus home, I walked so I could save money for a cake.",
+              "zh": "我沒有搭公車回家，而是走路回去，這樣就能省錢買蛋糕。"
+            },
+            {
+              "en": "Mom loved the cookbook, and that night she made a delicious dish from it.",
+              "zh": "媽媽很喜歡那本食譜，那天晚上就用它做了一道好吃的菜。"
+            },
+            {
+              "en": "She said the success of the dinner should be credited to me.",
+              "zh": "她說這頓晚餐的成功應該歸功於我。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "shop for...",
+              "options": [
+                "shop",
+                "shopping for",
+                "shopped for",
+                "shop for"
+              ],
+              "answer": "shop for",
+              "why": "shop for...「買……」，to 後接原形 shop，還要加 for 才能接禮物。shop 少了 for；shopping for、shopped for 不能接在 to 後面。"
+            },
+            {
+              "no": 2,
+              "target": "instead",
+              "options": [
+                "instead",
+                "instead of",
+                "either",
+                "rather"
+              ],
+              "answer": "instead",
+              "why": "副詞 instead「作為替代，反而」放句尾：本來要買圍巾，結果改買食譜。instead of 後面一定要接名詞；either 用在否定句；rather 不能這樣單獨放句尾。"
+            },
+            {
+              "no": 3,
+              "target": "claim",
+              "options": [
+                "claims",
+                "claim",
+                "debate",
+                "claimed"
+              ],
+              "answer": "claim",
+              "why": "used my points to 後接原形，claim 當 vt.「領取」免費禮物袋。claims、claimed 不能接在 to 後面；debate 辯論不合。"
+            },
+            {
+              "no": 4,
+              "target": "instead of...",
+              "options": [
+                "Instead",
+                "In spite of",
+                "Instead of",
+                "Because"
+              ],
+              "answer": "Instead of",
+              "why": "Instead of＋V-ing「而非……」：沒有搭公車，而是走路。Instead 是副詞，不能直接接 taking；In spite of 是「儘管」，語意不合；Because 後面要接句子。"
+            },
+            {
+              "no": 5,
+              "target": "be credited to...",
+              "options": [
+                "credit to",
+                "credited for",
+                "crediting to",
+                "credited to"
+              ],
+              "answer": "credited to",
+              "why": "be credited to...「歸功於……」：晚餐的成功歸功於我，should be 後接過去分詞 credited to。credit to 少了 ed；credited for 介詞錯；crediting to 形式錯。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2026-12-31",
+      "label": "12/31",
+      "words": [
+        {
+          "en": "firework",
+          "kk": "ˋfaɪr͵wɝk",
+          "pos": "n.",
+          "zh": "煙火（恆用複數：fireworks [ˋfaɪr͵wɝks]）"
+        },
+        {
+          "en": "countdown",
+          "kk": "ˋkaʊnt͵daʊn",
+          "pos": "n.",
+          "zh": "倒數"
+        },
+        {
+          "en": "crowded",
+          "kk": "ˋkraʊdɪd",
+          "pos": "a.",
+          "zh": "擁擠的"
+        },
+        {
+          "en": "crowd",
+          "kk": "kraʊd",
+          "pos": "n. / vt. / vi.",
+          "zh": "n. 一群人；人群；vt. 擠滿；vi. 聚集"
+        },
+        {
+          "en": "appreciate",
+          "kk": "əˋpriʃɪ͵et",
+          "pos": "vi. / vt.",
+          "zh": "vi. （貨幣）升值；vt. 感激；欣賞"
+        },
+        {
+          "en": "behave",
+          "kk": "bɪˋhev",
+          "pos": "vi.",
+          "zh": "守規矩；表現"
+        },
+        {
+          "en": "celebration",
+          "kk": "͵sɛləˋbreʃən",
+          "pos": "n.",
+          "zh": "慶賀，頌揚，慶祝；祝賀",
+          "extra": true
+        },
+        {
+          "en": "workload",
+          "kk": "ˋwɝk͵lod",
+          "pos": "n.",
+          "zh": "工作量",
+          "extra": true
+        }
+      ],
+      "phrases": [
+        {
+          "en": "a fireworks display",
+          "zh": "煙火秀",
+          "example": "Did you see the fireworks display on New Year's Eve?",
+          "exampleZh": "你有看跨年夜的煙火秀嗎？"
+        },
+        {
+          "en": "count down",
+          "zh": "倒數",
+          "example": "The children counted down excitedly before the game started.",
+          "exampleZh": "遊戲開始前，孩子們興奮地倒數。"
+        },
+        {
+          "en": "be on duty",
+          "zh": "在執勤/值班中",
+          "example": "A doctor is on duty at the hospital all night.",
+          "exampleZh": "有一名醫生整晚都在醫院值班。"
+        },
+        {
+          "en": "look back on",
+          "zh": "回顧/回憶⋯⋯",
+          "example": "On the day he retired, Taylor couldn't help but look back on his long career.",
+          "exampleZh": "泰勒退休那天，他忍不住回顧自己漫長的職涯。"
+        },
+        {
+          "en": "look forward to + N/V-ing",
+          "zh": "期待……",
+          "example": "Shelly is looking forward to her birthday party.",
+          "exampleZh": "雪莉很期待她的生日派對。"
+        },
+        {
+          "en": "add to sth",
+          "zh": "增添某事物",
+          "example": "The fancy dress added to Wendy's charm.",
+          "exampleZh": "這件漂亮的洋裝增添了溫蒂的魅力。"
+        }
+      ],
+      "passages": [
+        {
+          "id": "2026-12-31-p1",
+          "title": "New Year's Eve in the City",
+          "text": "Last New Year's Eve, thousands of people {1} the square in front of City Hall. The streets nearby were so {2} that we could hardly move. Police officers were {3} all night to keep everyone safe. At 11:59:50, the big screen showed the {4}, and everyone began to {5} from ten. Then {6} lit up the sky over Taipei 101. The loud music {7} the excitement of the night. It was the best {8} I had ever been to.",
+          "sentences": [
+            {
+              "en": "Last New Year's Eve, thousands of people crowded the square in front of City Hall.",
+              "zh": "去年跨年夜，成千上萬的人擠滿了市政府前的廣場。"
+            },
+            {
+              "en": "The streets nearby were so crowded that we could hardly move.",
+              "zh": "附近的街道擁擠到我們幾乎動彈不得。"
+            },
+            {
+              "en": "Police officers were on duty all night to keep everyone safe.",
+              "zh": "警察整晚都在執勤，確保大家的安全。"
+            },
+            {
+              "en": "At 11:59:50, the big screen showed the countdown, and everyone began to count down from ten.",
+              "zh": "晚上 11 點 59 分 50 秒，大螢幕出現倒數，大家開始從十倒數。"
+            },
+            {
+              "en": "Then a fireworks display lit up the sky over Taipei 101.",
+              "zh": "接著，一場煙火秀照亮了台北 101 上空。"
+            },
+            {
+              "en": "The loud music added to the excitement of the night.",
+              "zh": "震耳的音樂為那一夜增添了興奮的氣氛。"
+            },
+            {
+              "en": "It was the best celebration I had ever been to.",
+              "zh": "那是我參加過最棒的慶祝活動。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "crowd",
+              "options": [
+                "crowded",
+                "crowding",
+                "crowds",
+                "behaved"
+              ],
+              "answer": "crowded",
+              "why": "crowd 當 vt.「擠滿」，直接接 the square；Last New Year's Eve 是過去，用 crowded。crowding 不能當主要動詞；crowds 時態錯；behaved 守規矩不能接廣場。"
+            },
+            {
+              "no": 2,
+              "target": "crowded",
+              "options": [
+                "crowd",
+                "crowded",
+                "crowds",
+                "crowding"
+              ],
+              "answer": "crowded",
+              "why": "so ___ that we could hardly move，were 後接形容詞 crowded「擁擠的」。crowd、crowds 是名詞或動詞；crowding 放在 were 後面變成街道在聚集，說不通。"
+            },
+            {
+              "no": 3,
+              "target": "be on duty",
+              "options": [
+                "in duty",
+                "at duty",
+                "on duty",
+                "for duty"
+              ],
+              "answer": "on duty",
+              "why": "警察整晚「在執勤」是 be on duty，固定用介詞 on。in、at、for 都不對。"
+            },
+            {
+              "no": 4,
+              "target": "countdown",
+              "options": [
+                "count down",
+                "counting",
+                "counted",
+                "countdown"
+              ],
+              "answer": "countdown",
+              "why": "the 後面要名詞，大螢幕顯示的是「倒數」countdown（名詞寫成一個字）。count down 分開寫是動詞片語；counting、counted 都不是這個名詞。"
+            },
+            {
+              "no": 5,
+              "target": "count down",
+              "options": [
+                "count down",
+                "countdown",
+                "counts down",
+                "counting down"
+              ],
+              "answer": "count down",
+              "why": "began to 後接原形動詞，從十「倒數」是 count down，要分開寫。countdown 是名詞；counts down、counting down 不能接在 to 後面。"
+            },
+            {
+              "no": 6,
+              "target": "a fireworks display",
+              "options": [
+                "a fireworks displays",
+                "a fireworks display",
+                "fireworks a display",
+                "a display fireworks"
+              ],
+              "answer": "a fireworks display",
+              "why": "照亮天空的是「一場煙火秀」a fireworks display：fireworks 恆用複數當修飾語，display 單數接 a。a 不能接 displays；後兩個字序錯。"
+            },
+            {
+              "no": 7,
+              "target": "add to sth",
+              "options": [
+                "added",
+                "adding to",
+                "added to",
+                "added on"
+              ],
+              "answer": "added to",
+              "why": "add to sth「增添某事物」：音樂為那一夜增添興奮，過去式 added to。只用 added 會變成「把興奮加進去」；adding to 不能當主要動詞；added on 介詞錯。"
+            },
+            {
+              "no": 8,
+              "target": "celebration",
+              "options": [
+                "celebrate",
+                "celebrated",
+                "celebrations",
+                "celebration"
+              ],
+              "answer": "celebration",
+              "why": "the best ___ I had ever been to 要單數名詞 celebration「慶祝活動」，主詞 It 是單數。celebrate、celebrated 是動詞；celebrations 是複數，和 It was 不一致。"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31-p2",
+          "title": "Grandpa's Year",
+          "text": "On the last night of the year, Grandpa likes to {1} the past twelve months. This year, his {2} at the bookstore was heavy because two workers left. But he {3} the help of his neighbors, who often brought him lunch. He also had some good news: the Japanese yen he saved for a trip had {4} against the Taiwan dollar. Next year, he is looking forward to {5} Japan with my grandmother. He also said that my little brother should learn to {6} at the dinner table. Then we all went outside to watch the {7} over the river with a large {8} of neighbors.",
+          "sentences": [
+            {
+              "en": "On the last night of the year, Grandpa likes to look back on the past twelve months.",
+              "zh": "每年的最後一晚，爺爺都喜歡回顧過去的十二個月。"
+            },
+            {
+              "en": "This year, his workload at the bookstore was heavy because two workers left.",
+              "zh": "今年因為有兩個員工離職，他在書店的工作量很重。"
+            },
+            {
+              "en": "But he appreciated the help of his neighbors, who often brought him lunch.",
+              "zh": "不過他很感激鄰居的幫忙，他們常常帶午餐給他。"
+            },
+            {
+              "en": "He also had some good news: the Japanese yen he saved for a trip had appreciated against the Taiwan dollar.",
+              "zh": "他也有個好消息：他為了旅行存下的日圓對台幣升值了。"
+            },
+            {
+              "en": "Next year, he is looking forward to visiting Japan with my grandmother.",
+              "zh": "明年，他很期待和奶奶一起去日本玩。"
+            },
+            {
+              "en": "He also said that my little brother should learn to behave at the dinner table.",
+              "zh": "他也說我弟弟應該學著在餐桌上守規矩。"
+            },
+            {
+              "en": "Then we all went outside to watch the fireworks over the river with a large crowd of neighbors.",
+              "zh": "接著我們全家到外面，和一大群鄰居一起看河上的煙火。"
+            }
+          ],
+          "blanks": [
+            {
+              "no": 1,
+              "target": "look back on",
+              "options": [
+                "look back on",
+                "look back",
+                "look forward to",
+                "look backs on"
+              ],
+              "answer": "look back on",
+              "why": "likes to 後接原形，「回顧」過去十二個月是 look back on。look back 少了 on 不能接受詞；look forward to 是期待未來，和 the past 矛盾；look backs on 形式錯。"
+            },
+            {
+              "no": 2,
+              "target": "workload",
+              "options": [
+                "workplace",
+                "workload",
+                "worker",
+                "workshop"
+              ],
+              "answer": "workload",
+              "why": "兩個員工離職，所以他的「工作量」很重：workload was heavy。workplace 工作場所、worker 工人、workshop 工作坊，都不能說 heavy because two workers left。"
+            },
+            {
+              "no": 3,
+              "target": "appreciate",
+              "options": [
+                "appreciating",
+                "appreciation",
+                "appreciated",
+                "behaved"
+              ],
+              "answer": "appreciated",
+              "why": "appreciate 當 vt.「感激」鄰居的幫忙，直接接 the help，過去式 appreciated。appreciating 不能當主要動詞；appreciation 是名詞；behaved 守規矩不能接受詞。"
+            },
+            {
+              "no": 4,
+              "target": "appreciate",
+              "options": [
+                "appreciation",
+                "behaved",
+                "crowded",
+                "appreciated"
+              ],
+              "answer": "appreciated",
+              "why": "主詞是日圓，against the Taiwan dollar 是對台幣，appreciate 當 vi.「（貨幣）升值」，had＋過去分詞 appreciated。appreciation 是名詞；behaved 守規矩、crowded 擠滿都不能形容貨幣。"
+            },
+            {
+              "no": 5,
+              "target": "look forward to + N/V-ing",
+              "options": [
+                "visiting",
+                "visit",
+                "visited",
+                "visits"
+              ],
+              "answer": "visiting",
+              "why": "look forward to＋N/V-ing「期待……」，to 是介系詞，後面接 V-ing：visiting Japan。visit、visited、visits 都不能接在這個 to 後面。"
+            },
+            {
+              "no": 6,
+              "target": "behave",
+              "options": [
+                "behavior",
+                "behave",
+                "behaves",
+                "behaving"
+              ],
+              "answer": "behave",
+              "why": "learn to 後接原形，behave「守規矩」：在餐桌上守規矩。behavior 是名詞；behaves、behaving 不能接在 to 後面。"
+            },
+            {
+              "no": 7,
+              "target": "firework",
+              "options": [
+                "firework",
+                "firewood",
+                "fireworks",
+                "fireman"
+              ],
+              "answer": "fireworks",
+              "why": "河上的「煙火」恆用複數 fireworks。firework 少了 s；firewood 柴火、fireman 消防員都不是要看的表演。"
+            },
+            {
+              "no": 8,
+              "target": "crowd",
+              "options": [
+                "crowded",
+                "crowds",
+                "crowding",
+                "crowd"
+              ],
+              "answer": "crowd",
+              "why": "a large ___ of neighbors 是「一大群」鄰居，crowd 當 n.「一群人；人群」，a 後接單數。crowded 是形容詞；crowds 是複數不能接 a；crowding 不是名詞。"
+            }
+          ]
+        }
+      ]
     }
   ]
 };
