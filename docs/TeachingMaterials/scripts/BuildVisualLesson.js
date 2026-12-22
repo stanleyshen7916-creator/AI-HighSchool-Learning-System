@@ -14,7 +14,7 @@
      footer: ["<li> 內容 html", ...],
      script: "這份教材自己的互動圖（呼叫 widget(...)）"
    }
-   card = { id:"F1", title, page, tags:["src"|"add"], say, formula,
+   card = { id:"F1", title, page, tags:["src"|"add"], say, formula,（widget 與 space 可省略：文科卡片不放互動圖）
             widget: { id, aria, rw, controls:[{ k, label, min, max, step }], play:{ k, dur } },
             space, trap,
             quiz: { q, answer:"b" | "a,c", multi, options:[{ c, text, why }] },
@@ -40,9 +40,17 @@ function figs(c) {
 
 function card(spec, sec, c, n) {
   const w = c.widget, q = c.quiz;
-  const ctl = (w.controls || []).map((x) => "          " + slider(w.id, x)).join("\n") +
+  const ctl = w && (w.controls || []).map((x) => "          " + slider(w.id, x)).join("\n") +
     (w.play ? '\n          <button class="play" type="button" data-play="' + w.play.k + '" data-dur="' + (w.play.dur || 4000) + '">▶ 播放</button>' : "") +
     (w.extra ? "\n          " + w.extra : "");
+  const viz = w ? `
+      <div class="viz" id="${w.id}">
+        <div class="cv"><canvas aria-label="${esc(w.aria)}"></canvas></div>
+        <div class="ctl">
+${ctl}
+        </div>
+        <p class="out" data-out></p>
+      </div>` : "";
   const opts = q.options.map((o) => '          <button type="button" data-c="' + o.c + '"' + (q.multi ? ' aria-pressed="false"' : "") +
     (o.why ? ' data-why="' + esc(o.why) + '"' : "") + ">" + o.text + "</button>").join("\n");
   const solCtl = (c.sol.controls || []).map((x) => slider(c.sol.id, x)).join("");
@@ -51,17 +59,9 @@ function card(spec, sec, c, n) {
     <article class="card" id="${c.id}" data-ahs-formula="${spec.unit}-${sec.id}-${c.id}" data-ahs-source="${esc(c.page || "")}">
       <div class="card-h"><span class="code">${sec.id} · ${c.id}</span><h3>${c.title}</h3>${c.page ? '<span class="pg">' + c.page + "</span>" : ""}${(c.tags || ["src"]).map((t) => TAG[t]).join("")}</div>
       <div class="say"><span class="who">老師說</span><p>${c.say}</p></div>
-      ${figs(c)}<div class="formula">${c.formula}</div>
-      <div class="viz" id="${w.id}">
-        <div class="cv"><canvas aria-label="${esc(w.aria)}"></canvas></div>
-        <div class="ctl">
-${ctl}
-        </div>
-        <p class="out" data-out></p>
-      </div>
+      ${figs(c)}<div class="formula">${c.formula}</div>${viz}
       <div class="notes">
-        <div class="space"><b>空間感</b>${c.space}</div>
-        <div class="trap"><b>常見錯誤</b>${c.trap}</div>
+${c.space ? `        <div class="space"><b>空間感</b>${c.space}</div>\n` : ""}        <div class="trap"><b>常見錯誤</b>${c.trap}</div>
       </div>
       <div class="qc" data-q="${c.id}">
         <p class="q"><b>小試身手</b>${q.q}</p>
