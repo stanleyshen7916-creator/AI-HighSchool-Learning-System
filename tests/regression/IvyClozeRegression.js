@@ -40,7 +40,7 @@ console.log("\n[1] 資料");
   const tokens = (s) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean);
   D.days.forEach((day) => {
     const L = day.label;
-    check(L + "：有單字、片語、文章", day.words.length > 0 && day.phrases.length > 0 && day.passages.length > 0);
+    check(L + "：有單字、片語、文章", day.words.length > 0 && Array.isArray(day.phrases) && day.passages.length > 0); /* 講義當天沒有片語時 phrases 為空陣列 */
     check(L + "：單字都有音標、詞性、中文", day.words.every((w) => w.en && w.kk && w.pos && w.zh));
     check(L + "：片語都有中文與例句", day.phrases.every((p) => p.en && p.zh && p.example && p.exampleZh));
     const targets = [];
@@ -81,9 +81,12 @@ console.log("\n[3] 元件");
   const root = AHS.IvyCloze.create();
   document.body.appendChild(root);
   const tabs = [...root.querySelectorAll(".ic-tab")];
-  const last = D.days[D.days.length - 1];
+  const now = new Date();
+  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  const shown = Math.max(0, D.days.filter((d) => d.id <= today).length - 1);
+  const last = D.days[shown]; /* 預設顯示的那一天 */
   check("日期分頁＝每天一個＋「全部」", tabs.length === D.days.length + 1 && tabs[tabs.length - 1].textContent === "全部");
-  check("預設顯示最新一天", tabs[D.days.length - 1].classList.contains("is-active") &&
+  check("預設顯示今天或之前最近一天", tabs[shown].classList.contains("is-active") &&
     root.querySelectorAll(".ic-day").length === 1 && root.querySelector(".ic-day__title").textContent.indexOf(last.label) === 0);
   check("單字與片語預設收合", root.querySelector(".ic-vocab") && !root.querySelector(".ic-vocab").open);
   check("單字與片語數量正確", root.querySelectorAll("li.ic-word").length === last.words.length && root.querySelectorAll("li.ic-phrase").length === last.phrases.length);
