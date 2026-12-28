@@ -1,100 +1,72 @@
-/* js/components/PetWidget.js — Sprint AI-134（真實 PO 需求）：首頁飼養
-   寵物小遊戲。續（PO 回饋二輪）：
-   1) 寵物不要獨立成首頁另一個項目 — 改插進 Hero Card 的
-      .hero-card__figure，巧巧老師左邊（見 js/components/HeroCard.js／
-      js/pages/AppHome.js buildHome() 如何把 create() 的回傳值插進去）。
-   2) 已選寵物畫面不需要名稱/階段文字＋進度條 — 只需要在寵物圖案旁邊顯示
-      完成度 %；寵物圖案比巧巧老師略小（見 css/pages/home.css 的
-      .hero-card__pet-mini 尺寸，對照 .qiaoqiao-full--md）。
-
-   讀取 AHS.PetRuntime（Single Source：寵物選擇 + 由
-   AHS.StatisticsRuntime.overallMaterialCompletion() 換算出的成長狀態，
-   本檔案完全不重新計算完成度），畫面分兩種狀態：
-   1) 尚未選擇寵物 — 顯示可選圖案（AHS.PetArt 引用 assets/pets/ 真實插
-      畫），點擊即選定並立即持久化（AHS.PetRuntime.selectSpecies()）。
-   2) 已選擇寵物 — 顯示目前成長階段的寵物圖案 + 完成度 % 小標籤。巧巧
-      老師的每日飼養提醒文字由 Hero Card 自己的提醒泡泡顯示（同一份
-      AHS.PetRuntime.tipMessage()，不在這裡重複畫一次），避免同一張 Hero
-      卡片裡出現兩個內容重複的泡泡。可點擊「換一隻寵物」小字連結回到選
-      擇畫面重新選。
-
-   同一個 Home Section 內用 refresh(body) 局部重繪（與既有
-   js/components/MaterialReviewQueue.js 的 refresh() 樣式一致），不需要
-   整頁重新載入。PascalCase component under window.AHS. */
+/* js/components/PetWidget.js — 首頁電子恐龍（插在 Hero Card 的 .hero-card__figure，
+   巧巧老師左邊，見 js/pages/AppHome.js）。狀態與規則全在 AHS.PetRuntime，本檔只畫畫面。
+   每次重畫順便把 Hero Card 的巧巧老師提醒泡泡更新成同一份 tipMessage()。 */
 window.AHS = window.AHS || {};
 AHS.PetWidget = (function () {
   "use strict";
   var el = (window.AHS && AHS.UI) ? AHS.UI.el : undefined; /* EO-S7.0-HOTFIX-001: never throw at load time */
 
-  /* 選寵物畫面的預覽圖固定用 40%（幼年・2）— 兩種寵物在這個階段都已經
-     孵化、體態最可愛討喜，比顯示蛋（10%）更適合當作選擇畫面的預覽圖。 */
-  var OPTION_PREVIEW_PERCENT = 40;
+  var BARS = [["food", "飽食"], ["mood", "心情"], ["clean", "清潔"], ["energy", "體力"]];
 
-  function speciesOption(species, onPick) {
-    var btn = el("button", { type: "button", class: "pet-widget__option" }, [
-      el("span", { class: "pet-widget__option-art", html: AHS.PetArt.render(species.id, OPTION_PREVIEW_PERCENT) }),
-      el("span", { class: "pet-widget__option-name", text: species.name })
-    ]);
-    btn.addEventListener("click", function () { onPick(species.id); });
-    return btn;
-  }
-
-  /* syncHeroBubble() — Hero Card 本身只在頁面初次載入時渲染一次（見
-     js/pages/AppHome.js 的 applyPetTip()，與這個 Home 上其他 Widget 一
-     樣，本專案沒有整頁 Live-render 機制）。學生在同一個 Session 內第一
-     次選寵物時，若不順手更新已經畫在畫面上的泡泡文字，會出現「剛選好
-     寵物，上面的提醒卻還是舊的通用文案」這種真實可見的不一致——所以在
-     這裡直接找到既有的 Hero Card 泡泡 DOM 節點更新文字，沿用與
-     AppHome.js 完全相同的 AHS.PetRuntime.tipMessage()（Single Source，
-     不是另外一套文案）。找不到 Hero Card（理論上不會發生，PetWidget 只
-     掛在首頁）時安全地什麼都不做，不丟例外。 */
   function syncHeroBubble() {
     var msg = AHS.PetRuntime.tipMessage();
-    if (!msg) { return; }
     var titleEl = document.querySelector(".hero-card__bubble-title");
     var textEl = document.querySelector(".hero-card__bubble-text");
     if (titleEl) { titleEl.textContent = msg.title; }
     if (textEl) { textEl.textContent = msg.text; }
   }
 
-  function pickerView(body, refresh) {
-    body.appendChild(el("div", { class: "pet-widget__options" },
-      AHS.PetRuntime.listSpecies().map(function (species) {
-        return speciesOption(species, function (id) {
-          AHS.PetRuntime.selectSpecies(id);
-          syncHeroBubble();
-          refresh(body, false);
-        });
-      })));
+  function bar(status, key, label) {
+    var fill = el("span", { class: "pet-widget__fill" + (status[key] < 40 ? " pet-widget__fill--low" : "") });
+    fill.style.width = status[key] + "%";
+    return el("div", { class: "pet-widget__bar", "data-stat": key, "aria-label": label + " " + status[key] }, [
+      el("span", { class: "pet-widget__bar-label", text: label }),
+      el("span", { class: "pet-widget__track" }, [fill])
+    ]);
   }
 
-  function displayView(body, refresh) {
-    var growth = AHS.PetRuntime.growth();
-    var changeBtn = el("button", { type: "button", class: "pet-widget__change", text: "換一隻寵物" });
-    changeBtn.addEventListener("click", function () { refresh(body, true); });
-
-    body.appendChild(el("div", { class: "pet-widget__stage" }, [
-      el("span", { class: "pet-widget__stage-art", html: AHS.PetArt.render(growth.speciesId, growth.percent) }),
-      el("span", { class: "pet-widget__stage-pct", text: "完成度 " + growth.percent + "%" }),
-      changeBtn
-    ]));
+  function actionButton(body, action, text) {
+    var btn = el("button", { type: "button", class: "pet-widget__action", "data-action": action, text: text });
+    btn.addEventListener("click", function () {
+      var result = AHS.PetRuntime.act(action);
+      render(body, result.message, result.ok);
+      syncHeroBubble();
+      var again = body.querySelector('[data-action="' + action + '"]');
+      if (again) { again.focus(); }
+    });
+    return btn;
   }
 
-  function refresh(body, forcePicker) {
+  function render(body, message, happy) {
+    var s = AHS.PetRuntime.status();
+    var growth = s.nextExp === null ? "成長值 " + s.exp + "（已成熟）" : "成長值 " + s.exp + " / " + s.nextExp;
+    var stageClass = "pet-widget__art" + (s.sleeping ? " pet-widget__art--sleeping" : (happy ? " pet-widget__art--happy" : ""));
     body.innerHTML = "";
-    var selected = !forcePicker && AHS.PetRuntime.getSelectedSpecies();
-    if (selected) { displayView(body, refresh); } else { pickerView(body, refresh); }
+    [
+      el("div", { class: "pet-widget__head" }, [
+        el("strong", { class: "pet-widget__name", text: "恐龍 " + s.stageLabel }),
+        el("span", { class: "pet-widget__kibble", text: "飼料 " + s.kibble })
+      ]),
+      el("div", { class: "pet-widget__scene" }, [
+        el("span", { class: stageClass, html: AHS.PetArt.render(s.stageIndex) }),
+        s.sleeping ? el("span", { class: "pet-widget__zzz", text: "Zzz" }) : null
+      ].filter(Boolean)),
+      el("p", { class: "pet-widget__message", role: "status", text: message || growth }),
+      el("div", { class: "pet-widget__bars" }, BARS.map(function (b) { return bar(s, b[0], b[1]); })),
+      el("div", { class: "pet-widget__actions" }, [
+        actionButton(body, "feed", "餵食"),
+        actionButton(body, "play", "玩耍"),
+        actionButton(body, "bath", "洗澡"),
+        actionButton(body, "sleep", s.sleeping ? "叫醒" : "睡覺")
+      ]),
+      el("p", { class: "pet-widget__rule", text: "測驗每答對 1 題＝飼料 1 份" })
+    ].forEach(function (node) { body.appendChild(node); });
   }
 
-  /* create() — Sprint AI-134 續：插進 js/components/HeroCard.js 的
-     .hero-card__figure，巧巧老師左邊、尺寸比她略小（見
-     css/pages/home.css 的 .hero-card__pet-mini）。內部 .pet-widget__*
-     這些 class 大致沿用（PetGameRegression.js 與 Playwright 都是抓這些
-     class），只是拿掉了名稱/進度條，換成完成度 % 小標籤。 */
   function create() {
     var body = el("div", { class: "pet-widget__body" });
-    refresh(body, false);
-    return el("div", { class: "hero-card__pet-mini pet-widget", "aria-label": "飼養寵物" }, [body]);
+    render(body);
+    return el("div", { class: "hero-card__pet-mini pet-widget", "aria-label": "電子恐龍" }, [body]);
   }
 
   return { create: create };

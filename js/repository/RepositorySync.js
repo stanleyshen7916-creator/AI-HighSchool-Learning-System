@@ -27,7 +27,8 @@ AHS.RepositorySync = (function () {
       { name: "KnowledgeMasteryRuntime", runtime: AHS.KnowledgeMasteryRuntime },
       { name: "SettingsRuntime", runtime: AHS.SettingsRuntime },
       { name: "MonthExamRuntime", runtime: AHS.MonthExamRuntime },
-      { name: "QuestionBankRuntime", runtime: AHS.QuestionBankRuntime }
+      { name: "QuestionBankRuntime", runtime: AHS.QuestionBankRuntime },
+      { name: "PetRuntime", runtime: AHS.PetRuntime }
     ];
   }
 
