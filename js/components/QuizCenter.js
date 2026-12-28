@@ -144,6 +144,7 @@ AHS.QuizCenter = (function () {
 
     /* 2026-12-14：交卷作答過的題記下來，之後（含隔天）不再抽。 */
     function recordDone(graded) {
+      if (AHS.PetRuntime) { AHS.PetRuntime.reward(graded.correctCount); }
       if (AHS.QuestionBankRuntime && typeof AHS.QuestionBankRuntime.recordDone === "function") {
         AHS.QuestionBankRuntime.recordDone((graded.results || []).map(function (r) { return r.questionId; }));
       }

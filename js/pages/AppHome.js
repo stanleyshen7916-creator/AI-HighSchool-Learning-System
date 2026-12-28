@@ -127,15 +127,10 @@ window.AHS = window.AHS || {};
     return built || undefined;
   }
 
-  /* Sprint AI-134（真實 PO 需求）："巧巧老師的小提醒可以與寵物飼養結合，
-     進行每日飼養提醒" — 選了寵物之後，Hero Card 既有的巧巧老師提醒泡泡
-     文字改為寵物飼養主題（AHS.PetRuntime.growth().hint，會隨真實教材
-     完成度變化，不是固定文字）；尚未選寵物前保持 AppConfig 原本的通用
-     提醒文字不變（誠實反映「還沒開始養」，不假裝已經有寵物內容）。 */
+  /* Hero Card 的巧巧老師提醒泡泡改報電子恐龍目前最需要什麼（AHS.PetRuntime.tipMessage()）。 */
   function applyPetTip() {
     if (!AHS.PetRuntime || typeof AHS.PetRuntime.tipMessage !== "function") { return; }
     var msg = AHS.PetRuntime.tipMessage();
-    if (!msg) { return; }
     AHS.AppConfig.hero.tipTitle = msg.title;
     AHS.AppConfig.hero.tip = msg.text;
   }

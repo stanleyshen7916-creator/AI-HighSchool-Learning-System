@@ -729,6 +729,7 @@ AHS.MonthExamRuntime = (function () {
     cancelBackup();
     syncWrong(result);
     pushResult(result);
+    if (AHS.PetRuntime) { AHS.PetRuntime.reward(result.correct); }
     return result;
   }
 
