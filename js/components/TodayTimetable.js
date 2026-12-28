@@ -1,5 +1,6 @@
 /* js/components/TodayTimetable.js — 首頁「今日學習」：依星期顯示當天課表（AHS.TimetableData）。
-   週末顯示下一個上課日（星期一）供預習。目前 Workspace 不是課表所屬的學校／學期時回傳 null。 */
+   週末顯示下一個上課日（星期一）供預習。
+   各科可勾選「已完成」，紀錄交給 AHS.StudyCheckinRuntime，下方列出近 7 天。目前 Workspace 不是課表所屬的學校／學期時回傳 null。 */
 window.AHS = window.AHS || {};
 AHS.TodayTimetable = (function () {
   "use strict";
@@ -35,34 +36,96 @@ AHS.TodayTimetable = (function () {
     ]);
   }
 
-  function reviewList(list) {
-    var names = [];
+  function subjectCodes(list) {
+    var codes = [];
     list.forEach(function (b) {
-      var subj = b.course.subject && AHS.Subjects ? AHS.Subjects[b.course.subject] : null;
-      if (subj && names.indexOf(subj.name) === -1) { names.push(subj.name); }
+      var code = b.course.subject;
+      if (code && AHS.Subjects && AHS.Subjects[code] && codes.indexOf(code) === -1) { codes.push(code); }
     });
-    return names.join("、");
+    return codes;
   }
+
+  function dayPlan(data, date) {
+    var weekday = date.getDay();
+    var isSchoolDay = !!data.days[weekday];
+    var day = isSchoolDay ? weekday : 1;
+    var list = blocks(data, day);
+    return { isSchoolDay: isSchoolDay, day: day, list: list, codes: subjectCodes(list) };
+  }
+
+  function doneCount(runtime, date, codes) {
+    var done = runtime.doneCodes(runtime.dayKey(date));
+    return codes.filter(function (c) { return done.indexOf(c) !== -1; }).length;
+  }
+
+  /* 近 7 天（不含今天）有勾選紀錄的日子。 */
+  function history(data, runtime, today) {
+    var items = [];
+    for (var i = 1; i <= 7; i += 1) {
+      var date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      var codes = dayPlan(data, date).codes;
+      var n = doneCount(runtime, date, codes);
+      if (n) { items.push((date.getMonth() + 1) + "/" + date.getDate() + "（" + WEEKDAYS[date.getDay()] + "）" + n + "/" + codes.length); }
+    }
+    return items.length ? "近 7 天紀錄：" + items.join("、") : "近 7 天還沒有完成紀錄。";
+  }
+
+  var SYNC_TEXT = { saved: "紀錄已儲存到雲端。", pending: "紀錄尚未存到雲端，關掉分頁會消失。", local: "目前無法連雲端，紀錄只保留在這個分頁。" };
 
   function create(now) {
     var data = AHS.TimetableData;
-    if (!data || !applies(data)) { return null; }
-    var today = (now || new Date()).getDay();
-    var isSchoolDay = !!data.days[today];
-    var day = isSchoolDay ? today : 1;
-    var list = blocks(data, day);
-    var summary = isSchoolDay
-      ? "今天要複習：" + reviewList(list)
-      : "今天沒有課。下次上課是星期一，可以先預習：" + reviewList(list);
+    var runtime = AHS.StudyCheckinRuntime;
+    if (!data || !runtime || !applies(data)) { return null; }
+    var card = el("section", { class: "card timetable", "aria-label": "今日學習" }, []);
 
-    return el("section", { class: "card timetable", "aria-label": "今日學習" }, [
-      el("div", { class: "card__head" }, [
-        el("h2", { class: "card__title", text: "今日學習" }),
-        el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[day] + "課表" })
-      ]),
-      el("p", { class: "timetable__summary", text: summary }),
-      el("ul", { class: "timetable__list" }, list.map(function (b) { return row(data, b); }))
-    ]);
+    function render() {
+      var today = now || new Date();
+      var plan = dayPlan(data, today);
+      var key = runtime.dayKey(today);
+      var done = runtime.doneCodes(key);
+      var count = doneCount(runtime, today, plan.codes);
+      var summary = (plan.isSchoolDay ? "今天要複習" : "今天沒有課。下次上課是星期一，可以先預習") +
+        "（已完成 " + count + "/" + plan.codes.length + "）";
+
+      var toggles = plan.codes.map(function (code) {
+        var isDone = done.indexOf(code) !== -1;
+        var button = el("button", {
+          type: "button",
+          class: "timetable__check" + (isDone ? " is-done" : ""),
+          "data-subject": code,
+          "aria-pressed": isDone ? "true" : "false",
+          text: (isDone ? "✓ " : "") + AHS.Subjects[code].name
+        });
+        button.addEventListener("click", function () {
+          runtime.set(key, code, !isDone);
+          render();
+          var same = card.querySelector('[data-subject="' + code + '"]');
+          if (same) { same.focus(); }
+        });
+        return button;
+      });
+
+      card.textContent = "";
+      [
+        el("div", { class: "card__head" }, [
+          el("h2", { class: "card__title", text: "今日學習" }),
+          el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[plan.day] + "課表" })
+        ]),
+        el("p", { class: "timetable__summary", text: summary }),
+        el("div", { class: "timetable__checks" }, toggles),
+        el("p", { class: "timetable__note", text: "念完一科就點一下。" + SYNC_TEXT[runtime.syncState()] }),
+        el("ul", { class: "timetable__list" }, plan.list.map(function (b) { return row(data, b); })),
+        el("p", { class: "timetable__note", text: history(data, runtime, today) })
+      ].forEach(function (node) { card.appendChild(node); });
+    }
+
+    render();
+    /* 雲端寫入完成後更新狀態文字；卡片已被重畫換掉就解除監聽。 */
+    window.addEventListener("ahs:study-checkin-synced", function onSynced() {
+      if (!card.isConnected) { window.removeEventListener("ahs:study-checkin-synced", onSynced); return; }
+      render();
+    });
+    return card;
   }
 
   return { create: create };
