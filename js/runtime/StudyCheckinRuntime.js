@@ -1,0 +1,140 @@
+/* js/runtime/StudyCheckinRuntime.js — 「今日學習」各科完成紀錄（自己勾選）。
+   一天一筆：{ 科目代碼: { done: true/false, at: 毫秒 } }。
+   存 sessionStorage（PersistenceAdapter）＋ Supabase study_checkins（一位學生一天一列）。
+   合併規則：逐科比 at，新的為準，所以取消勾選與換裝置都不會互相蓋掉。 */
+window.AHS = window.AHS || {};
+AHS.StudyCheckinRuntime = (function () {
+  "use strict";
+
+  var STORAGE_KEY = "studyCheckins";
+  var TABLE = "study_checkins";
+  var HISTORY_DAYS = 14;
+
+  function dayKey(date) {
+    var d = date || new Date();
+    function pad(n) { return n < 10 ? "0" + n : String(n); }
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  /* 外來資料（暫存、雲端）逐欄檢查。 */
+  function sanitize(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object") { return out; }
+    Object.keys(raw).forEach(function (code) {
+      var v = raw[code];
+      if (v && typeof v.done === "boolean" && typeof v.at === "number") { out[code] = { done: v.done, at: v.at }; }
+    });
+    return out;
+  }
+
+  function merge(a, b) {
+    var out = sanitize(a);
+    var other = sanitize(b);
+    Object.keys(other).forEach(function (code) {
+      if (!out[code] || other[code].at > out[code].at) { out[code] = other[code]; }
+    });
+    return out;
+  }
+
+  /* { days: { "YYYY-MM-DD": entry }, pending: { "YYYY-MM-DD": true } } — pending 是還沒寫進雲端的日期。 */
+  function load() {
+    var adapter = AHS.PersistenceAdapter;
+    var raw = adapter && typeof adapter.load === "function" ? adapter.load(STORAGE_KEY) : null;
+    return { days: (raw && raw.days) || {}, pending: (raw && raw.pending) || {} };
+  }
+
+  function save(store) {
+    if (AHS.PersistenceAdapter && typeof AHS.PersistenceAdapter.save === "function") {
+      AHS.PersistenceAdapter.save(STORAGE_KEY, store);
+    }
+  }
+
+  function doneCodes(day) {
+    var entry = sanitize(load().days[day]);
+    return Object.keys(entry).filter(function (code) { return entry[code].done; });
+  }
+
+  function cloud() {
+    if (!AHS.SyncBridge || typeof AHS.SyncBridge.isConfigured !== "function" || !AHS.SyncBridge.isConfigured()) { return null; }
+    var identity = AHS.SyncBridge.identity();
+    if (!identity || !AHS.RepositoryFactory) { return null; }
+    return { identity: identity, repo: AHS.RepositoryFactory.create() };
+  }
+
+  function announce() {
+    if (typeof window.dispatchEvent === "function" && typeof window.CustomEvent === "function") {
+      window.dispatchEvent(new window.CustomEvent("ahs:study-checkin-synced"));
+    }
+  }
+
+  function rowQuery(c, day) { return "student_profile_id=eq." + c.identity.studentProfileId + "&day=eq." + day; }
+
+  function pushDay(c, day) {
+    return c.repo.read(TABLE, rowQuery(c, day)).then(function (r) {
+      if (r.error) { return r; }
+      var row = r.data && r.data[0];
+      var subjects = merge(row && row.subjects, load().days[day]);
+      if (row) { return c.repo.update(TABLE, rowQuery(c, day), { subjects: subjects }); }
+      return c.repo.insert(TABLE, { user_id: c.identity.userId,
+        student_profile_id: c.identity.studentProfileId, day: day, subjects: subjects });
+    }).then(function (r) {
+      if (r && r.error) { throw r.error; }
+      var store = load();
+      delete store.pending[day];
+      save(store);
+    });
+  }
+
+  /* 寫入排隊執行，避免連點時同時新增兩列。失敗的日期留在 pending，下次再送。 */
+  var queue = Promise.resolve();
+  function push() {
+    var c = cloud();
+    if (!c) { return queue; }
+    queue = queue.then(function () {
+      return Object.keys(load().pending).reduce(function (chain, day) {
+        return chain.then(function () { return pushDay(c, day); });
+      }, Promise.resolve());
+    }).then(announce, function (err) {
+      if (window.console && console.warn) { console.warn("StudyCheckinRuntime: 雲端儲存失敗 —", err); }
+      announce();
+    });
+    return queue;
+  }
+
+  function set(day, code, done) {
+    var store = load();
+    var entry = sanitize(store.days[day]);
+    entry[code] = { done: !!done, at: Date.now() };
+    store.days[day] = entry;
+    store.pending[day] = true;
+    save(store);
+    return push();
+  }
+
+  /* 頁面載入時（RepositorySync）：併入最近的雲端紀錄，再補送沒寫成功的。 */
+  function pullFromRepository() {
+    var c = cloud();
+    if (!c) { return Promise.resolve({ pulled: 0 }); }
+    var since = dayKey(new Date(Date.now() - HISTORY_DAYS * 86400000));
+    return c.repo.read(TABLE, "student_profile_id=eq." + c.identity.studentProfileId + "&day=gte." + since).then(function (r) {
+      if (r.error || !Array.isArray(r.data)) { return { pulled: 0, error: r.error }; }
+      var store = load();
+      r.data.forEach(function (row) { store.days[row.day] = merge(store.days[row.day], row.subjects); });
+      save(store);
+      push();
+      return { pulled: r.data.length };
+    });
+  }
+
+  return {
+    dayKey: dayKey,
+    doneCodes: doneCodes,
+    set: set,
+    /* "saved" 已在雲端／"pending" 只在這個分頁／"local" 沒有雲端可存。 */
+    syncState: function () {
+      if (!cloud()) { return "local"; }
+      return Object.keys(load().pending).length ? "pending" : "saved";
+    },
+    pullFromRepository: pullFromRepository
+  };
+})();
