@@ -143,7 +143,10 @@ window.AHS = window.AHS || {};
     applyPetTip();
 
     var hero = AHS.HeroCard.create(AHS.AppConfig, {
-      onStart: function () { /* Mock event — no real navigation yet. */ },
+      onStart: function () {
+        var card = document.querySelector(".timetable");
+        if (card && card.scrollIntoView) { card.scrollIntoView({ behavior: "smooth", block: "start" }); }
+      },
       onContinue: function () { /* Mock event — no real navigation yet. */ }
     });
 
@@ -221,6 +224,7 @@ window.AHS = window.AHS || {};
        6 個區塊仍是原本那 6 個，沒有變動。 */
     var main = el("div", { class: "home__main" }, [
       hero,
+      (AHS.TodayTimetable ? AHS.TodayTimetable.create() : null),
       AHS.TodayMission.create(buildTodayMissionModel()),
       /* Sprint AI-121 AI-121-01/19: 學習成效總覽 — real Learning Outcome
          (Knowledge Mastery/Growth/Weakness), never reading completion. */
