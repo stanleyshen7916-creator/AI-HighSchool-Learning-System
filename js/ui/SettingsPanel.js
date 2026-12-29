@@ -184,6 +184,9 @@ AHS.SettingsPanel = (function () {
     return el("p", { class: "settings-panel__info", text: lines.join("｜") });
   }
 
+  /* 目前這個面板的重算函式：首頁在教材內容晚到時用 refresh() 更新題數。 */
+  var currentRefresh = null;
+
   function repositorySection() {
     var countLine = el("p", { class: "settings-panel__info" });
     var workspaceLine = el("div", { class: "settings-panel__repo-workspace" });
@@ -202,6 +205,7 @@ AHS.SettingsPanel = (function () {
       if (line) { statusBlock.appendChild(line); }
     }
     refreshCounts();
+    currentRefresh = refreshCounts;
 
     var reloadBtn = el("button", { type: "button", class: "settings-panel__btn", text: "重新載入 Repository" });
     reloadBtn.addEventListener("click", function () {
@@ -346,5 +350,8 @@ AHS.SettingsPanel = (function () {
     return { root: overlay, open: open, close: close };
   }
 
-  return { create: create };
+  return {
+    create: create,
+    refresh: function () { if (currentRefresh) { currentRefresh(); } }
+  };
 })();

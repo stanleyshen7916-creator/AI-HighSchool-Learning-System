@@ -282,10 +282,23 @@ window.AHS = window.AHS || {};
      Components are never created before AppShell's dependencies exist.
      On core-load failure (e.g. a 404'd script), show a diagnostic
      instead of a white page. */
+  /* 2026-12-29 首頁先顯示：畫面只需要教材索引（清單、進度、錯題都不看內容檔），所以先 init()，
+     題目與總結內容改在背景下載，到齊後再匯入題庫。之前要等全部內容檔下載完才畫首頁。 */
+  function loadContentInBackground() {
+    var S = AHS.TeachingMaterialSource;
+    if (!S) { return; }
+    S.ready(S.union(S.workspaceIds(), S.wrongBookIds()), function () {
+      var L = AHS.TeachingMaterialLoader;
+      if (L && typeof L.importContent === "function") { L.importContent(); }
+      if (AHS.SettingsPanel && typeof AHS.SettingsPanel.refresh === "function") { AHS.SettingsPanel.refresh(); }
+    });
+  }
+
   function guardedInit() {
     if (coreReady()) {
-      /* queue 9.4 T5: the page's teaching-material content first (synchronous no-op while the full data file is on the page). */
-      if (AHS.TeachingMaterialSource) { AHS.TeachingMaterialSource.ready(AHS.TeachingMaterialSource.union(AHS.TeachingMaterialSource.workspaceIds(), AHS.TeachingMaterialSource.wrongBookIds()), init); } else { init(); }
+      init();
+      /* init() 在未登入時會轉往登入頁，那時不必下載任何內容。 */
+      if (document.querySelector(".home")) { loadContentInBackground(); }
       return;
     }
     var app = document.getElementById("app");

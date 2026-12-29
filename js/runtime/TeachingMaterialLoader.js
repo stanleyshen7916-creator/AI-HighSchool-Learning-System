@@ -765,6 +765,17 @@ AHS.TeachingMaterialLoader = (function () {
     loadMaterialRepository(idMap);
   }
 
+  /* importContent() — 2026-12-29: for a page that rendered before its content files arrived (首頁). load() already
+     made the material records from the index; this imports the Exam-Mode questions / QuestionBank of whatever content
+     is there now. Safe to call again: loadQuestions() skips an exam that is already imported. */
+  function importContent() {
+    var idMap = loadIdMap();
+    var deleted = pendingDeleted();
+    sourceEntries().forEach(function (entry) {
+      if (entry && deleted.indexOf(entry.materialId) === -1) { loadEntry(entry, idMap); }
+    });
+  }
+
   /* reset() — test helper only; mirrors every Runtime's own reset(),
      never called anywhere in the running app. */
   function reset() {
@@ -803,6 +814,7 @@ AHS.TeachingMaterialLoader = (function () {
        Assessment Mode split directly (same function loadQuestions()/
        loadMaterialRepositoryEntry() already call internally above — not
        a second implementation for tests to drift from). */
-    pullFromRepository: pullFromRepository
+    pullFromRepository: pullFromRepository,
+    importContent: importContent
   };
 })();
