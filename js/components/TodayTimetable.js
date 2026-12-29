@@ -1,6 +1,6 @@
 /* js/components/TodayTimetable.js — 首頁「今日學習」：依星期顯示當天課表（AHS.TimetableData）。
-   週末顯示下一個上課日（星期一）供預習。
-   各科可勾選「已完成」，紀錄交給 AHS.StudyCheckinRuntime，下方列出近 7 天。目前 Workspace 不是課表所屬的學校／學期時回傳 null。 */
+   每天的任務（考科＋常春藤英文）可勾選；沒完成的累積到週末補做，並有每週檢討與「老師教到哪」
+   （AHS.StudyPlanRuntime 計算，紀錄交給 AHS.StudyCheckinRuntime）。目前 Workspace 不是課表所屬的學校／學期時回傳 null。 */
 window.AHS = window.AHS || {};
 AHS.TodayTimetable = (function () {
   "use strict";
@@ -36,38 +36,121 @@ AHS.TodayTimetable = (function () {
     ]);
   }
 
-  function subjectCodes(list) {
-    var codes = [];
-    list.forEach(function (b) {
-      var code = b.course.subject;
-      if (code && AHS.Subjects && AHS.Subjects[code] && codes.indexOf(code) === -1) { codes.push(code); }
-    });
-    return codes;
-  }
-
   function dayPlan(data, date) {
-    var weekday = date.getDay();
-    var isSchoolDay = !!data.days[weekday];
-    var day = isSchoolDay ? weekday : 1;
-    var list = blocks(data, day);
-    return { isSchoolDay: isSchoolDay, day: day, list: list, codes: subjectCodes(list) };
+    var plan = AHS.StudyPlanRuntime;
+    var isSchoolDay = plan.isSchoolDay(date);
+    /* 放假日下方課表顯示下一個上課日（星期一）供預習。 */
+    var day = isSchoolDay ? date.getDay() : 1;
+    return { isSchoolDay: isSchoolDay, day: day, list: blocks(data, day), codes: plan.tasks(date) };
   }
 
-  function doneCount(runtime, date, codes) {
-    var done = runtime.doneCodes(runtime.dayKey(date));
-    return codes.filter(function (c) { return done.indexOf(c) !== -1; }).length;
+  function md(date) { return (date.getMonth() + 1) + "/" + date.getDate() + "（" + WEEKDAYS[date.getDay()] + "）"; }
+
+  function checkButton(day, code, isDone, text, rerender) {
+    var button = el("button", {
+      type: "button",
+      class: "timetable__check" + (isDone ? " is-done" : ""),
+      "data-subject": code,
+      "data-day": day,
+      "aria-pressed": isDone ? "true" : "false",
+      text: (isDone ? "✓ " : "") + text
+    });
+    button.addEventListener("click", function () {
+      AHS.StudyCheckinRuntime.set(day, code, !isDone);
+      rerender('[data-subject="' + code + '"][data-day="' + day + '"]');
+    });
+    return button;
   }
 
-  /* 近 7 天（不含今天）有勾選紀錄的日子。 */
-  function history(data, runtime, today) {
-    var items = [];
-    for (var i = 1; i <= 7; i += 1) {
-      var date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-      var codes = dayPlan(data, date).codes;
-      var n = doneCount(runtime, date, codes);
-      if (n) { items.push((date.getMonth() + 1) + "/" + date.getDate() + "（" + WEEKDAYS[date.getDay()] + "）" + n + "/" + codes.length); }
-    }
-    return items.length ? "近 7 天紀錄：" + items.join("、") : "近 7 天還沒有完成紀錄。";
+  /* 之前沒完成的項目：平日提醒，週末（放假日）集中補做。 */
+  function backlogBlock(plan, today, isSchoolDay, rerender) {
+    var items = plan.backlog(today);
+    if (!items.length) { return el("p", { class: "timetable__note", text: "目前沒有要補做的項目。" }); }
+    var byDay = [];
+    items.forEach(function (item) {
+      var last = byDay[byDay.length - 1];
+      if (!last || last.day !== item.day) { last = { day: item.day, date: item.date, items: [] }; byDay.push(last); }
+      last.items.push(item);
+    });
+    return el("div", { class: "timetable__backlog" }, [
+      el("p", { class: "timetable__summary", text: isSchoolDay
+        ? "還沒完成 " + items.length + " 項，請在週六、日補做"
+        : "今天要補做 " + items.length + " 項" })
+    ].concat(byDay.map(function (g) {
+      return el("div", { class: "timetable__checks timetable__checks--backlog" }, [
+        el("span", { class: "timetable__backday", text: md(g.date) })
+      ].concat(g.items.map(function (item) {
+        return checkButton(item.day, item.code, false, plan.label(item.code), rerender);
+      })));
+    })));
+  }
+
+  function weekText(plan, w) {
+    var missed = Object.keys(w.missedBy).map(function (c) { return plan.label(c) + " " + w.missedBy[c]; });
+    return md(w.monday) + "～" + md(w.sunday) + "：應完成 " + w.total + "，準時 " + w.onTime + "，補做 " + w.late +
+      "，未完成 " + w.missed + (w.open ? "，今天待做 " + w.open : "") + (missed.length ? "（" + missed.join("、") + "）" : "");
+  }
+
+  function reviewBlock(plan, today, open, rerender) {
+    var weekend = today.getDay() === 0 || today.getDay() === 6;
+    var thisMonday = plan.mondayOf(today).getTime();
+    var pendingReview = 0;
+    var rows = plan.weeks(today).map(function (w) {
+      var isThisWeek = w.monday.getTime() === thisMonday;
+      /* 本週到週末才能檢討；過去的週隨時可以。 */
+      var canReview = w.total > 0 && (!isThisWeek || weekend);
+      if (canReview && !w.reviewed) { pendingReview += 1; }
+      var day = AHS.StudyCheckinRuntime.dayKey(w.sunday);
+      return el("li", { class: "timetable__week" }, [
+        el("span", { class: "timetable__weektext", text: weekText(plan, w) }),
+        canReview ? checkButton(day, "review", w.reviewed, w.reviewed ? "已檢討" : "我檢討過了", rerender) : null
+      ]);
+    });
+    return details(open, "review", "每週檢討" + (pendingReview ? "（" + pendingReview + " 週還沒檢討）" : ""),
+      [el("ul", { class: "timetable__weeks" }, rows)]);
+  }
+
+  function progressBlock(plan, today, open, rerender) {
+    var groups = plan.units();
+    if (!groups.length) { return null; }
+    var counts = plan.practiced();
+    var all = 0, taught = 0, taughtPracticed = 0;
+    var blocksList = groups.map(function (g) {
+      return el("div", { class: "timetable__subject" }, [
+        el("h3", { class: "timetable__subjectname", text: g.subject }),
+        el("ul", { class: "timetable__units" }, g.units.map(function (u) {
+          var isTaught = plan.isTaught(u.id);
+          var n = counts[u.id] || 0;
+          all += 1;
+          if (isTaught) { taught += 1; if (n) { taughtPracticed += 1; } }
+          var toggle = el("button", {
+            type: "button", class: "timetable__check timetable__check--unit" + (isTaught ? " is-done" : ""),
+            "data-unit": u.id, "aria-pressed": isTaught ? "true" : "false",
+            text: isTaught ? "✓ 已教" : "還沒教"
+          });
+          toggle.addEventListener("click", function () {
+            plan.setTaught(u.id, !isTaught, today);
+            rerender('[data-unit="' + u.id + '"]');
+          });
+          return el("li", { class: "timetable__unit" }, [
+            toggle,
+            el("span", { class: "timetable__unittitle", text: u.title }),
+            isTaught ? el("a", { class: "timetable__practice", href: plan.practiceHref(u.id),
+              text: n ? "已練 " + n + " 題，再練習" : "還沒練習，去練習" }) : null
+          ]);
+        }))
+      ]);
+    });
+    return details(open, "progress", "第三次月考進度：老師教到哪（已教 " + taught + "/" + all +
+      " 單元，其中已練習 " + taughtPracticed + "）", blocksList);
+  }
+
+  function details(open, name, title, children) {
+    var node = el("details", { class: "timetable__details", "data-block": name },
+      [el("summary", { text: title })].concat(children));
+    node.open = !!open[name];
+    node.addEventListener("toggle", function () { open[name] = node.open; });
+    return node;
   }
 
   var SYNC_TEXT = { saved: "紀錄已儲存到雲端。", pending: "紀錄尚未存到雲端，關掉分頁會消失。", local: "目前無法連雲端，紀錄只保留在這個分頁。" };
@@ -75,48 +158,48 @@ AHS.TodayTimetable = (function () {
   function create(now) {
     var data = AHS.TimetableData;
     var runtime = AHS.StudyCheckinRuntime;
-    if (!data || !runtime || !applies(data)) { return null; }
+    var plan = AHS.StudyPlanRuntime;
+    if (!data || !runtime || !plan || !applies(data)) { return null; }
     var card = el("section", { class: "card timetable", "aria-label": "今日學習" }, []);
+    var open = {};
+
+    function rerender(focusSelector) {
+      render();
+      var same = focusSelector && card.querySelector(focusSelector);
+      if (same) { same.focus(); }
+    }
 
     function render() {
       var today = now || new Date();
-      var plan = dayPlan(data, today);
+      var view = dayPlan(data, today);
       var key = runtime.dayKey(today);
       var done = runtime.doneCodes(key);
-      var count = doneCount(runtime, today, plan.codes);
-      var summary = (plan.isSchoolDay ? "今天要複習" : "今天沒有課。下次上課是星期一，可以先預習") +
-        "（已完成 " + count + "/" + plan.codes.length + "）";
+      var count = view.codes.filter(function (c) { return done.indexOf(c) !== -1; }).length;
+      var summary = view.isSchoolDay
+        ? "今天要完成（已完成 " + count + "/" + view.codes.length + "）"
+        : "今天沒有新任務，先把沒完成的補齊";
 
-      var toggles = plan.codes.map(function (code) {
-        var isDone = done.indexOf(code) !== -1;
-        var button = el("button", {
-          type: "button",
-          class: "timetable__check" + (isDone ? " is-done" : ""),
-          "data-subject": code,
-          "aria-pressed": isDone ? "true" : "false",
-          text: (isDone ? "✓ " : "") + AHS.Subjects[code].name
-        });
-        button.addEventListener("click", function () {
-          runtime.set(key, code, !isDone);
-          render();
-          var same = card.querySelector('[data-subject="' + code + '"]');
-          if (same) { same.focus(); }
-        });
-        return button;
+      var toggles = view.codes.map(function (code) {
+        return checkButton(key, code, done.indexOf(code) !== -1, plan.label(code), rerender);
       });
 
       card.textContent = "";
       [
         el("div", { class: "card__head" }, [
           el("h2", { class: "card__title", text: "今日學習" }),
-          el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[plan.day] + "課表" })
+          el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[view.day] + "課表" })
         ]),
         el("p", { class: "timetable__summary", text: summary }),
-        el("div", { class: "timetable__checks" }, toggles),
-        el("p", { class: "timetable__note", text: "念完一科就點一下。" + SYNC_TEXT[runtime.syncState()] }),
-        el("ul", { class: "timetable__list" }, plan.list.map(function (b) { return row(data, b); })),
-        el("p", { class: "timetable__note", text: history(data, runtime, today) })
-      ].forEach(function (node) { card.appendChild(node); });
+        toggles.length ? el("div", { class: "timetable__checks" }, toggles) : null,
+        toggles.length ? el("p", { class: "timetable__note" }, [
+          el("a", { class: "timetable__practice", href: "ivy-cloze.html", text: "去做常春藤英文" })
+        ]) : null,
+        el("p", { class: "timetable__note", text: "做完一項就點一下。" + SYNC_TEXT[runtime.syncState()] }),
+        backlogBlock(plan, today, view.isSchoolDay, rerender),
+        el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
+        progressBlock(plan, today, open, rerender),
+        reviewBlock(plan, today, open, rerender)
+      ].forEach(function (node) { if (node) { card.appendChild(node); } });
     }
 
     render();

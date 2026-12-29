@@ -241,6 +241,17 @@
 .timetable__checks { display: flex; flex-wrap: wrap; gap: 8px; }
 .timetable__check { padding: 8px 16px; border: 2px solid var(--line-strong); border-radius: 999px; background-color: var(--card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .timetable__check.is-done { border-color: var(--brand); background-color: var(--brand); color: #ffffff; }
+.timetable__backlog { margin: 12px 0; }
+.timetable__checks--backlog { margin-bottom: 8px; align-items: center; }
+.timetable__backday { flex: 0 0 72px; font-size: 13px; color: var(--text-muted); }
+.timetable__practice { font-weight: 600; color: var(--brand); }
+.timetable__details { margin-top: 12px; border-top: 1px solid var(--line-strong); padding-top: 10px; }
+.timetable__details > summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.timetable__weeks, .timetable__units { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.timetable__week, .timetable__unit { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.timetable__weektext, .timetable__unittitle { flex: 1 1 220px; min-width: 0; }
+.timetable__subjectname { margin: 12px 0 0; font-size: 14px; }
+.timetable__check--unit { padding: 4px 12px; font-size: 13px; }
 .timetable__note { margin: 10px 0; font-size: 13px; color: var(--text-muted); }
 .timetable__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .timetable__row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
