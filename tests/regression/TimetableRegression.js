@@ -17,7 +17,7 @@ global.window = dom.window;
 global.document = dom.window.document;
 window.AHS = {};
 global.AHS = window.AHS;
-["js/core/UI.js", "js/core/Icons.js", "js/data/TimetableData.js", "js/core/PersistenceAdapter.js", "js/runtime/StudyCheckinRuntime.js", "js/components/TodayTimetable.js"]
+["js/core/UI.js", "js/core/Icons.js", "js/data/TimetableData.js", "js/core/PersistenceAdapter.js", "js/runtime/StudyCheckinRuntime.js", "js/runtime/StudyPlanRuntime.js", "js/components/TodayTimetable.js"]
   .forEach((f) => require(path.join(REPO, f)));
 
 let workspace = { studentId: "student_a", schoolId: "cjsh", semesterIds: ["g2s1"] };
@@ -41,10 +41,10 @@ check("科目代碼都存在", all.every((c) => !c.subject || !!AHS.Subjects[c.s
 const mon = AHS.TodayTimetable.create(new Date(2026, 11, 28, 9, 0));
 check("星期一顯示星期一課表", mon.querySelector(".timetable__day").textContent === "星期一課表");
 check("連堂合併（國語文第1–2節 08:10–10:00）", /08:10–10:00國語文第1–2節/.test(mon.querySelector(".timetable__row").textContent));
-check("複習清單不重複且不含非考科", [...mon.querySelectorAll(".timetable__check")].map((b) => b.textContent).join("、") === "國文、英文、生物、數學、物理" &&
-  mon.querySelector(".timetable__summary").textContent === "今天要複習（已完成 0/5）");
+check("複習清單不重複且不含非考科", [...mon.querySelectorAll(".timetable__check")].map((b) => b.textContent).join("、") === "國文、英文、生物、數學、物理、常春藤英文" &&
+  mon.querySelector(".timetable__summary").textContent === "今天要完成（已完成 0/6）");
 const sat = AHS.TodayTimetable.create(new Date(2027, 0, 2, 9, 0));
-check("週末顯示星期一預習", sat.querySelector(".timetable__day").textContent === "星期一課表" && /今天沒有課/.test(sat.textContent));
+check("週末顯示星期一預習", sat.querySelector(".timetable__day").textContent === "星期一課表" && /今天沒有新任務/.test(sat.textContent));
 workspace = { studentId: "student_c", schoolId: "zwsh", semesterIds: ["g2s1"] };
 check("其他學校的帳號不顯示", AHS.TodayTimetable.create() === null);
 workspace = { studentId: "student_a", schoolId: "cjsh", semesterIds: ["g1s2"] };
@@ -55,11 +55,47 @@ const R = AHS.StudyCheckinRuntime;
 const card = AHS.TodayTimetable.create(new Date(2026, 11, 28, 20, 0));
 document.body.appendChild(card);
 card.querySelector('[data-subject="math"]').click();
-check("勾選後記錄當天科目", R.doneCodes("2026-12-28").join() === "math" && /已完成 1\/5/.test(card.textContent));
+check("勾選後記錄當天科目", R.doneCodes("2026-12-28").join() === "math" && /已完成 1\/6/.test(card.textContent));
 check("沒有雲端時誠實顯示只在分頁", R.syncState() === "local" && /只保留在這個分頁/.test(card.textContent));
-check("隔天看得到紀錄", /12\/28（一）1\/5/.test(AHS.TodayTimetable.create(new Date(2026, 11, 29, 9, 0)).textContent));
+check("開始記錄日之前不算未完成", AHS.StudyPlanRuntime.backlog(new Date(2026, 11, 29, 9, 0)).length === 0);
 card.querySelector('[data-subject="math"]').click();
 check("再點一次取消", R.doneCodes("2026-12-28").length === 0);
+
+/* 每日任務、補做、每週檢討、老師教到哪。12/29 是星期二 */
+const P = AHS.StudyPlanRuntime;
+const tue = P.tasks(new Date(2026, 11, 29));
+check("每日任務含常春藤英文", tue[tue.length - 1] === "ivy" && tue.length === 6);
+check("週末與 1/1 放假沒有新任務", P.tasks(new Date(2027, 0, 2)).length === 0 && P.tasks(new Date(2027, 0, 1)).length === 0);
+R.set("2026-12-29", "english", true);
+const later = new Date(Date.now() + 1);
+const saturday = new Date(2027, 0, 2, 9, 0);
+const thursdayTasks = P.tasks(new Date(2026, 11, 30)).length + P.tasks(new Date(2026, 11, 31)).length;
+check("沒完成的項目累積到週末", P.backlog(saturday).length === tue.length - 1 + thursdayTasks);
+const satCard = AHS.TodayTimetable.create(saturday);
+document.body.appendChild(satCard);
+check("週末列出補做項目", new RegExp("今天要補做 " + P.backlog(saturday).length + " 項").test(satCard.textContent));
+const beforeCount = P.backlog(saturday).length;
+satCard.querySelector('.timetable__backlog [data-day="2026-12-29"][data-subject="math"]').click();
+check("補做後從清單移除並記在原日期", P.backlog(saturday).length === beforeCount - 1 && R.doneCodes("2026-12-29").indexOf("math") !== -1 && !!later);
+const week = P.weeks(saturday)[0];
+check("週檢討統計應完成與未完成", week.total === tue.length + thursdayTasks && week.onTime + week.late === 2 && week.missed === week.total - 2 && !week.reviewed);
+satCard.querySelector('[data-subject="review"]').click();
+check("本週可標記已檢討", P.weeks(saturday)[0].reviewed);
+
+AHS.ExamPeriod = { workspaceCurrent: () => ({ id: "m3" }), of: () => ({ id: "m3" }) };
+AHS.TeachingMaterialIndex = [
+  { materialId: "tm_900", material: { school: "cjsh", semester: "g2s1", subject: "數學", chapter: "2-1 平面方程式（改寫題）" } },
+  { materialId: "tm_901", material: { school: "cjsh", semester: "g2s1", subject: "數學", chapter: "2-1（補題）" } }
+];
+AHS.KnowledgeMasteryRuntime = { attempts: () => [{ materialId: "tm_900", questionId: "tm_900_q1" }, { materialId: "tm_900", questionId: "tm_900_q1" }] };
+check("單元清單不列補題", P.units()[0].units.length === 1 && P.units()[0].units[0].title === "2-1 平面方程式");
+const unitCard = AHS.TodayTimetable.create(saturday);
+document.body.appendChild(unitCard);
+unitCard.querySelector('[data-unit="tm_900"]').click();
+check("回報老師已教", P.isTaught("tm_900") && /已教 1\/1 單元/.test(unitCard.textContent));
+check("顯示已練題數（同一題只算一次）", /已練 1 題/.test(unitCard.textContent));
+unitCard.querySelector('[data-unit="tm_900"]').click();
+check("可以取消", !P.isTaught("tm_900"));
 
 /* 假雲端：確認寫入、合併與失敗補送。 */
 const rows = [{ student_profile_id: "p1", day: "2026-12-28", subjects: { english: { done: true, at: 5 } } }];
@@ -85,12 +121,12 @@ async function cloudChecks() {
   await R.pullFromRepository();
   await R.set("2026-12-28", "chinese", true);
   const s = rows[0].subjects;
-  check("恢復後補送且保留其他裝置的紀錄", rows.length === 1 && s.english.done && s.math.done && s.chinese.done && R.syncState() === "saved");
+  check("恢復後補送且保留其他裝置的紀錄", rows.filter((r) => r.day === "2026-12-28").length === 1 && s.english.done && s.math.done && s.chinese.done && R.syncState() === "saved");
   check("雲端紀錄併回本機", R.doneCodes("2026-12-28").indexOf("english") !== -1);
 }
 
 const html = fs.readFileSync(path.join(REPO, "index.html"), "utf8");
-const order = ["js/data/TimetableData.js", "js/components/TodayTimetable.js", "js/pages/AppHome.js"].map((f) => html.indexOf('src="' + f + '"'));
+const order = ["js/data/TimetableData.js", "js/runtime/StudyPlanRuntime.js", "js/components/TodayTimetable.js", "js/pages/AppHome.js"].map((f) => html.indexOf('src="' + f + '"'));
 check("index.html 依序載入", order.every((i, k) => i !== -1 && (k === 0 || i > order[k - 1])));
 
 cloudChecks().then(() => {

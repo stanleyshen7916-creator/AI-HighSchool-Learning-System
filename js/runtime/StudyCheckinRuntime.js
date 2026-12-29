@@ -54,6 +54,9 @@ AHS.StudyCheckinRuntime = (function () {
     return Object.keys(entry).filter(function (code) { return entry[code].done; });
   }
 
+  function entry(day) { return sanitize(load().days[day]); }
+  function allDays() { return Object.keys(load().days); }
+
   function cloud() {
     if (!AHS.SyncBridge || typeof AHS.SyncBridge.isConfigured !== "function" || !AHS.SyncBridge.isConfigured()) { return null; }
     var identity = AHS.SyncBridge.identity();
@@ -116,6 +119,9 @@ AHS.StudyCheckinRuntime = (function () {
     var c = cloud();
     if (!c) { return Promise.resolve({ pulled: 0 }); }
     var since = dayKey(new Date(Date.now() - HISTORY_DAYS * 86400000));
+    /* 2026-12-29 補做清單與每週檢討要看到開始記錄日起的全部紀錄。 */
+    var start = AHS.TimetableData && AHS.TimetableData.startDate;
+    if (start && start < since) { since = start; }
     return c.repo.read(TABLE, "student_profile_id=eq." + c.identity.studentProfileId + "&day=gte." + since).then(function (r) {
       if (r.error || !Array.isArray(r.data)) { return { pulled: 0, error: r.error }; }
       var store = load();
@@ -129,6 +135,8 @@ AHS.StudyCheckinRuntime = (function () {
   return {
     dayKey: dayKey,
     doneCodes: doneCodes,
+    entry: entry,
+    allDays: allDays,
     set: set,
     /* "saved" 已在雲端／"pending" 只在這個分頁／"local" 沒有雲端可存。 */
     syncState: function () {
