@@ -96,6 +96,24 @@ function check(name, cond) {
   click("全部");
   check("切到全部有三科（歷史、地球科學、第二次月考那科）", [...doc.querySelectorAll(".wb-weak__subject")].length >= 2);
   if (process.env.WB_DEBUG) { console.log(tabText.join("|")); console.log(doc.querySelector(".wb-weak__body").textContent.replace(/\s+/g," ")); }
+
+  /* 2026-12-30：雲端讀完前就點過畫面，讀完後仍要更新成完整紀錄 */
+  const count = () => Number([...doc.querySelectorAll(".wb-weak__tab")].find((x) => x.textContent.indexOf("第三次月考") === 0).querySelector(".wb-weak__tab-n").textContent);
+  const pulled = () => w.dispatchEvent(new w.CustomEvent("ahs:repository-pulled"));
+  const miss = (id) => w.AHS.WrongBookRuntime.sync({ subject: "化學", title: "化學", chapter: "", wrong: [{ questionId: id, knowledgePoint: "k", text: "t", options: [], yourAnswer: "A", correctAnswer: "B", explanation: "" }] });
+  const same = doc.querySelector(".wb-weak");
+  pulled();
+  check("紀錄沒變就不重畫", doc.querySelector(".wb-weak") === same);
+  miss("tm_168_q8");
+  pulled();
+  check("點過畫面後，新讀到的化學錯題仍會出現", count() === 7 && /化學/.test(doc.querySelector(".wb-weak__body").textContent));
+  const modal = doc.createElement("div"); modal.setAttribute("aria-modal", "true"); doc.body.appendChild(modal);
+  miss("tm_168_q9");
+  pulled(); pulled();
+  check("詳解視窗開著時不打斷，只顯示一個更新按鈕", count() === 7 && doc.querySelectorAll(".wb-refresh").length === 1);
+  modal.remove();
+  doc.querySelector(".wb-refresh button").click();
+  check("按「更新畫面」後顯示最新紀錄", count() === 8 && !doc.querySelector(".wb-refresh"));
   check("Console errors = 0", errors.length === 0);
   if (errors.length) { console.log(errors.slice(0, 3).join("\n")); }
   console.log("\nWrongBookWeakScopeRegression: " + pass + " PASS / " + fail + " FAIL");

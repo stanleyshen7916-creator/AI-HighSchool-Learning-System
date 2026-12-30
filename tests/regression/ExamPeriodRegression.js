@@ -87,6 +87,10 @@ console.log("\n[1] AHS.ExamPeriod 分類");
   check("竹圍 tm_90 沒有設定月考範圍（不顯示標籤）", E.ofMaterialId("tm_90") === null);
   check("題目編號 tm_95_q3 → 第二次月考", (E.ofQuestionId("tm_95_q3") || {}).label === "第二次月考");
   check("錯題紀錄依題目編號判斷", (E.ofWrongItem({ questionId: "tm_7_q1" }) || {}).label === "第一次月考");
+  const q = (id) => (E.ofQuestionId(id) || {}).label || null;
+  check("已下架教材的舊錯題仍歸在原本的月考", q("tm_84_q1") === "第三次月考" && q("tm_140_q1") === "第三次月考" && q("tm_134_q1") === "第三次月考");
+  check("併入主教材的題組跟著主教材", q("tm_57_q1") === "第一次月考" && q("tm_76_q1") === "第二次月考" && q("tm_60_q1") === "第一次月考");
+  check("完全不認得的編號不猜", q("tm_99999_q1") === null);
   const opts = E.workspaceOptions().map((o) => o.label);
   check("篩選選項：目前的第三次月考排第一，第一、二次標示已結束", JSON.stringify(opts) === JSON.stringify(["第三次月考", "第一次月考（已結束）", "第二次月考（已結束）"]));
 }

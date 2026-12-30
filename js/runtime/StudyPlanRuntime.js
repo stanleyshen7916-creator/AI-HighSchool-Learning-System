@@ -1,6 +1,8 @@
 /* js/runtime/StudyPlanRuntime.js — 2026-12-29 每日任務、週末補做、每週檢討、老師教到哪。
-   只做計算；勾選紀錄一律交給 AHS.StudyCheckinRuntime（study_checkins），鍵值：
-     科目代碼／"ivy"（常春藤英文）  記在任務當天
+   任務是否完成由練習紀錄算出（見 completions()），不能手動勾選。
+   紀錄都在 AHS.StudyCheckinRuntime（study_checkins），鍵值：
+     "q:題號"、"result:…"           每題作答、克漏字成績
+     科目代碼／"ivy"                舊的手動勾選，只有 autoFrom 之前的日期還算數
      "review"                       記在該週星期日（本週已檢討）
      "taught:tm_N"、"taught:tm_N:節" 記在回報當天（老師教到這一節），跨日取最新一筆
    節與頁次、題目屬於哪一節見 AHS.SectionData。首頁與練習頁都載入本檔。 */
@@ -39,33 +41,103 @@ AHS.StudyPlanRuntime = (function () {
     return codes;
   }
 
+  /* 每天每個項目的練習量：{ "YYYY-MM-DD": { 科目代碼: { count, at } } }。
+     考科是當天作答的不重複題數，常春藤英文是當天完成的克漏字篇數。 */
+  function dailyWork() {
+    var codeOf = {};
+    Object.keys(AHS.Subjects || {}).forEach(function (c) { codeOf[AHS.Subjects[c].name] = c; });
+    var work = {};
+    function slot(day, code) {
+      work[day] = work[day] || {};
+      return (work[day][code] = work[day][code] || { count: 0, at: 0 });
+    }
+    practiceLog().forEach(function (r) {
+      var code = codeOf[r.subject];
+      if (!code) { return; }
+      var s = slot(r.day, code);
+      s.count = r.total;
+      s.at = r.at;
+    });
+    var seen = {};
+    checkins().results().forEach(function (r) {
+      var id = r.day + "|" + r.result.title;
+      if (r.result.kind !== "cloze" || seen[id]) { return; }
+      seen[id] = true;
+      var s = slot(r.day, IVY);
+      s.count += 1;
+      s.at = Math.max(s.at, r.at);
+    });
+    return work;
+  }
+
+  /* 一個項目完成一次需要的量。 */
+  function needOf(code) { return code === IVY ? 1 : data().taskQuestions; }
+
+  /* 哪些任務完成了：{ "日期|代碼": 完成時間 }。當天的練習先算當天的任務，
+     每多滿一份就補上同一科最早沒完成的一項。 */
+  function completions(today) {
+    var work = dailyWork();
+    var done = {};
+    var open = {};
+    for (var d = fromKey(data().startDate); key(d) <= key(today); d = addDays(d, 1)) {
+      var day = key(d);
+      var todays = tasks(d);
+      var made = work[day] || {};
+      var entry = checkins().entry(day);
+      /* jshint loopfunc: true */
+      Object.keys(made).forEach(function (code) {
+        var credit = Math.floor(made[code].count / needOf(code));
+        if (credit && todays.indexOf(code) !== -1) { done[day + "|" + code] = made[code].at; credit -= 1; }
+        while (credit > 0 && open[code] && open[code].length) {
+          done[open[code].shift() + "|" + code] = made[code].at;
+          credit -= 1;
+        }
+      });
+      todays.forEach(function (code) {
+        var id = day + "|" + code;
+        if (id in done) { return; }
+        if (day < data().autoFrom && entry[code] && entry[code].done) { done[id] = entry[code].at; return; }
+        (open[code] = open[code] || []).push(day);
+      });
+    }
+    return done;
+  }
+
+  /* 某一天的任務與進度：[{ code, done, count, need }]。 */
+  function progress(date) {
+    var done = completions(date);
+    var made = dailyWork()[key(date)] || {};
+    return tasks(date).map(function (code) {
+      return { code: code, done: (key(date) + "|" + code) in done, count: made[code] ? made[code].count : 0, need: needOf(code) };
+    });
+  }
+
   /* 從開始記錄日到昨天，所有還沒完成的項目。 */
   function backlog(today) {
     var out = [];
     var end = key(today);
+    var done = completions(today);
     for (var d = fromKey(data().startDate); key(d) < end; d = addDays(d, 1)) {
-      var done = checkins().doneCodes(key(d));
       /* jshint loopfunc: true */
       tasks(d).forEach(function (code) {
-        if (done.indexOf(code) === -1) { out.push({ day: key(d), date: d, code: code }); }
+        if (!((key(d) + "|" + code) in done)) { out.push({ day: key(d), date: d, code: code }); }
       });
     }
     return out;
   }
 
   /* 某一週（星期一起）到 today 為止：應完成、準時、補做、未完成、今天還沒做。 */
-  function weekStats(monday, today) {
+  function weekStats(monday, today, done) {
     var s = { monday: monday, sunday: addDays(monday, 6), total: 0, onTime: 0, late: 0, missed: 0, open: 0, missedBy: {} };
     for (var i = 0; i < 7; i += 1) {
       var d = addDays(monday, i);
       var day = key(d);
       if (day < data().startDate || day > key(today)) { continue; }
-      var entry = checkins().entry(day);
       tasks(d).forEach(function (code) {
         s.total += 1;
-        var v = entry[code];
-        if (v && v.done) {
-          if (key(new Date(v.at)) > day) { s.late += 1; } else { s.onTime += 1; }
+        var at = done[day + "|" + code];
+        if (at) {
+          if (key(new Date(at)) > day) { s.late += 1; } else { s.onTime += 1; }
         } else if (day < key(today)) {
           s.missed += 1;
           s.missedBy[code] = (s.missedBy[code] || 0) + 1;
@@ -83,7 +155,8 @@ AHS.StudyPlanRuntime = (function () {
   function weeks(today) {
     var out = [];
     var first = mondayOf(fromKey(data().startDate));
-    for (var m = mondayOf(today); m >= first; m = addDays(m, -7)) { out.push(weekStats(m, today)); }
+    var done = completions(today);
+    for (var m = mondayOf(today); m >= first; m = addDays(m, -7)) { out.push(weekStats(m, today, done)); }
     return out;
   }
 
@@ -321,7 +394,18 @@ AHS.StudyPlanRuntime = (function () {
     return rid ? "quiz.html?examId=" + encodeURIComponent("teaching_material_" + rid) : "quiz.html";
   }
 
+  /* 任務的練習連結：已教範圍裡還有題沒做的節 → 最後教到的節 → 測驗中心。 */
+  function taskHref(code, groups) {
+    if (code === IVY) { return "ivy-cloze.html"; }
+    var group = groups.filter(function (g) { return g.subject === label(code); })[0];
+    if (!group) { return "quiz.html"; }
+    var taught = group.units.filter(function (u) { return isTaught(u.id); });
+    var id = subjectStats([group])[0].next || (taught.length ? taught[taught.length - 1].id : "");
+    return id ? practiceHref(id) : "quiz.html";
+  }
+
   return {
+    progress: progress, taskHref: taskHref,
     IVY: IVY, label: label, tasks: tasks, backlog: backlog, weeks: weeks, mondayOf: mondayOf, addDays: addDays,
     isSchoolDay: isSchoolDay, units: units, isTaught: isTaught, setTaught: setTaught, practiced: practiced, practiceLog: practiceLog,
     setTaughtByPage: setTaughtByPage, questionIdsOf: questionIdsOf, subjectStats: subjectStats, sectionOf: sectionOf, sourcesOf: sourcesOf, scope: scope,

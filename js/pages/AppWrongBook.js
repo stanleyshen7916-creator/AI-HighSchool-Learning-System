@@ -126,7 +126,17 @@ window.AHS = window.AHS || {};
     ]);
   }
 
+  /* 畫面上這批錯題的內容摘要，用來判斷雲端讀完後有沒有變化。 */
+  function recordsKey() {
+    var rt = AHS.WrongBookRuntime;
+    return rt && typeof rt.list === "function" ? rt.list().map(function (r) {
+      return [r.questionId || r.id, r.errorCount, r.correctStreak, r.archived ? 1 : 0].join(":");
+    }).sort().join("|") : "";
+  }
+  var shownKey = "";
+
   function init() {
+    shownKey = recordsKey();
     var app = document.getElementById("app");
     if (!app) { return; }
 
@@ -258,6 +268,16 @@ window.AHS = window.AHS || {};
      all (click/keydown), a later pull no longer re-renders (it usually
      resolves within the first second anyway, well before most students
      interact). */
+  function showRefreshNotice() {
+    var view = document.querySelector(".wb-weak");
+    if (!view || document.querySelector(".wb-refresh")) { return; }
+    var btn = AHS.UI.el("button", { type: "button", class: "wb-weak__btn wb-weak__btn--primary", text: "更新畫面" });
+    btn.addEventListener("click", guardedInit);
+    view.parentNode.insertBefore(AHS.UI.el("div", { class: "wb-viewas wb-refresh", role: "status" }, [
+      AHS.UI.el("span", { class: "wb-viewas__label", text: "已讀到新的錯題紀錄。" }), btn
+    ]), view);
+  }
+
   var interacted = false;
   if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
     ["click", "keydown"].forEach(function (type) {
@@ -266,7 +286,15 @@ window.AHS = window.AHS || {};
   }
   if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
     window.addEventListener("ahs:repository-pulled", function () {
-      if (!interacted) { guardedInit(); }
+      if (!interacted) { guardedInit(); return; }
+      /* 2026-12-30：雲端要幾秒才讀完，這段時間點過畫面就會一直停在舊資料（例如
+         第三次月考只看到一科）。資料有變就更新；正在看詳解、重做或檢視學生時不打斷，
+         改成顯示按鈕讓使用者自己按。 */
+      if (recordsKey() === shownKey) { return; }
+      var select = document.querySelector(".wb-viewas__select");
+      /* 設定面板平常就在頁面裡（hidden），只算真正打開的對話框 */
+      var open = Array.prototype.some.call(document.querySelectorAll('[aria-modal="true"]'), function (d) { return !d.closest("[hidden]"); });
+      if (open || (select && select.value)) { showRefreshNotice(); } else { guardedInit(); }
     });
   }
 })();

@@ -241,6 +241,8 @@
 .timetable__checks { display: flex; flex-wrap: wrap; gap: 8px; }
 .timetable__check { padding: 8px 16px; border: 2px solid var(--line-strong); border-radius: 999px; background-color: var(--card); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .timetable__check.is-done { border-color: var(--brand); background-color: var(--brand); color: #ffffff; }
+.timetable__check--auto { text-decoration: none; }
+span.timetable__check--auto { cursor: default; }
 .timetable__backlog { margin: 12px 0; }
 .timetable__checks--backlog { margin-bottom: 8px; align-items: center; }
 .timetable__backday { flex: 0 0 72px; font-size: 13px; color: var(--text-muted); }

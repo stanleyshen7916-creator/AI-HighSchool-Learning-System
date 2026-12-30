@@ -71,9 +71,8 @@ AHS.QiaoqiaoCompanion = (function () {
     var ws = AHS.WorkspaceRuntime && AHS.WorkspaceRuntime.getCurrent();
     if (!plan || !data || !checkins || !ws || ws.schoolId !== data.schoolId ||
         (ws.semesterIds || []).indexOf(data.semesterId) === -1) { return "我是巧巧老師，有問題隨時點我。"; }
-    var done = checkins.doneCodes(checkins.dayKey(date));
-    var tasks = plan.tasks(date);
-    var left = tasks.filter(function (c) { return done.indexOf(c) === -1; });
+    var tasks = plan.progress(date);
+    var left = tasks.filter(function (t) { return !t.done; }).map(function (t) { return t.code; });
     if (left.length) { return "今天還有 " + left.length + " 項要完成：" + left.map(plan.label).join("、") + "。"; }
     if (tasks.length) { return "今天的任務都完成了，做得很好！"; }
     var backlog = plan.backlog(date).length;
