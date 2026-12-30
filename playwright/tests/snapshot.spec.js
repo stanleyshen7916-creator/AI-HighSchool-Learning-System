@@ -50,7 +50,18 @@ async function freezeRandomQuote(page) {
   await page.addInitScript(() => { Math.random = () => 0; });
 }
 
+/* 2026-12-30：會動的巧巧老師與 3D 恐龍每一格畫面都不同，不適合逐像素比對。
+   關掉 WebGL（恐龍走原本的插畫）並移除巧巧老師，其餘版面照常比對；
+   兩者的行為由 tests/regression/QiaoqiaoCompanionRegression.js 驗證。 */
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => { delete window.WebGLRenderingContext; });
+});
+
 async function stabilize(page) {
+  await page.evaluate(() => {
+    document.querySelectorAll(".qq").forEach((n) => n.remove());
+    document.body.classList.remove("has-companion");
+  });
   await page.waitForLoadState("networkidle");
   await page.evaluate(() => (document.fonts && document.fonts.ready) || Promise.resolve());
   /* Move the mouse off-screen and blur whatever has focus so a lingering

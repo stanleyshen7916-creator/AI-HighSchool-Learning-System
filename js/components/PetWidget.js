@@ -1,5 +1,6 @@
 /* js/components/PetWidget.js — 首頁電子恐龍（插在 Hero Card 的 .hero-card__figure，
    巧巧老師左邊，見 js/pages/AppHome.js）。狀態與規則全在 AHS.PetRuntime，本檔只畫畫面。
+   造型是 AHS.PetModel3D 的 3D 模型；不支援 WebGL 時顯示 AHS.PetArt 的插畫。
    每次重畫順便把 Hero Card 的巧巧老師提醒泡泡更新成同一份 tipMessage()。 */
 window.AHS = window.AHS || {};
 AHS.PetWidget = (function () {
@@ -7,6 +8,18 @@ AHS.PetWidget = (function () {
   var el = (window.AHS && AHS.UI) ? AHS.UI.el : undefined; /* EO-S7.0-HOTFIX-001: never throw at load time */
 
   var BARS = [["food", "飽食"], ["mood", "心情"], ["clean", "清潔"], ["energy", "體力"]];
+
+  /* 3D 模型只有一個，重畫時把同一個 canvas 搬進新的畫面。 */
+  function show3d(body, status) {
+    var model = AHS.PetModel3D ? AHS.PetModel3D.get() : null;
+    var art = body.querySelector(".pet-widget__art");
+    if (!model || !art) { return; }
+    model.update(status.stageIndex, {
+      sleeping: status.sleeping, dirty: status.clean < 40, sad: status.food < 40 || status.mood < 40 || status.energy < 25
+    }, "3D 恐龍 " + status.stageLabel + (status.sleeping ? "（睡覺中）" : ""));
+    art.classList.add("is-3d");
+    art.appendChild(model.canvas);
+  }
 
   function syncHeroBubble() {
     var msg = AHS.PetRuntime.tipMessage();
@@ -30,6 +43,9 @@ AHS.PetWidget = (function () {
     btn.addEventListener("click", function () {
       var result = AHS.PetRuntime.act(action);
       render(body, result.message, result.ok);
+      show3d(body, AHS.PetRuntime.status());
+      var model = AHS.PetModel3D ? AHS.PetModel3D.get() : null;
+      if (model && result.ok) { model.play(action === "sleep" ? "jump" : action); }
       syncHeroBubble();
       var again = body.querySelector('[data-action="' + action + '"]');
       if (again) { again.focus(); }
@@ -66,6 +82,10 @@ AHS.PetWidget = (function () {
   function create() {
     var body = el("div", { class: "pet-widget__body" });
     render(body);
+    /* 先顯示插畫，首頁畫完後再換成 3D，不拖慢首頁。 */
+    if (AHS.PetModel3D && window.WebGLRenderingContext) {
+      window.setTimeout(function () { show3d(body, AHS.PetRuntime.status()); }, 60);
+    }
     return el("div", { class: "hero-card__pet-mini pet-widget", "aria-label": "電子恐龍" }, [body]);
   }
 

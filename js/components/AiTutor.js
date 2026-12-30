@@ -432,6 +432,9 @@ AHS.AiTutor = (function () {
       ]));
     }
 
+    /* 從其他頁的巧巧老師帶過來的問題 */
+    if (ctx.ask) { sendMessage(ctx.ask); }
+
     var main = el("div", { class: "tutor-main" }, [hero(data), chatCol]);
     var rail = el("div", { class: "tutor-rail" }, railCards);
     return el("div", { class: "tutor-layout" }, [main, rail]);

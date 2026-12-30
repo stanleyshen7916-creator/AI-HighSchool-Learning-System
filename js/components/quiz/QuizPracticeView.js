@@ -362,6 +362,7 @@ AHS.QuizParts = AHS.QuizParts || {};
     function finishSubmit(isCorrect, userAnswer) {
       if (submitted) { return; }
       submitted = true;
+      if (AHS.QiaoqiaoCompanion) { AHS.QiaoqiaoCompanion.react(isCorrect); }
       resultBanner.textContent = isCorrect ? "答對了！" : "答錯了，已加入知識弱點。";
       resultBanner.classList.add(isCorrect ? "is-correct" : "is-wrong");
       resultBanner.removeAttribute("hidden");
@@ -597,6 +598,7 @@ AHS.QuizParts = AHS.QuizParts || {};
       if (submitted) { return; }
       submitted = true;
       var isCorrect = pickedKey === q.correctAnswer;
+      if (AHS.QiaoqiaoCompanion) { AHS.QiaoqiaoCompanion.react(isCorrect); }
       resultBanner.textContent = isCorrect ? "答對了！" : "答錯了，已加入知識弱點。";
       resultBanner.classList.add(isCorrect ? "is-correct" : "is-wrong");
       resultBanner.removeAttribute("hidden");

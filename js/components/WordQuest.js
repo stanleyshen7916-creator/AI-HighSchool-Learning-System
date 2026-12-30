@@ -147,6 +147,7 @@ AHS.WordQuest = (function () {
               other.disabled = true;
               if (options[i] === word) { other.classList.add("is-answer"); }
             });
+            if (AHS.QiaoqiaoCompanion) { AHS.QiaoqiaoCompanion.react(right); }
             feedback.textContent = (right ? "答對了！" : "答錯了。") + word.en + " [" + word.kk + "] " + word.pos + " " + word.zh;
             feedback.className = "wq-feedback " + (right ? "is-ok" : "is-bad");
             if (lives === 0 || at === queue.length - 1) { next.textContent = "看結果"; }
