@@ -7,7 +7,8 @@
    - 可拖曳、可縮小、可開啟朗讀（瀏覽器內建語音）；狀態存 PersistenceAdapter，關瀏覽器後重來。
    角色是 AHS.QiaoqiaoModel3D 的 3D 模型：你打字時她側耳聽、找答案時思考、回答時對嘴比手勢，
    拖曳時會被拎起來；不能用 WebGL 時顯示原本的插畫。
-   不用計時器：泡泡消失與待機換動作都靠 CSS 動畫事件，分頁在背景時自然停下。 */
+   不用計時器：泡泡消失與待機換動作都靠 CSS 動畫事件，分頁在背景時自然停下。
+   2026-12-30：3D 造型重做中，各頁暫不載入 js/ui/Toon3D.js 與 *Model3D.js，先顯示插畫。 */
 window.AHS = window.AHS || {};
 AHS.QiaoqiaoCompanion = (function () {
   "use strict";

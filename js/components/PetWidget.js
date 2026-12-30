@@ -1,7 +1,8 @@
 /* js/components/PetWidget.js — 首頁電子恐龍（插在 Hero Card 的 .hero-card__figure，
    巧巧老師左邊，見 js/pages/AppHome.js）。狀態與規則全在 AHS.PetRuntime，本檔只畫畫面。
    造型是 AHS.PetModel3D 的 3D 模型；不支援 WebGL 時顯示 AHS.PetArt 的插畫。
-   每次重畫順便把 Hero Card 的巧巧老師提醒泡泡更新成同一份 tipMessage()。 */
+   每次重畫順便把 Hero Card 的巧巧老師提醒泡泡更新成同一份 tipMessage()。
+   2026-12-30：3D 造型重做中，各頁暫不載入 js/ui/Toon3D.js 與 *Model3D.js，先顯示插畫。 */
 window.AHS = window.AHS || {};
 AHS.PetWidget = (function () {
   "use strict";

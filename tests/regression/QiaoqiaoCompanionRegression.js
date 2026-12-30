@@ -133,6 +133,10 @@ console.log("\n[5] 答題反應、考試中離開");
 
   console.log("\n[6] 3D 模型：恐龍十個階段與巧巧老師的網格都完整");
   const home = loadPage("index.html").window;
+  check("造型重做期間：頁面不載入 3D，首頁顯示插畫", !home.AHS.Toon3D && !home.AHS.QiaoqiaoModel3D && !home.AHS.PetModel3D &&
+    !!home.document.querySelector(".qq__figure img") && !!home.document.querySelector(".pet-widget__art img"));
+  /* 3D 程式先保留，等新模型接上；這裡單獨載入，確保仍可用 */
+  ["Toon3D", "QiaoqiaoModel3D", "PetModel3D"].forEach((n) => home.eval(fs.readFileSync(path.join(REPO, "js/ui", n + ".js"), "utf8")));
   let ok = 0;
   for (let i = 0; i < 10; i++) {
     const m = home.AHS.PetModel3D.build(i);
