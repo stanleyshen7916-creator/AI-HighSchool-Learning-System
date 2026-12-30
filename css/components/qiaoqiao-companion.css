@@ -1,0 +1,122 @@
+/* css/components/qiaoqiao-companion.css — 互動式巧巧老師（js/ui/QiaoqiaoCompanion.js） */
+.qq { position: fixed; right: 18px; bottom: 14px; z-index: 150; width: 152px; font-size: 14px; }
+.qq [hidden] { display: none; }
+.qq.is-away { display: none; }
+/* 全畫面練習（qpv-overlay z-index 300）時仍看得到，但在離開確認視窗（310）之下 */
+.qpv-lock-scroll .qq { z-index: 305; }
+
+/* 首頁大圖不再另放一個不會動的巧巧老師 */
+.has-companion .hero-card__avatar { display: none; }
+
+/* 頁尾留空間：被她擋住的按鈕一定能捲上來 */
+.has-companion .shell__main { padding-bottom: 230px; }
+
+.qq__actor {
+  display: block; width: 100%; padding: 0; border: 0; background: transparent;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.qq__actor:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-md); }
+.qq.is-dragging .qq__actor { cursor: grabbing; }
+.qq__figure {
+  display: flex; align-items: flex-end; justify-content: center; height: 200px;
+  transform-origin: 50% 100%; animation: qq-breathe 4s ease-in-out infinite;
+  filter: drop-shadow(0 6px 8px rgba(31, 36, 48, 0.22));
+}
+.qq__figure .qiaoqiao-img { width: auto; height: auto; max-width: 118px; max-height: 168px; pointer-events: none; }
+.qq__canvas { display: none; width: 152px; height: 200px; pointer-events: none; }
+.qq.is-live .qq__canvas { display: block; }
+/* 3D 模型自己會呼吸與跳躍，不再疊 CSS 位移 */
+.qq.is-live .qq__figure { animation-name: qq-still; }
+.qq.is-live .qq__figure.is-hop { animation-name: qq-hop-still; }
+.qq.is-live .qq__figure .qiaoqiao-img { display: none; }
+.qq__figure.is-hop { animation: qq-hop .7s ease; }
+.qq__head { display: none; }
+
+.qq.is-mini { width: 60px; }
+.qq.is-mini .qq__figure, .qq.is-mini .qq__bubble { display: none; }
+.qq.is-mini .qq__head {
+  display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+  border: 3px solid #ffffff; background-color: var(--brand-soft); box-shadow: var(--shadow-pop);
+}
+.qq.is-mini .qq__head .qiaoqiao-img { width: 100%; height: 100%; object-fit: cover; }
+
+.qq__bubble {
+  position: absolute; right: 118px; bottom: 168px; width: max-content; max-width: 230px;
+  padding: 10px 14px; border-radius: 16px 16px 4px 16px; background-color: var(--card);
+  color: var(--text); line-height: 1.6; box-shadow: var(--shadow-pop); border: 1px solid var(--brand-line);
+  pointer-events: none;
+}
+.qq__bubble.is-long { animation: qq-bubble 9s ease both; }
+.qq__bubble.is-brief { animation: qq-bubble 3s ease both; }
+.qq.is-left .qq__bubble { right: auto; left: 118px; border-radius: 16px 16px 16px 4px; }
+
+.qq__panel {
+  position: absolute; right: 0; bottom: 206px; width: 340px; height: 430px; max-height: 56vh;
+  display: flex; flex-direction: column; border-radius: var(--radius-md); overflow: hidden;
+  background-color: var(--card); border: 1px solid var(--brand-line); box-shadow: var(--shadow-pop);
+}
+.qq.is-left .qq__panel { right: auto; left: 0; }
+.qq.is-top .qq__panel { bottom: auto; top: 206px; }
+.qq-head { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background-color: var(--brand-soft); color: var(--brand-ink); }
+.qq-head strong { flex: 1 1 auto; font-size: 15px; }
+.qq-tool { border: 0; padding: 6px 8px; border-radius: var(--radius-pill); background: transparent; color: var(--brand-ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.qq-tool:hover, .qq-tool[aria-pressed="true"] { background-color: var(--card); }
+.qq-thread { position: relative; flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.qq-msg {
+  align-self: flex-start; max-width: 94%; margin: 0; padding: 9px 12px; border-radius: 4px 14px 14px 14px;
+  background-color: var(--bg); color: var(--text); line-height: 1.6; overflow-wrap: anywhere;
+}
+.qq-msg--me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background-color: var(--brand); color: #ffffff; }
+.qq-thinking { color: var(--text-muted); animation: qq-think 1.1s ease both; }
+.qq-line { margin: 0 0 4px; white-space: pre-line; }
+.qq-meta { margin: 0 0 4px; font-size: 12px; color: var(--text-muted); }
+.qq-list { margin: 4px 0; padding-left: 20px; }
+.qq-source { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--brand-line); }
+.qq-source p { margin: 0; }
+.qq-source small { color: var(--text-muted); }
+.qq-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.qq-quick { margin: 0; padding: 8px 12px 0; }
+.qq-chip {
+  padding: 6px 11px; border: 1px solid var(--brand-line); border-radius: var(--radius-pill); background-color: var(--card);
+  color: var(--brand-ink); font: inherit; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.qq-chip:hover { border-color: var(--brand); }
+.qq-options { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.qq-option { padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 10px; background-color: var(--card); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.qq-option:disabled { cursor: default; }
+.qq-option.is-right { border-color: var(--ok); background-color: #e8f8f0; }
+.qq-option.is-wrong { border-color: #ef4444; background-color: #fdecec; }
+.qq-form { display: flex; gap: 8px; padding: 10px 12px 12px; }
+/* 16px：iPhone／iPad 點輸入框時不會自動放大頁面 */
+.qq-input { flex: 1 1 auto; min-width: 0; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font: inherit; font-size: 16px; }
+.qq-send { border: 0; padding: 8px 14px; border-radius: var(--radius-pill); background-color: var(--brand); color: #ffffff; font: inherit; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 1024px) { .qq { bottom: 88px; } .has-companion .shell__main { padding-bottom: 290px; } }
+@media (max-width: 640px) {
+  .has-companion .shell__main { padding-bottom: 170px; } /* 手機平時縮成頭像 */
+  .qq { right: 8px; width: 114px; }
+  .qq__figure { height: 150px; }
+  .qq__canvas { width: 114px; height: 150px; }
+  .qq__figure .qiaoqiao-img { max-width: 92px; max-height: 131px; }
+  .qq__bubble { right: 84px; bottom: 126px; max-width: 210px; }
+  /* 全畫面練習時只在作答後出現一下，不擋題目 */
+  .qpv-lock-scroll .qq:not(.is-reacting) { display: none; }
+  .qpv-lock-scroll .qq { pointer-events: none; }
+}
+@media (max-width: 640px), (max-height: 620px) {
+  .qq .qq__panel { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: 460px; margin-left: auto; height: 70vh; max-height: 70vh; z-index: 1; }
+}
+
+@keyframes qq-breathe { 50% { transform: translateY(-2px); } }
+@keyframes qq-still { 0%, 100% { opacity: 1; } }
+@keyframes qq-hop-still { 0%, 100% { opacity: 1; } }
+@keyframes qq-think { 0% { opacity: 0; } 20%, 100% { opacity: 1; } }
+@keyframes qq-hop { 0% { transform: scale(1, 1); } 20% { transform: scale(1.06, .92); } 50% { transform: translateY(-18px) scale(.97, 1.04); } 80% { transform: scale(1.04, .95); } 100% { transform: scale(1, 1); } }
+@keyframes qq-bubble { 0% { opacity: 0; transform: translateY(8px); } 4% { opacity: 1; transform: none; } 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes qq-bubble-still { 0%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .qq__figure, .qq__figure.is-hop { animation: none; }
+  .qq__bubble.is-long { animation: qq-bubble-still 9s both; }
+  .qq__bubble.is-brief { animation: qq-bubble-still 3s both; }
+}
+@media print { .qq { display: none; } }

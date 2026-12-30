@@ -515,6 +515,9 @@ AHS.AppShell = (function () {
       settingsPanel ? settingsPanel.root : null
     ].filter(Boolean));
 
+    /* 2026-12-30 互動式巧巧老師：登入後每頁自動出現 */
+    if (AHS.QiaoqiaoCompanion) { AHS.QiaoqiaoCompanion.start(active); }
+
     return { root: root, main: main };
   }
 

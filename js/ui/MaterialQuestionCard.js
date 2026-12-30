@@ -173,6 +173,7 @@ AHS.MaterialQuestionCard = (function () {
         if (right !== picked) { ok = false; }
       });
       submit.disabled = true;
+      if (AHS.QiaoqiaoCompanion) { AHS.QiaoqiaoCompanion.react(ok); }
       result.textContent = ok ? "答對了" : "答錯了，正確答案是 " + rightKeys.map(function (k) { return "(" + k + ")"; }).join("");
     });
     return el("div", null, [

@@ -74,6 +74,9 @@ window.AHS = window.AHS || {};
     return model;
   }
 
+  /* 只取一次；雲端資料回來重畫本頁時要用同一個問題，所以留在這裡。 */
+  var carriedAsk = null;
+
   function init() {
     var app = document.getElementById("app");
     if (!app) { return; }
@@ -96,7 +99,10 @@ window.AHS = window.AHS || {};
        buildRealTutorMessage() above), passed through so AiTutor.js's
        sendMessage() can ground a real answer via AHS.TutorEngine when
        the student arrived here from a specific real question. */
-    var tutorPageContext = { questionId: AHS.PlatformContext ? AHS.PlatformContext.resolve().questionId : null };
+    if (carriedAsk === null) { carriedAsk = AHS.QiaoqiaoCompanion ? AHS.QiaoqiaoCompanion.takeAsk() : ""; }
+    var tutorPageContext = {
+      ask: carriedAsk,
+      questionId: AHS.PlatformContext ? AHS.PlatformContext.resolve().questionId : null };
     shell.main.appendChild(AHS.AiTutor.create(buildModel(), tutorPageContext));
   }
   function coreReady() {

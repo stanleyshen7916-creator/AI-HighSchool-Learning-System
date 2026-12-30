@@ -677,6 +677,10 @@
 }
 .pet-widget__action:hover { border-color: var(--brand); }
 .pet-widget__rule { margin: 0; text-align: center; font-size: 10px; color: var(--text-faint); }
+.pet-widget__art.is-3d { width: 176px; height: 150px; opacity: 1; animation: none; }
+.pet-widget__art.is-3d img { display: none; }
+.pet-model { width: 176px; height: 150px; cursor: grab; touch-action: pan-y; }
+.pet-model:active { cursor: grabbing; }
 @keyframes pet-jump { 50% { transform: translateY(-10px); } }
 @media (prefers-reduced-motion: reduce) { .pet-widget__art--happy { animation: none; } }
 .review-widget__empty { margin: 0; font-size: 13px; color: var(--text-muted); line-height: 1.6; }
