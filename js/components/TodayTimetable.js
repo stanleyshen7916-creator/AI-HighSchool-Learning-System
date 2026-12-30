@@ -165,6 +165,30 @@ AHS.TodayTimetable = (function () {
       " 節，其中已練習 " + taughtPracticed + "）", blocksList);
   }
 
+  /* 各科達標：目標月考 60 分，門檻見 AHS.SectionData.thresholds。 */
+  function goalBlock(plan, open) {
+    var stats = plan.subjectStats(plan.units());
+    if (!stats.length) { return null; }
+    var met = stats.filter(function (s) { return s.met; }).length;
+    return details(open, "goal", "月考 60 分達標統計（" + met + " / " + stats.length + " 科達標）", [
+      el("p", { class: "timetable__note", text: "達標＝已教範圍的題目都做過，且每題最近一次作答的正確率達門檻。2026/12/30 起記錄。" }),
+      el("ul", { class: "timetable__weeks timetable__goals" }, stats.map(function (s) {
+        var text = s.subject + "（門檻 " + s.threshold + "%）：";
+        if (!s.total) {
+          text += "還沒回報老師教到哪";
+        } else {
+          text += "做過 " + s.done + "/" + s.total + " 題，作答 " + s.times + " 次，正確率 " +
+            (s.done ? s.rate + "%" : "－") + "　" + (s.met ? "✓ 達標"
+              : "未達標：" + (s.done < s.total ? "還有 " + (s.total - s.done) + " 題沒做" : "正確率不足，重做錯的題"));
+        }
+        return el("li", { class: "timetable__week" }, [
+          el("span", { class: "timetable__weektext", text: text }),
+          s.next ? el("a", { class: "timetable__practice", href: plan.practiceHref(s.next), text: "去做還沒做的" }) : null
+        ].filter(Boolean));
+      }))
+    ]);
+  }
+
   /* 常春藤克漏字與單字闖關的每次成績。 */
   function resultBlock(open) {
     var list = AHS.StudyCheckinRuntime.results();
@@ -233,6 +257,7 @@ AHS.TodayTimetable = (function () {
         backlogBlock(plan, today, view.isSchoolDay, rerender),
         el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
         progressBlock(plan, today, open, rerender),
+        goalBlock(plan, open),
         resultBlock(open),
         reviewBlock(plan, today, open, rerender)
       ].forEach(function (node) { if (node) { card.appendChild(node); } });

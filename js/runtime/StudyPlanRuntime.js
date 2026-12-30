@@ -212,6 +212,46 @@ AHS.StudyPlanRuntime = (function () {
     });
   }
 
+  /* 一節裡所有的題號。 */
+  function questionIdsOf(sectionId) {
+    var d = sectionData();
+    var out = [];
+    sourcesOf(sectionId).forEach(function (mid) {
+      var map = d.questions[mid];
+      var ranges = map ? map[sectionId] : "*";
+      if (!ranges) { return; }
+      if (ranges === "*") { ranges = d.counts && d.counts[mid] ? "1-" + d.counts[mid] : ""; }
+      ranges.split(",").forEach(function (r) {
+        var p = r.split("-");
+        for (var n = +p[0]; r && n <= +(p[1] || p[0]); n += 1) { out.push(mid + "_q" + n); }
+      });
+    });
+    return out;
+  }
+
+  /* 各科達標統計：已教範圍的題目都做過，且每題最近一次作答的正確率達門檻。 */
+  function subjectStats(groups) {
+    var answers = checkins().latestByPrefix("q:");
+    return groups.map(function (g) {
+      var s = { subject: g.subject, total: 0, done: 0, correct: 0, times: 0, next: null,
+        threshold: (sectionData().thresholds || {})[g.subject] || 60 };
+      g.units.forEach(function (u) {
+        if (!isTaught(u.id)) { return; }
+        questionIdsOf(u.id).forEach(function (qid) {
+          var a = answers[qid];
+          s.total += 1;
+          if (!a) { s.next = s.next || u.id; return; }
+          s.done += 1;
+          s.times += a.times;
+          if (a.done) { s.correct += 1; }
+        });
+      });
+      s.rate = s.done ? Math.floor(s.correct * 100 / s.done) : 0;
+      s.met = s.total > 0 && s.done === s.total && s.rate >= s.threshold;
+      return s;
+    });
+  }
+
   /* 每一節練過幾個不同的題目（這台裝置上的作答紀錄）。 */
   function practiced() {
     var seen = {};
@@ -237,7 +277,7 @@ AHS.StudyPlanRuntime = (function () {
   return {
     IVY: IVY, label: label, tasks: tasks, backlog: backlog, weeks: weeks, mondayOf: mondayOf, addDays: addDays,
     isSchoolDay: isSchoolDay, units: units, isTaught: isTaught, setTaught: setTaught, practiced: practiced,
-    setTaughtByPage: setTaughtByPage, sectionOf: sectionOf, sourcesOf: sourcesOf, scope: scope,
+    setTaughtByPage: setTaughtByPage, questionIdsOf: questionIdsOf, subjectStats: subjectStats, sectionOf: sectionOf, sourcesOf: sourcesOf, scope: scope,
     practiceHref: practiceHref
   };
 })();

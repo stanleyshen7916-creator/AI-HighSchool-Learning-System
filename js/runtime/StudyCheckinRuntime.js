@@ -1,6 +1,7 @@
 /* js/runtime/StudyCheckinRuntime.js — 「今日學習」各科完成紀錄（自己勾選）。
    一天一筆：{ 科目代碼: { done: true/false, at: 毫秒 } }。
    練習成績也記在同一筆，一次一個鍵 "result:…"：{ done: true, at, result: { kind, title, right, total, wrong } }。
+   每一題的作答另記 "q:tm_N_qM"：{ done: 最近一次是否答對, at, n: 當天作答次數 }。
    存 sessionStorage（PersistenceAdapter）＋ Supabase study_checkins（一位學生一天一列）。
    合併規則：逐科比 at，新的為準，所以取消勾選與換裝置都不會互相蓋掉。 */
 window.AHS = window.AHS || {};
@@ -25,6 +26,7 @@ AHS.StudyCheckinRuntime = (function () {
       var v = raw[code];
       if (v && typeof v.done === "boolean" && typeof v.at === "number") {
         out[code] = { done: v.done, at: v.at };
+        if (typeof v.n === "number") { out[code].n = v.n; }
         var r = v.result;
         if (r && typeof r.title === "string" && typeof r.right === "number" && typeof r.total === "number") {
           out[code].result = { kind: String(r.kind || ""), title: r.title, right: r.right, total: r.total,
@@ -81,9 +83,11 @@ AHS.StudyCheckinRuntime = (function () {
   function rowQuery(c, day) { return "student_profile_id=eq." + c.identity.studentProfileId + "&day=eq." + day; }
 
   function pushDay(c, day) {
+    var sent;
     return c.repo.read(TABLE, rowQuery(c, day)).then(function (r) {
       if (r.error) { return r; }
       var row = r.data && r.data[0];
+      sent = JSON.stringify(load().days[day]);
       var subjects = merge(row && row.subjects, load().days[day]);
       if (row) { return c.repo.update(TABLE, rowQuery(c, day), { subjects: subjects }); }
       return c.repo.insert(TABLE, { user_id: c.identity.userId,
@@ -91,7 +95,8 @@ AHS.StudyCheckinRuntime = (function () {
     }).then(function (r) {
       if (r && r.error) { throw r.error; }
       var store = load();
-      delete store.pending[day];
+      /* 上傳途中又有新紀錄就保留 pending，排隊的下一步會再送。 */
+      if (JSON.stringify(store.days[day]) === sent) { delete store.pending[day]; }
       save(store);
     });
   }
@@ -131,6 +136,37 @@ AHS.StudyCheckinRuntime = (function () {
     return write(dayKey(new Date(at)), code, { done: true, at: at, result: result });
   }
 
+  /* 第三次月考對照表裡的題目才記（AHS.SectionData），其他考次不佔空間。 */
+  function answered(questionId, correct) {
+    var m = /^(tm_\d+)_q\d+/.exec(String(questionId || ""));
+    var map = AHS.SectionData;
+    if (!m || !map || !(map.questions[m[1]] || (map.materials[m[1]] && !map.materials[m[1]].sections))) { return; }
+    var at = Date.now();
+    var day = dayKey(new Date(at));
+    var code = "q:" + m[0];
+    var before = entry(day)[code];
+    write(day, code, { done: !!correct, at: at, n: ((before && before.n) || 0) + 1 });
+  }
+
+  /* 只讀一次暫存：每個鍵值最新的一筆，times 是各天作答次數合計。 */
+  function latestByPrefix(prefix) {
+    var days = load().days;
+    var out = {};
+    Object.keys(days).forEach(function (day) {
+      var e = sanitize(days[day]);
+      Object.keys(e).forEach(function (code) {
+        if (code.indexOf(prefix) !== 0) { return; }
+        var key = code.slice(prefix.length);
+        var v = e[code];
+        var seen = out[key] || { at: 0, done: false, times: 0 };
+        seen.times += v.n || 1;
+        if (v.at > seen.at) { seen.at = v.at; seen.done = v.done; }
+        out[key] = seen;
+      });
+    });
+    return out;
+  }
+
   /* 所有練習成績，新的在前。 */
   function results() {
     var out = [];
@@ -168,6 +204,8 @@ AHS.StudyCheckinRuntime = (function () {
     allDays: allDays,
     set: set,
     record: record,
+    answered: answered,
+    latestByPrefix: latestByPrefix,
     results: results,
     /* "saved" 已在雲端／"pending" 只在這個分頁／"local" 沒有雲端可存。 */
     syncState: function () {

@@ -123,6 +123,45 @@ check("克漏字對答案後自動記成績", R.results().length === 3 && last.r
 
 check("ivy-cloze.html 有載入紀錄模組", fs.readFileSync(path.join(REPO, "ivy-cloze.html"), "utf8").indexOf('src="js/runtime/StudyCheckinRuntime.js"') !== -1);
 
+/* 各科 60 分達標統計 */
+const SD = AHS.SectionData;
+const Plan = AHS.StudyPlanRuntime;
+const fromBank = {};
+Object.keys(SD.questions).forEach((mid) => {
+  const q = JSON.parse(fs.readFileSync(path.join(REPO, "docs/TeachingMaterials/materials", mid, "questionbank.json"), "utf8"));
+  fromBank[mid] = (Array.isArray(q) ? q : q.questions).length;
+});
+const allIds = new Set();
+Object.keys(SD.materials).forEach((mid) => {
+  const info = SD.materials[mid];
+  (info.sections ? info.sections.map((x) => mid + ":" + x[0]) : [mid]).forEach((id) => Plan.questionIdsOf(id).forEach((q) => allIds.add(q)));
+});
+check("各節題號合計等於題庫題數", allIds.size === Object.values(fromBank).reduce((a, b) => a + b, 0));
+check("九科門檻都有設定", Object.values(SD.materials).every((m) => SD.thresholds[m.subject] >= 60));
+
+const goalGroups = [{ subject: "生物", units: [{ id: "tm_163:4-2" }, { id: "tm_163:4-3" }] }];
+const stat = () => Plan.subjectStats(goalGroups)[0];
+const ids = () => ["tm_163:4-2", "tm_163:4-3"].filter((id) => Plan.isTaught(id)).reduce((a, id) => a.concat(Plan.questionIdsOf(id)), []);
+const goalIds = ids();
+check("已教範圍才算應做題", goalIds.length > 0 && stat().total === goalIds.length && stat().done === 0 && !stat().met);
+goalIds.forEach((q, i) => R.answered(q, i % 2 === 0));
+check("全部做過但正確率不足不算達標", stat().done === goalIds.length && stat().rate < 61 && !stat().met);
+goalIds.forEach((q) => R.answered(q, true));
+check("重做答對後達標，次數累計", stat().met && stat().rate === 100 && stat().times === goalIds.length * 2);
+R.answered("tm_1_q1", true);
+check("其他考次的題不記", !R.latestByPrefix("q:")["tm_1_q1"]);
+require(path.join(REPO, "js/runtime/KnowledgeMasteryRuntime.js"));
+AHS.KnowledgeMasteryRuntime.recordAttempt("k", false, "bio", "", "tm_163_q1", true);
+check("沒作答的題不算做過", R.latestByPrefix("q:")["tm_163_q1"] === undefined || R.latestByPrefix("q:")["tm_163_q1"].done);
+AHS.KnowledgeMasteryRuntime.recordAttempt("k", true, "bio", "", "tm_166_q1");
+check("作答經由熟練度紀錄自動記下", !!R.latestByPrefix("q:")["tm_166_q1"]);
+
+fs.readdirSync(REPO).filter((f) => /\.html$/.test(f)).forEach((f) => {
+  const html = fs.readFileSync(path.join(REPO, f), "utf8");
+  if (html.indexOf("js/runtime/KnowledgeMasteryRuntime.js") === -1) { return; }
+  check(f + " 有載入作答紀錄", html.indexOf("js/runtime/StudyCheckinRuntime.js") !== -1 && html.indexOf("js/data/SectionData.js") !== -1);
+});
+
 ["index.html", "quiz.html"].forEach((page) => {
   const html = fs.readFileSync(path.join(REPO, page), "utf8");
   const at = ["js/data/SectionData.js", "js/runtime/StudyPlanRuntime.js"].map((f) => html.indexOf('src="' + f + '"'));
