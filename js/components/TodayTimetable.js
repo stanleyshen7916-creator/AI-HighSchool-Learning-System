@@ -189,6 +189,22 @@ AHS.TodayTimetable = (function () {
     ]);
   }
 
+  /* 測驗中心等處的各科作答，一天一科一列。 */
+  function practiceBlock(plan, open) {
+    var list = plan.practiceLog();
+    return details(open, "practice", "各科練習結果（" + list.length + " 筆）", list.length
+      ? [el("ul", { class: "timetable__weeks timetable__results" }, list.slice(0, 30).map(function (r) {
+        var p = r.day.split("-");
+        return el("li", { class: "timetable__week" }, [
+          el("span", { class: "timetable__weektext", text: md(new Date(+p[0], +p[1] - 1, +p[2])) + " " + r.subject +
+            "：答對 " + r.right + "/" + r.total + " 題（" + Math.floor(r.right * 100 / r.total) + "%）" +
+            (r.times > r.total ? "，含重做共作答 " + r.times + " 次" : "") +
+            (r.titles.length ? "；範圍：" + r.titles.join("、") : "") })
+        ]);
+      }))]
+      : [el("p", { class: "timetable__note", text: "還沒有紀錄。到測驗中心練習並交卷後就會出現。" })]);
+  }
+
   /* 常春藤克漏字與單字闖關的每次成績。 */
   function resultBlock(open) {
     var list = AHS.StudyCheckinRuntime.results();
@@ -258,6 +274,7 @@ AHS.TodayTimetable = (function () {
         el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
         progressBlock(plan, today, open, rerender),
         goalBlock(plan, open),
+        practiceBlock(plan, open),
         resultBlock(open),
         reviewBlock(plan, today, open, rerender)
       ].forEach(function (node) { if (node) { card.appendChild(node); } });

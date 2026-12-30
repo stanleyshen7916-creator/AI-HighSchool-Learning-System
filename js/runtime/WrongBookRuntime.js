@@ -327,6 +327,62 @@ AHS.WrongBookRuntime = (function () {
     });
   }
 
+  /* 2026-12-30（化學錯題換裝置看不到、同一題在雲端重複數十列）：雲端一次最多回
+     1000 列，以前只讀到第一批。現在先分頁讀完所有列的狀態欄位，同一題只取一列，
+     本機還沒有內容的才下載題目文字。 */
+  var STATE_COLUMNS = "id,local_question_id,question_id,material_id,subject_id,your_answer,error_count,correct_streak,correct_count,mastered_at,bookmarked,archived,deleted_at,first_error_at,last_error_at,updated_at";
+  var CONTENT_BATCH = 100;
+
+  function readAll(repo, table, query) {
+    return typeof repo.readAll === "function" ? repo.readAll(table, query) : repo.read(table, query);
+  }
+
+  /* 月考回填誤建的重複列一律是初始狀態；學生動過（刪除、答對、再次答錯…）的才算數。 */
+  function hasProgress(row) {
+    return !!(row.deleted_at || row.archived || row.bookmarked || row.mastered_at ||
+      row.error_count > 1 || row.correct_count > 0 || row.correct_streak > 0);
+  }
+
+  /* 同一題的多列挑一列：有學習狀態的優先取最近更新的；都沒有就取最早答錯的。 */
+  function latestPerQuestion(rows) {
+    var byKey = {};
+    rows.forEach(function (row) {
+      var key = row.local_question_id || row.id;
+      var best = byKey[key];
+      if (!best) { byKey[key] = row; return; }
+      var a = hasProgress(row), b = hasProgress(best);
+      if (a !== b) { if (a) { byKey[key] = row; } return; }
+      var field = a ? "updated_at" : "first_error_at";
+      var x = String(row[field] || ""), y = String(best[field] || "");
+      if (a ? x > y : x < y) { byKey[key] = row; }
+    });
+    return Object.keys(byKey).map(function (key) { return byKey[key]; });
+  }
+
+  /* skip(row) 為真的列不下載題目內容。任何一段失敗就整個回傳 error，
+     不能拿不完整的清單去做月考回填。 */
+  function fetchRows(repo, query, skip) {
+    return readAll(repo, "wrong_book", query + "&select=" + STATE_COLUMNS).then(function (result) {
+      if (result.error || !Array.isArray(result.data)) { return result; }
+      var rows = latestPerQuestion(result.data);
+      var ids = rows.filter(function (row) { return !skip(row); }).map(function (row) { return row.id; });
+      var jobs = [];
+      for (var i = 0; i < ids.length; i += CONTENT_BATCH) {
+        jobs.push(repo.read("wrong_book", "id=in.(" + ids.slice(i, i + CONTENT_BATCH).join(",") + ")"));
+      }
+      return Promise.all(jobs).then(function (parts) {
+        var full = {};
+        var failed = null;
+        parts.forEach(function (part) {
+          if (part.error || !Array.isArray(part.data)) { failed = failed || part; return; }
+          part.data.forEach(function (row) { full[row.id] = row; });
+        });
+        if (failed) { return { data: null, error: failed.error || { message: "讀取失敗" } }; }
+        return { data: rows.map(function (row) { return full[row.id] || row; }), all: result.data, error: null };
+      });
+    });
+  }
+
   /* pullFromRepository() — additive, new async method (not part of the
      existing synchronous list()/sync()/... contract those callers keep
      using unchanged). Merges each real remote row into the local store
@@ -355,9 +411,18 @@ AHS.WrongBookRuntime = (function () {
         "&semester_code=eq." + encodeURIComponent(currentWs.semesterIds[0]);
     }
     normalizeSubjects();
-    return repo.read("wrong_book", query).then(function (result) {
+    var loaded = {};
+    store.items.forEach(function (item) { if (item.supabaseId && item.question) { loaded[item.supabaseId] = true; } });
+    return fetchRows(repo, query, function (row) { return !!loaded[row.id]; }).then(function (result) {
       if (result.error || !Array.isArray(result.data)) { return { pulled: 0, error: result.error }; }
+      /* 本機先前撈進來的重複列：只留選中的那一列（雲端資料不動）。 */
+      var chosen = {};
+      result.data.forEach(function (row) { chosen[row.id] = true; });
+      var dropped = {};
+      result.all.forEach(function (row) { if (!chosen[row.id]) { dropped[row.id] = true; } });
+      store.items = store.items.filter(function (item) { return !item.supabaseId || !dropped[item.supabaseId]; });
       var bySupabaseId = {};
+      var subjectCodes = {};
       store.items.forEach(function (item) { if (item.supabaseId) { bySupabaseId[item.supabaseId] = item; } });
       var pulled = 0;
       var subjectLookups = [];
@@ -393,7 +458,8 @@ AHS.WrongBookRuntime = (function () {
            subject_id、或 subjects 表暫時讀不到）就保留原樣，不覆寫成假
            資料。 */
         if (!local.subject && row.subject_id && AHS.SyncBridge && typeof AHS.SyncBridge.subjectCodeFor === "function") {
-          subjectLookups.push(AHS.SyncBridge.subjectCodeFor(row.subject_id).then(function (code) {
+          subjectCodes[row.subject_id] = subjectCodes[row.subject_id] || AHS.SyncBridge.subjectCodeFor(row.subject_id);
+          subjectLookups.push(subjectCodes[row.subject_id].then(function (code) {
             if (code) { local.subject = code; }
           }));
         }
@@ -403,11 +469,14 @@ AHS.WrongBookRuntime = (function () {
         if ((!Array.isArray(local.options) || !local.options.length) && Array.isArray(row.options) && row.options.length) {
           local.options = row.options;
         }
-        local.knowledgePoint = row.knowledge_point;
-        local.question = row.question_text;
         local.yourAnswer = row.your_answer;
-        local.correctAnswer = row.correct_answer;
-        local.explanation = row.explanation;
+        /* 只讀了狀態欄位的列，題目內容沿用本機的。 */
+        if (row.question_text !== undefined) {
+          local.knowledgePoint = row.knowledge_point;
+          local.question = row.question_text;
+          local.correctAnswer = row.correct_answer;
+          local.explanation = row.explanation;
+        }
         local.errorCount = row.error_count;
         local.correctStreak = row.correct_streak;
         /* 2026-09-29: remote timestamps ("2026-09-06T02:06:43.775+00:00")
@@ -736,12 +805,13 @@ AHS.WrongBookRuntime = (function () {
   }
 
   function readOnlyView(studentProfileId, semesterCode) {
-    var query = "student_profile_id=eq." + encodeURIComponent(studentProfileId) + "&deleted_at=is.null";
+    var query = "student_profile_id=eq." + encodeURIComponent(studentProfileId);
     if (semesterCode) { query += "&semester_code=eq." + encodeURIComponent(semesterCode); }
-    return AHS.RepositoryFactory.create().read("wrong_book", query).then(function (result) {
+    /* 先挑出每題的代表列再排除已刪除的，否則刪掉的題會被重複列帶回來。 */
+    return fetchRows(AHS.RepositoryFactory.create(), query, function (row) { return !!row.deleted_at; }).then(function (result) {
       if (result.error || !Array.isArray(result.data)) { throw new Error((result.error && result.error.message) || "讀取失敗"); }
       var lookups = [];
-      var items = result.data.map(function (row, i) {
+      var items = result.data.filter(function (row) { return !row.deleted_at; }).map(function (row, i) {
         var item = {
           id: "view_" + (i + 1), supabaseId: row.id,
           questionId: row.local_question_id || row.question_id || "", materialId: row.material_id || "",
