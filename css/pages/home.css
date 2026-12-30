@@ -252,6 +252,8 @@
 .timetable__weektext, .timetable__unittitle { flex: 1 1 220px; min-width: 0; }
 .timetable__subjectname { margin: 12px 0 0; font-size: 14px; }
 .timetable__check--unit { padding: 4px 12px; font-size: 13px; }
+.timetable__pageform { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.timetable__page { width: 6em; padding: 4px 8px; border: 1px solid var(--line-strong); border-radius: 8px; font: inherit; }
 .timetable__note { margin: 10px 0; font-size: 13px; color: var(--text-muted); }
 .timetable__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .timetable__row { display: flex; align-items: center; gap: 10px; font-size: 15px; }

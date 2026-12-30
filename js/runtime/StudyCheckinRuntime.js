@@ -1,5 +1,6 @@
 /* js/runtime/StudyCheckinRuntime.js — 「今日學習」各科完成紀錄（自己勾選）。
    一天一筆：{ 科目代碼: { done: true/false, at: 毫秒 } }。
+   練習成績也記在同一筆，一次一個鍵 "result:…"：{ done: true, at, result: { kind, title, right, total, wrong } }。
    存 sessionStorage（PersistenceAdapter）＋ Supabase study_checkins（一位學生一天一列）。
    合併規則：逐科比 at，新的為準，所以取消勾選與換裝置都不會互相蓋掉。 */
 window.AHS = window.AHS || {};
@@ -22,7 +23,14 @@ AHS.StudyCheckinRuntime = (function () {
     if (!raw || typeof raw !== "object") { return out; }
     Object.keys(raw).forEach(function (code) {
       var v = raw[code];
-      if (v && typeof v.done === "boolean" && typeof v.at === "number") { out[code] = { done: v.done, at: v.at }; }
+      if (v && typeof v.done === "boolean" && typeof v.at === "number") {
+        out[code] = { done: v.done, at: v.at };
+        var r = v.result;
+        if (r && typeof r.title === "string" && typeof r.right === "number" && typeof r.total === "number") {
+          out[code].result = { kind: String(r.kind || ""), title: r.title, right: r.right, total: r.total,
+            wrong: Array.isArray(r.wrong) ? r.wrong.map(String) : [] };
+        }
+      }
     });
     return out;
   }
@@ -104,14 +112,35 @@ AHS.StudyCheckinRuntime = (function () {
     return queue;
   }
 
-  function set(day, code, done) {
+  function write(day, code, value) {
     var store = load();
     var entry = sanitize(store.days[day]);
-    entry[code] = { done: !!done, at: Date.now() };
+    entry[code] = value;
     store.days[day] = entry;
     store.pending[day] = true;
     save(store);
     return push();
+  }
+
+  function set(day, code, done) { return write(day, code, { done: !!done, at: Date.now() }); }
+
+  /* 一次練習的成績；鍵值帶時間與亂數，同一天做幾次就有幾筆。 */
+  function record(result) {
+    var at = Date.now();
+    var code = "result:" + at + "-" + Math.floor(Math.random() * 10000);
+    return write(dayKey(new Date(at)), code, { done: true, at: at, result: result });
+  }
+
+  /* 所有練習成績，新的在前。 */
+  function results() {
+    var out = [];
+    allDays().forEach(function (day) {
+      var e = entry(day);
+      Object.keys(e).forEach(function (code) {
+        if (e[code].result) { out.push({ day: day, at: e[code].at, result: e[code].result }); }
+      });
+    });
+    return out.sort(function (a, b) { return b.at - a.at; });
   }
 
   /* 頁面載入時（RepositorySync）：併入最近的雲端紀錄，再補送沒寫成功的。 */
@@ -138,6 +167,8 @@ AHS.StudyCheckinRuntime = (function () {
     entry: entry,
     allDays: allDays,
     set: set,
+    record: record,
+    results: results,
     /* "saved" 已在雲端／"pending" 只在這個分頁／"local" 沒有雲端可存。 */
     syncState: function () {
       if (!cloud()) { return "local"; }

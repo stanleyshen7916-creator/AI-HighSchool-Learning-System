@@ -238,7 +238,7 @@ AHS.QuizCenter = (function () {
       if (AHS.QuestionBankRuntime && typeof AHS.QuestionBankRuntime.drawCycle === "function" &&
           AHS.QuestionBankRuntime.hasBank(examId)) {
         var drawn = AHS.QuestionBankRuntime.drawCycle(examId, FORMAL_EXAM_QUESTION_COUNT);
-        if (!drawn.length) { showList(); return null; }
+        if (!drawn.length) { notTaughtYet(); showList(); return null; }
         var derivedExamId = examId + "__formal_" + (Date.now());
         AHS.QuestionRuntime.importQuestions(derivedExamId, drawn);
         var drawnMeta = (AHS.TeachingMaterialLoader && typeof AHS.TeachingMaterialLoader.resolveExamMeta === "function")
@@ -300,7 +300,7 @@ AHS.QuizCenter = (function () {
         var drawn = (AHS.QuestionBankRuntime && typeof AHS.QuestionBankRuntime.drawCycle === "function" &&
             AHS.QuestionBankRuntime.hasBank(examId))
           ? AHS.QuestionBankRuntime.drawCycle(examId, FORMAL_EXAM_QUESTION_COUNT)
-          : (AHS.QuestionRuntime && typeof AHS.QuestionRuntime.getSet === "function"
+          : scoped(AHS.QuestionRuntime && typeof AHS.QuestionRuntime.getSet === "function"
             ? AHS.QuestionRuntime.getSet(examId) : []);
         if (!drawn.length) { return; }
         combined = combined.concat(tagSource(drawn, sourceMetaFor(examId, entry)));
@@ -325,6 +325,67 @@ AHS.QuizCenter = (function () {
 
     function openCombinePicker() {
       openChapterPicker("exam", function (examIds) { tryCombinedExamEntry(examIds); });
+    }
+
+    function scoped(questions) {
+      return AHS.StudyPlanRuntime ? AHS.StudyPlanRuntime.scope(questions) : questions;
+    }
+
+    /* 選到老師還沒教到的範圍時講清楚，不要默默跳回清單。 */
+    function notTaughtYet() {
+      window.alert("這個範圍老師還沒教到，暫時沒有可練習的題目。\n如果已經教了，請到首頁「今日學習」的進度裡勾選。");
+    }
+
+    /* trySectionEntry(sectionId) — 2026-12-29 首頁「老師教到哪」的單節練習
+       （quiz.html?mode=section&section=tm_150:5-1）：只出這一節的題目（含補題），
+       挑題與加強練習相同：錯題 → 沒做過 → 其餘。 */
+    function trySectionEntry(sectionId) {
+      var plan = AHS.StudyPlanRuntime;
+      var loader = AHS.TeachingMaterialLoader;
+      if (!plan || !loader || !AHS.WeakChapterRuntime) { return null; }
+      var catalog = repositoryExamCatalog();
+      var bank = AHS.QuestionBankRuntime;
+      var pool = [];
+      var weakIds = {};
+      var attemptedIds = {};
+      var first = null;
+      plan.sourcesOf(sectionId).forEach(function (sourceId) {
+        var runtimeId = loader.runtimeIdFor(sourceId);
+        var examId = "teaching_material_" + runtimeId;
+        var entry = catalog.filter(function (it) { return it._repoExamId === examId; })[0];
+        if (!runtimeId || !entry) { return; }
+        var set = bank && bank.hasBank(examId) ? bank.getBank(examId) : AHS.QuestionRuntime.getSet(examId);
+        var mine = (set || []).filter(function (q) { return plan.sectionOf(q.id) === sectionId; });
+        if (!mine.length) { return; }
+        if (!first) { first = entry; }
+        pool = pool.concat(tagSource(mine, sourceMetaFor(examId, entry)));
+        var inputs = AHS.WeakChapterRuntime.practiceInputs(sourceId);
+        Object.keys(inputs.weakIds).forEach(function (id) { weakIds[id] = true; });
+        Object.keys(inputs.attemptedIds).forEach(function (id) { attemptedIds[id] = true; });
+      });
+      var picked = AHS.WeakChapterRuntime.pickPractice({ questions: pool, weakIds: weakIds, attemptedIds: attemptedIds });
+      if (!picked.length) { return null; }
+      var questions = picked.map(function (q, i) {
+        var out = {};
+        Object.keys(q).forEach(function (k) { if (k.charAt(0) !== "_") { out[k] = q[k]; } });
+        out.index = i + 1;
+        return out;
+      });
+      var label = "";
+      plan.units().forEach(function (g) {
+        g.units.forEach(function (u) { if (u.id === sectionId) { label = u.title; } });
+      });
+      var derivedExamId = "section_practice_" + Date.now();
+      AHS.QuestionRuntime.importQuestions(derivedExamId, questions);
+      var session = AHS.ExamRuntime.startFromExam(derivedExamId, {
+        subject: first.subject,
+        title: (label || first.title || "") + "　單節練習",
+        chapter: label || first.chapter || "",
+        grade: first.grade || ""
+      });
+      if (!session) { return null; }
+      showExam(session.examId);
+      return session.examId;
     }
 
     /* sourceMetaFor()/tagSource() — 2026-10-01: each question in an exam
@@ -363,8 +424,8 @@ AHS.QuizCenter = (function () {
         var hasBank = bank && typeof bank.hasBank === "function" && bank.hasBank(examId);
         return {
           examId: examId,
-          questions: hasBank ? bank.getBank(examId)
-            : (AHS.QuestionRuntime && typeof AHS.QuestionRuntime.getSet === "function" ? AHS.QuestionRuntime.getSet(examId) : []),
+          questions: scoped(hasBank ? bank.getBank(examId)
+            : (AHS.QuestionRuntime && typeof AHS.QuestionRuntime.getSet === "function" ? AHS.QuestionRuntime.getSet(examId) : [])),
           undrawnIds: hasBank && typeof bank.undrawnIds === "function" ? bank.undrawnIds(examId) : null,
           source: sourceMetaFor(examId, entry)
         };
@@ -418,7 +479,7 @@ AHS.QuizCenter = (function () {
       var pool = hasBank ? bank.getBank(examId)
         : (AHS.QuestionRuntime && typeof AHS.QuestionRuntime.getSet === "function" ? AHS.QuestionRuntime.getSet(examId) : []);
       var inputs = AHS.WeakChapterRuntime.practiceInputs(sourceId);
-      var picked = AHS.WeakChapterRuntime.pickPractice({ questions: pool, weakIds: inputs.weakIds, attemptedIds: inputs.attemptedIds });
+      var picked = AHS.WeakChapterRuntime.pickPractice({ questions: scoped(pool), weakIds: inputs.weakIds, attemptedIds: inputs.attemptedIds });
       if (!picked.length) { return null; }
       var src = sourceMetaFor(examId, entry);
       var questions = tagSource(picked, src).map(function (q, i) {
@@ -588,6 +649,9 @@ AHS.QuizCenter = (function () {
     var resumeSession = AHS.ExamRuntime.getCurrent();
     if (resumeSession) {
       showExam(resumeSession.examId);
+    } else if (initialMode === "section") {
+      var sectionId = new URLSearchParams(window.location.search).get("section");
+      if (!sectionId || !trySectionEntry(sectionId)) { showList(); }
     } else if (initialMode === "weak" && initialMaterialId) {
       if (!tryWeakPracticeEntry(initialMaterialId)) { showList(); }
     } else if (directExamId && initialMode === "retest") {

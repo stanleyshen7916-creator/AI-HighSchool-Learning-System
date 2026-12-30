@@ -110,6 +110,25 @@ AHS.TodayTimetable = (function () {
       [el("ul", { class: "timetable__weeks" }, rows)]);
   }
 
+  /* 只知道頁次時：輸入老師教到第幾頁，自動勾選到那一節。 */
+  function pageForm(plan, group, today, rerender) {
+    if (!group.units.some(function (u) { return u.page; })) { return null; }
+    var input = el("input", { type: "number", min: "1", max: "999", inputmode: "numeric",
+      class: "timetable__page", "data-page": group.subject, "aria-label": group.subject + "老師教到第幾頁" });
+    var form = el("form", { class: "timetable__pageform" }, [
+      el("span", { text: "老師教到第" }), input, el("span", { text: "頁" }),
+      el("button", { type: "submit", class: "timetable__check timetable__check--unit", text: "照頁次勾選" })
+    ]);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var page = Math.floor(Number(input.value));
+      if (!(page >= 1)) { input.focus(); return; }
+      plan.setTaughtByPage(group.units, page, today);
+      rerender('[data-page="' + group.subject + '"]');
+    });
+    return form;
+  }
+
   function progressBlock(plan, today, open, rerender) {
     var groups = plan.units();
     if (!groups.length) { return null; }
@@ -118,6 +137,7 @@ AHS.TodayTimetable = (function () {
     var blocksList = groups.map(function (g) {
       return el("div", { class: "timetable__subject" }, [
         el("h3", { class: "timetable__subjectname", text: g.subject }),
+        pageForm(plan, g, today, rerender),
         el("ul", { class: "timetable__units" }, g.units.map(function (u) {
           var isTaught = plan.isTaught(u.id);
           var n = counts[u.id] || 0;
@@ -134,7 +154,7 @@ AHS.TodayTimetable = (function () {
           });
           return el("li", { class: "timetable__unit" }, [
             toggle,
-            el("span", { class: "timetable__unittitle", text: u.title }),
+            el("span", { class: "timetable__unittitle", text: u.title + (u.page ? "（第 " + u.page + " 頁起）" : "") }),
             isTaught ? el("a", { class: "timetable__practice", href: plan.practiceHref(u.id),
               text: n ? "已練 " + n + " 題，再練習" : "還沒練習，去練習" }) : null
           ]);
@@ -142,7 +162,22 @@ AHS.TodayTimetable = (function () {
       ]);
     });
     return details(open, "progress", "第三次月考進度：老師教到哪（已教 " + taught + "/" + all +
-      " 單元，其中已練習 " + taughtPracticed + "）", blocksList);
+      " 節，其中已練習 " + taughtPracticed + "）", blocksList);
+  }
+
+  /* 常春藤克漏字與單字闖關的每次成績。 */
+  function resultBlock(open) {
+    var list = AHS.StudyCheckinRuntime.results();
+    return details(open, "results", "常春藤練習結果（" + list.length + " 次）", list.length
+      ? [el("ul", { class: "timetable__weeks timetable__results" }, list.slice(0, 30).map(function (r) {
+        var x = r.result;
+        var p = r.day.split("-");
+        return el("li", { class: "timetable__week" }, [
+          el("span", { class: "timetable__weektext", text: md(new Date(+p[0], +p[1] - 1, +p[2])) + " " + x.title +
+            "：答對 " + x.right + "/" + x.total + (x.wrong.length ? "；錯：" + x.wrong.join("、") : "") })
+        ]);
+      }))]
+      : [el("p", { class: "timetable__note", text: "還沒有紀錄。做完一篇克漏字按「對答案」，或玩完一局單字闖關就會出現。" })]);
   }
 
   function details(open, name, title, children) {
@@ -198,6 +233,7 @@ AHS.TodayTimetable = (function () {
         backlogBlock(plan, today, view.isSchoolDay, rerender),
         el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
         progressBlock(plan, today, open, rerender),
+        resultBlock(open),
         reviewBlock(plan, today, open, rerender)
       ].forEach(function (node) { if (node) { card.appendChild(node); } });
     }
