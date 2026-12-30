@@ -191,9 +191,34 @@ AHS.Toon3D = (function () {
 
   var FLOATS = [[3, 0], [3, 12], [3, 24], [4, 36], [4, 52]];
 
+  /* 有硬體加速但仍畫不動的裝置：連續 24 格平均每格超過 0.12 秒就回報太慢。
+     傳入每一格的時間；切分頁等長時間停頓不算 */
+  function slowGuard() {
+    var before = 0, sum = 0, count = 0;
+    return function (now) {
+      var gap = now - before;
+      before = now;
+      if (gap > 900) { sum = count = 0; return false; }
+      sum += gap;
+      count += 1;
+      if (count < 24) { return false; }
+      var slow = sum / count > 120;
+      sum = count = 0;
+      return slow;
+    };
+  }
+
+  /* 沒有硬體加速（改由 CPU 畫）時不建立：會拖慢整頁，按鈕都按不動。呼叫端改顯示插畫 */
   function renderer(canvas) {
-    var gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
+    var gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
     if (!gl) { return null; }
+    /* 有些瀏覽器即使用 CPU 畫也不回報，再看一次繪圖裝置名稱 */
+    var info = gl.getExtension("WEBGL_debug_renderer_info");
+    if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)))) {
+      var lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) { lose.loseContext(); }
+      return null;
+    }
     var prog = gl.createProgram();
     [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(function (x) {
       var sh = gl.createShader(x[0]);
@@ -284,6 +309,6 @@ AHS.Toon3D = (function () {
 
   return {
     mul: mul, move: move, scale: scale, rotX: rotX, rotY: rotY, rotZ: rotZ, chain: chain, about: about, mix: mix, smooth: smooth,
-    Mesh: Mesh, blobDistance: blobDistance, fieldOf: fieldOf, surface: surface, normal: normal, renderer: renderer
+    Mesh: Mesh, blobDistance: blobDistance, fieldOf: fieldOf, surface: surface, normal: normal, renderer: renderer, slowGuard: slowGuard
   };
 })();

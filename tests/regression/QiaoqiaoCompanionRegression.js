@@ -149,6 +149,10 @@ console.log("\n[5] 答題反應、考試中離開");
     for (let i = 0; i < h.n; i++) { const w = h.v.slice(i * 18 + 9, i * 18 + 18); if (Math.abs(w[2] + w[7] + w[8] - 1) > 1e-6) { good = false; } if (w[8] > 0.9) { low++; } }
     return good && low > 50; })());
   check("巧巧老師：沒有 WebGL 時保留插畫", home.AHS.QiaoqiaoModel3D.create({}) === null && !!home.document.querySelector(".qq__figure img") && !home.document.querySelector(".qq.is-live"));
+  const run = (gaps) => { const g = home.AHS.Toon3D.slowGuard(); let t = 5000; return gaps.some((d) => { t += d; return g(t); }); };
+  check("畫得動的裝置不會退回插畫（含偶發卡頓與切分頁）", !run(Array(200).fill(17)) && !run(Array(200).fill(50)) &&
+    !run(Array.from({ length: 200 }, (_, i) => (i % 24 ? 17 : 800))) && !run(Array(60).fill(1000)));
+  check("持續畫不動時回報太慢，退回插畫", run(Array(60).fill(200)));
   check("沒有 WebGL 時保留插畫", home.AHS.PetModel3D.get() === null && !!home.document.querySelector(".pet-widget__art img"));
   home.close();
 

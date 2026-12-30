@@ -254,7 +254,7 @@ AHS.PetModel3D = (function () {
 
     var still = !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var model = null, buffers = null, mood = {}, action = null, startedAt = 0;
-    var yaw = -0.55, spin = 0, look = [0, 0], aim = [0, 0], nap = 0, blinkAt = 0, nextBlink = 1500, last = 0, dead = false;
+    var yaw = -0.55, spin = 0, look = [0, 0], aim = [0, 0], nap = 0, blinkAt = 0, nextBlink = 1500, last = 0, dead = false, tooSlow = T.slowGuard();
 
     var extra = new Mesh();
     extra.ball(scale(1, 1, 1), [1, 1, 1], B.body, 28);
@@ -342,6 +342,7 @@ AHS.PetModel3D = (function () {
     }
     function loop(now) {
       if (dead) { return; }
+      if (tooSlow(now)) { fail(); return; }
       window.requestAnimationFrame(loop);
       if (now - last < 30 || !model || !visible()) { return; }
       last = now;
@@ -372,7 +373,12 @@ AHS.PetModel3D = (function () {
       var r = canvas.getBoundingClientRect();
       aim = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / 320)), Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / 320))];
     });
-    canvas.addEventListener("webglcontextlost", function () { dead = true; instance = null; if (canvas.parentNode) { canvas.parentNode.classList.remove("is-3d"); } });
+    function fail() {
+      dead = true;
+      instance = null;
+      if (canvas.parentNode) { canvas.parentNode.classList.remove("is-3d"); }
+    }
+    canvas.addEventListener("webglcontextlost", fail);
 
     function play(name) {
       if (still || !DURATION[name]) { return; }

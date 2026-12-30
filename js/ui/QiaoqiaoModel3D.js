@@ -386,7 +386,7 @@ AHS.QiaoqiaoModel3D = (function () {
     sheet.width = sheet.height = 256;
     var ink = sheet.getContext("2d");
 
-    var parts = null, dead = false, last = 0;
+    var parts = null, dead = false, last = 0, tooSlow = T.slowGuard();
     var pose = "standing", poseAt = 0, mode = "", carried = false, idle = "standing", nextIdle = 6000;
     var aim = [0, 0], talkFrom = 0, talkUntil = 0, words = "", spinAt = -9999, hopAt = -9999;
     var blinkAt = -1000, nextBlink = 1200, glanceUntil = 0, glance = [0, 0], nextGlance = 2500;
@@ -552,6 +552,7 @@ AHS.QiaoqiaoModel3D = (function () {
 
     function tick(now) {
       if (dead) { return; }
+      if (tooSlow(now)) { fail(); return; }
       window.requestAnimationFrame(tick);
       if (now - last < 24 || (last && !canvas.offsetParent)) { return; }
       /* 分頁切回來時不要一次補太多時間，彈簧才不會爆開 */
