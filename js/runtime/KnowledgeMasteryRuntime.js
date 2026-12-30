@@ -99,7 +99,11 @@ AHS.KnowledgeMasteryRuntime = (function () {
     return "";
   }
 
-  function recordAttempt(knowledgePoint, wasCorrect, subject, materialId, questionId) {
+  function recordAttempt(knowledgePoint, wasCorrect, subject, materialId, questionId, skipped) {
+    /* 2026-12-30 各科達標統計；沒作答的題不算做過。 */
+    if (!skipped && AHS.StudyCheckinRuntime && typeof AHS.StudyCheckinRuntime.answered === "function") {
+      AHS.StudyCheckinRuntime.answered(questionId, wasCorrect);
+    }
     if (!knowledgePoint) { return; }
     subject = subjectKeyOf(subject);
     var kp = store.points[knowledgePoint];
@@ -266,7 +270,7 @@ AHS.KnowledgeMasteryRuntime = (function () {
   function recordGraded(gradedResult) {
     if (!gradedResult || !Array.isArray(gradedResult.results)) { return; }
     gradedResult.results.forEach(function (r) {
-      recordAttempt(r.knowledgePoint, r.isCorrect, gradedResult.subject, r.materialId, r.questionId);
+      recordAttempt(r.knowledgePoint, r.isCorrect, gradedResult.subject, r.materialId, r.questionId, r.yourAnswer === null);
     });
   }
 

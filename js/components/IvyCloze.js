@@ -3,7 +3,7 @@
    依日期瀏覽 AHS.IvyClozeData 的單字／片語，並練習由 AI 依當天單字事先出好的
    克漏字：每篇的空格四選一，按「對答案」後逐題顯示對錯與中文解析。
    選項順序每次作答都會重新洗牌（「重新作答」可再練一次）。
-   純練習，不計分、不寫入任何學習紀錄。 */
+   每次對答案把成績記到 AHS.StudyCheckinRuntime（首頁「今日學習」看得到）。 */
 window.AHS = window.AHS || {};
 AHS.IvyCloze = (function () {
   "use strict";
@@ -76,7 +76,7 @@ AHS.IvyCloze = (function () {
   }
 
   /* ---- 一篇克漏字 ---- */
-  function passageCard(p) {
+  function passageCard(p, dayLabel) {
     var card = el("article", { class: "ic-passage card", "aria-label": p.title });
     var picks, done, chips, rows, note, score, submitBtn, trans;
 
@@ -120,6 +120,15 @@ AHS.IvyCloze = (function () {
       if (trans) { trans.hidden = false; }
     }
 
+    function save() {
+      var R = AHS.StudyCheckinRuntime;
+      if (!R) { return; }
+      var wrong = p.blanks.filter(function (b) { return picks[b.no] !== b.answer; }).map(function (b) { return b.answer; });
+      R.record({ kind: "cloze", title: dayLabel + " 克漏字「" + p.title + "」",
+        right: p.blanks.length - wrong.length, total: p.blanks.length, wrong: wrong });
+      note.textContent = "成績已記下，首頁「今日學習」看得到。";
+    }
+
     function submit() {
       var left = p.blanks.length - answered();
       if (left > 0) {
@@ -130,6 +139,7 @@ AHS.IvyCloze = (function () {
       note.textContent = "";
       fillResults();
       refresh();
+      save();
     }
 
     function build() {
@@ -202,7 +212,7 @@ AHS.IvyCloze = (function () {
     return el("section", { class: "ic-day", "aria-label": day.label }, [
       el("h2", { class: "ic-day__title", text: day.label + " 克漏字練習（" + day.passages.length + " 篇、" + blanks + " 題）" }),
       vocabSection(day)
-    ].concat(day.passages.map(passageCard)));
+    ].concat(day.passages.map(function (p) { return passageCard(p, day.label); })));
   }
 
   /* 題庫可能先放好未來日期：取 id <= 今天（本地時間）的最後一天；全在未來則取第一天 */

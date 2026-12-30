@@ -92,7 +92,7 @@ check("單元清單不列補題", P.units()[0].units.length === 1 && P.units()[0
 const unitCard = AHS.TodayTimetable.create(saturday);
 document.body.appendChild(unitCard);
 unitCard.querySelector('[data-unit="tm_900"]').click();
-check("回報老師已教", P.isTaught("tm_900") && /已教 1\/1 單元/.test(unitCard.textContent));
+check("回報老師已教", P.isTaught("tm_900") && /已教 1\/1 節/.test(unitCard.textContent));
 check("顯示已練題數（同一題只算一次）", /已練 1 題/.test(unitCard.textContent));
 unitCard.querySelector('[data-unit="tm_900"]').click();
 check("可以取消", !P.isTaught("tm_900"));

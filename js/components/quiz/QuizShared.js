@@ -293,7 +293,8 @@ AHS.QuizParts = AHS.QuizParts || {};
     /* 2026-10-27: 考前總複習 covers the WHOLE question set (單選、多選、
        選填) so its count matches the material — QuizPracticeView answers
        multi-select by toggling and 選填 by typed, auto-graded inputs. */
-    return set;
+    /* 2026-12-29 回報過老師教到哪的科目，只出已教的節。 */
+    return AHS.StudyPlanRuntime ? AHS.StudyPlanRuntime.scope(set) : set;
   }
 
   function isRealLearningQuestion(record) {

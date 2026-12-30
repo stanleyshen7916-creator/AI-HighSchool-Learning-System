@@ -3,7 +3,8 @@
    單字直接取自 AHS.IvyClozeData（常春藤講義的單字，含音標、詞性、中文），
    只收「今天以前」的日期，依日期順序每 10 個字一關；之後每天新增的字會自動
    變成新關卡。每關 3 顆愛心，答錯扣一顆，剩幾顆就得幾顆星。
-   星等只存在本次分頁（PersistenceAdapter／sessionStorage），不寫入學習紀錄。 */
+   星等只存在本次分頁（PersistenceAdapter／sessionStorage），不寫入學習紀錄。
+   每一局結束把答對題數與錯字記到 AHS.StudyCheckinRuntime。 */
 window.AHS = window.AHS || {};
 AHS.WordQuest = (function () {
   "use strict";
@@ -167,6 +168,10 @@ AHS.WordQuest = (function () {
       function finish() {
         var passed = lives > 0;
         if (passed) { saveStars(level, lives); }
+        if (AHS.StudyCheckinRuntime) {
+          AHS.StudyCheckinRuntime.record({ kind: "word", title: "單字闖關第 " + (level + 1) + " 關" + (passed ? "（過關）" : "（未過關）"),
+            right: at - missed.length, total: at, wrong: missed.map(function (w) { return w.en; }) });
+        }
         stage.textContent = "";
         stage.appendChild(el("p", { class: "wq-prompt", text: passed ? "過關！" + starText(lives) : "愛心用完了，再試一次" }));
         if (missed.length) {

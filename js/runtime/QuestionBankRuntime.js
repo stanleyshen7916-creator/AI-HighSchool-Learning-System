@@ -96,8 +96,14 @@ AHS.QuestionBankRuntime = (function () {
      隨機抽 10 題" mechanism (AI-121-07) — never more questions than the
      bank honestly has (a 6-question bank asked for 10 returns all 6,
      not padded). */
+  /* 可練習範圍（老師教到哪）：沒載入 StudyPlanRuntime 的頁面不受限。 */
+  function inScope(bank) {
+    var plan = window.AHS && AHS.StudyPlanRuntime;
+    return plan && typeof plan.scope === "function" ? plan.scope(bank) : bank;
+  }
+
   function drawRandom(examId, n) {
-    var bank = getBank(examId);
+    var bank = inScope(getBank(examId));
     /* 2026-11-15 題組：整組一起抽、連續排列（可略超過 n，不拆組）。 */
     if (window.AHS && AHS.QuestionGroups) {
       var grouped = AHS.QuestionGroups.shuffle(bank);
@@ -256,13 +262,17 @@ AHS.QuestionBankRuntime = (function () {
      the bank itself is smaller than n (same "never padded" rule
      drawRandom() already documents). */
   function drawCycle(examId, n) {
-    var bank = getBank(examId);
+    var bank = inScope(getBank(examId));
     if (!bank.length) { return []; }
     var count = Math.min(typeof n === "number" ? n : bank.length, bank.length);
     var done = doneForBank(bank);
     var notDone = function (id) { return !done[id]; };
     var cycle = store.cycles[examId];
-    if (cycle && Array.isArray(cycle.remaining)) { cycle.remaining = cycle.remaining.filter(notDone); }
+    var usable = {};
+    bank.forEach(function (q) { usable[q.id] = true; });
+    if (cycle && Array.isArray(cycle.remaining)) {
+      cycle.remaining = cycle.remaining.filter(function (id) { return usable[id] && notDone(id); });
+    }
     if (!cycle || !Array.isArray(cycle.remaining) || !cycle.remaining.length) {
       cycle = { remaining: shuffledIds(bank).filter(notDone) };
       store.cycles[examId] = cycle;
