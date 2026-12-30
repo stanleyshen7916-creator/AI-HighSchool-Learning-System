@@ -127,7 +127,7 @@ check("ivy-cloze.html 有載入紀錄模組", fs.readFileSync(path.join(REPO, "i
 const SD = AHS.SectionData;
 const Plan = AHS.StudyPlanRuntime;
 const fromBank = {};
-Object.keys(SD.questions).forEach((mid) => {
+mapped.forEach((mid) => {
   const q = JSON.parse(fs.readFileSync(path.join(REPO, "docs/TeachingMaterials/materials", mid, "questionbank.json"), "utf8"));
   fromBank[mid] = (Array.isArray(q) ? q : q.questions).length;
 });
@@ -137,6 +137,7 @@ Object.keys(SD.materials).forEach((mid) => {
   (info.sections ? info.sections.map((x) => mid + ":" + x[0]) : [mid]).forEach((id) => Plan.questionIdsOf(id).forEach((q) => allIds.add(q)));
 });
 check("各節題號合計等於題庫題數", allIds.size === Object.values(fromBank).reduce((a, b) => a + b, 0));
+check("每一節都算得出應做題數", sectionIds.every((id) => Plan.questionIdsOf(id).length > 0));
 check("九科門檻都有設定", Object.values(SD.materials).every((m) => SD.thresholds[m.subject] >= 60));
 
 const goalGroups = [{ subject: "生物", units: [{ id: "tm_163:4-2" }, { id: "tm_163:4-3" }] }];
@@ -149,7 +150,19 @@ check("全部做過但正確率不足不算達標", stat().done === goalIds.leng
 goalIds.forEach((q) => R.answered(q, true));
 check("重做答對後達標，次數累計", stat().met && stat().rate === 100 && stat().times === goalIds.length * 2);
 R.answered("tm_1_q1", true);
-check("其他考次的題不記", !R.latestByPrefix("q:")["tm_1_q1"]);
+check("其他考次的題也記，但不影響達標統計", !!R.latestByPrefix("q:")["tm_1_q1"] && stat().total === goalIds.length);
+
+/* 2026-12-30 各科練習結果：化學練了首頁卻看不到 */
+R.answered("tm_168_q1", true);
+R.answered("tm_168_q2", false);
+R.answered("tm_168_q2", false);
+const chem = Plan.practiceLog().filter((r) => r.subject === "化學")[0];
+check("各科練習依科目合計（對 1/2、作答 3 次）", chem && chem.right === 1 && chem.total === 2 && chem.times === 3);
+check("其他考次的練習也列出", Plan.practiceLog().some((r) => r.subject === "數學" && r.total === 1));
+const practiceText = AHS.TodayTimetable.create(today).querySelector('[data-block="practice"]').textContent;
+console.log("        " + practiceText);
+check("首頁列出化學成績", /化學：答對 1\/2 題（50%）/.test(practiceText));
+check("已練題數讀得到同步的紀錄（本機沒有作答檔時）", !AHS.KnowledgeMasteryRuntime && Plan.practiced().tm_168 === 2);
 require(path.join(REPO, "js/runtime/KnowledgeMasteryRuntime.js"));
 AHS.KnowledgeMasteryRuntime.recordAttempt("k", false, "bio", "", "tm_163_q1", true);
 check("沒作答的題不算做過", R.latestByPrefix("q:")["tm_163_q1"] === undefined || R.latestByPrefix("q:")["tm_163_q1"].done);

@@ -136,11 +136,10 @@ AHS.StudyCheckinRuntime = (function () {
     return write(dayKey(new Date(at)), code, { done: true, at: at, result: result });
   }
 
-  /* 第三次月考對照表裡的題目才記（AHS.SectionData），其他考次不佔空間。 */
+  /* 每一題教材題都記；首頁「各科練習結果」與達標統計都由這裡算出。 */
   function answered(questionId, correct) {
-    var m = /^(tm_\d+)_q\d+/.exec(String(questionId || ""));
-    var map = AHS.SectionData;
-    if (!m || !map || !(map.questions[m[1]] || (map.materials[m[1]] && !map.materials[m[1]].sections))) { return; }
+    var m = /^tm_\d+_q\d+/.exec(String(questionId || ""));
+    if (!m) { return; }
     var at = Date.now();
     var day = dayKey(new Date(at));
     var code = "q:" + m[0];

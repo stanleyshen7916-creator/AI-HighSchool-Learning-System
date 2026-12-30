@@ -222,7 +222,9 @@ AHS.KnowledgeMasteryRuntime = (function () {
         "&semester_code=eq." + encodeURIComponent(currentWs.semesterIds[0]);
     }
     normalizeSubjects();
-    return repo.read("knowledge_mastery", query).then(function (result) {
+    /* 知識點也快超過雲端單次 1000 列的上限，分頁讀完。 */
+    var reading = typeof repo.readAll === "function" ? repo.readAll("knowledge_mastery", query) : repo.read("knowledge_mastery", query);
+    return reading.then(function (result) {
       if (result.error || !Array.isArray(result.data)) { return { pulled: 0, error: result.error }; }
       var pulled = 0;
       var subjectLookups = [];

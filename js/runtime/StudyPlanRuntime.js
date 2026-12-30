@@ -252,7 +252,50 @@ AHS.StudyPlanRuntime = (function () {
     });
   }
 
-  /* 每一節練過幾個不同的題目（這台裝置上的作答紀錄）。 */
+  /* 題目所屬科目與範圍名稱：第三次月考用節名，其他教材用章名；查不到科目回 null。 */
+  function sourceOf(questionId) {
+    var section = sectionOf(questionId);
+    var mid = section ? section.split(":")[0] : (/^(tm_\d+)_/.exec(questionId) || [])[1];
+    var info = sectionData().materials[mid];
+    var named = section && info && info.sections
+      ? info.sections.filter(function (s) { return mid + ":" + s[0] === section; })[0] : null;
+    var S = AHS.TeachingMaterialSource;
+    var rec = (S ? S.entries() : (AHS.TeachingMaterialIndex || [])).filter(function (r) { return r && r.materialId === mid; })[0];
+    var m = (rec && rec.material) || {};
+    var subject = (info && info.subject) || m.subject;
+    return subject ? { subject: subject, title: named ? named[1] : String(m.title || m.chapter || "").replace(/（改寫題）/g, "") } : null;
+  }
+
+  /* 各科練習結果：一天一科一筆，新的在前。由每題作答紀錄算出，同一天重做的題以最後一次為準。 */
+  function practiceLog() {
+    var out = [];
+    var known = {};
+    checkins().allDays().forEach(function (day) {
+      var entry = checkins().entry(day);
+      var bySubject = {};
+      Object.keys(entry).forEach(function (code) {
+        if (code.indexOf("q:") !== 0) { return; }
+        var qid = code.slice(2);
+        if (!(qid in known)) { known[qid] = sourceOf(qid); }
+        var src = known[qid];
+        if (!src) { return; }
+        var g = bySubject[src.subject];
+        if (!g) {
+          g = bySubject[src.subject] = { day: day, at: 0, subject: src.subject, total: 0, right: 0, times: 0, titles: [] };
+          out.push(g);
+        }
+        var v = entry[code];
+        g.total += 1;
+        g.times += v.n || 1;
+        if (v.done) { g.right += 1; }
+        g.at = Math.max(g.at, v.at);
+        if (src.title && g.titles.indexOf(src.title) === -1) { g.titles.push(src.title); }
+      });
+    });
+    return out.sort(function (a, b) { return a.day === b.day ? b.at - a.at : (a.day < b.day ? 1 : -1); });
+  }
+
+  /* 每一節練過幾個不同的題目：本機作答紀錄＋雲端同步的每題紀錄（換裝置也看得到）。 */
   function practiced() {
     var seen = {};
     var K = AHS.KnowledgeMasteryRuntime;
@@ -260,7 +303,11 @@ AHS.StudyPlanRuntime = (function () {
     (K && typeof K.attempts === "function" ? K.attempts() : []).forEach(function (a) {
       var id = sectionOf(a.questionId) || (S && S.materialIdOfQuestion(a.questionId)) || a.materialId;
       if (!id || !a.questionId) { return; }
-      (seen[id] = seen[id] || {})[a.questionId] = true;
+      (seen[id] = seen[id] || {})[String(a.questionId).split("__v")[0]] = true;
+    });
+    Object.keys(checkins().latestByPrefix("q:")).forEach(function (qid) {
+      var id = sectionOf(qid);
+      if (id) { (seen[id] = seen[id] || {})[qid] = true; }
     });
     var out = {};
     Object.keys(seen).forEach(function (id) { out[id] = Object.keys(seen[id]).length; });
@@ -276,7 +323,7 @@ AHS.StudyPlanRuntime = (function () {
 
   return {
     IVY: IVY, label: label, tasks: tasks, backlog: backlog, weeks: weeks, mondayOf: mondayOf, addDays: addDays,
-    isSchoolDay: isSchoolDay, units: units, isTaught: isTaught, setTaught: setTaught, practiced: practiced,
+    isSchoolDay: isSchoolDay, units: units, isTaught: isTaught, setTaught: setTaught, practiced: practiced, practiceLog: practiceLog,
     setTaughtByPage: setTaughtByPage, questionIdsOf: questionIdsOf, subjectStats: subjectStats, sectionOf: sectionOf, sourcesOf: sourcesOf, scope: scope,
     practiceHref: practiceHref
   };
