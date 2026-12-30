@@ -48,7 +48,16 @@ AHS.ExamPeriod = (function () {
     var rec = AHS.MaterialRepository && typeof AHS.MaterialRepository.getById === "function"
       ? AHS.MaterialRepository.getById(materialId) : null;
     var meta = rec && rec.metadata;
-    return meta ? of({ school: meta.workspaceSchool, semester: meta.workspaceSemester, date: meta.createdAt }, materialId) : null;
+    if (!meta) { return ofRetired(materialId); }
+    return of({ school: meta.workspaceSchool, semester: meta.workspaceSemester, date: meta.createdAt }, materialId);
+  }
+
+  /* 已下架的教材不在索引裡，只能看設定裡有沒有明確指定 */
+  function ofRetired(materialId) {
+    var ranges = (AHS.ExamPeriodConfig && AHS.ExamPeriodConfig.ranges) || {};
+    var cfg = Object.keys(ranges).map(function (k) { return ranges[k]; })
+      .filter(function (c) { return c.materials && c.materials[materialId]; })[0];
+    return cfg ? describe(cfg, cfg.materials[materialId]) : null;
   }
 
   /* 頁面上的教材（AHS.MaterialRuntime 紀錄）：Package 教材帶有 originKey（tm_…）；
@@ -74,7 +83,10 @@ AHS.ExamPeriod = (function () {
 
   function ofQuestionId(questionId) {
     var m = /^(tm_\d+)_q/.exec(String(questionId || ""));
-    return m ? ofMaterialId(m[1]) : null;
+    if (!m) { return null; }
+    /* 補充題組併入主教材後，自己的編號不在索引裡，改查主教材 */
+    var host = AHS.TeachingMaterialSource ? AHS.TeachingMaterialSource.materialIdOfQuestion(questionId) : m[1];
+    return ofMaterialId(m[1]) || (host !== m[1] ? ofMaterialId(host) : null);
   }
 
   function firstConfig(school, semesterIds) {

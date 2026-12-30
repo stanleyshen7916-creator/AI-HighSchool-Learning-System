@@ -1,5 +1,5 @@
 /* js/components/TodayTimetable.js — 首頁「今日學習」：依星期顯示當天課表（AHS.TimetableData）。
-   每天的任務（考科＋常春藤英文）可勾選；沒完成的累積到週末補做，並有每週檢討與「老師教到哪」
+   每天的任務（考科＋常春藤英文）依練習紀錄自動完成；沒完成的累積到週末補做，並有每週檢討與「老師教到哪」
    （AHS.StudyPlanRuntime 計算，紀錄交給 AHS.StudyCheckinRuntime）。目前 Workspace 不是課表所屬的學校／學期時回傳 null。 */
 window.AHS = window.AHS || {};
 AHS.TodayTimetable = (function () {
@@ -41,7 +41,7 @@ AHS.TodayTimetable = (function () {
     var isSchoolDay = plan.isSchoolDay(date);
     /* 放假日下方課表顯示下一個上課日（星期一）供預習。 */
     var day = isSchoolDay ? date.getDay() : 1;
-    return { isSchoolDay: isSchoolDay, day: day, list: blocks(data, day), codes: plan.tasks(date) };
+    return { isSchoolDay: isSchoolDay, day: day, list: blocks(data, day), tasks: plan.progress(date) };
   }
 
   function md(date) { return (date.getMonth() + 1) + "/" + date.getDate() + "（" + WEEKDAYS[date.getDay()] + "）"; }
@@ -62,8 +62,15 @@ AHS.TodayTimetable = (function () {
     return button;
   }
 
+  /* 任務狀態只供顯示：完成的打勾，沒完成的是前往練習的連結。 */
+  function taskChip(plan, groups, code, isDone, amount) {
+    if (isDone) { return el("span", { class: "timetable__check timetable__check--auto is-done", "data-subject": code, text: "✓ " + plan.label(code) }); }
+    return el("a", { class: "timetable__check timetable__check--auto", "data-subject": code, href: plan.taskHref(code, groups),
+      text: plan.label(code) + (amount || "") });
+  }
+
   /* 之前沒完成的項目：平日提醒，週末（放假日）集中補做。 */
-  function backlogBlock(plan, today, isSchoolDay, rerender) {
+  function backlogBlock(plan, today, isSchoolDay, groups) {
     var items = plan.backlog(today);
     if (!items.length) { return el("p", { class: "timetable__note", text: "目前沒有要補做的項目。" }); }
     var byDay = [];
@@ -80,7 +87,7 @@ AHS.TodayTimetable = (function () {
       return el("div", { class: "timetable__checks timetable__checks--backlog" }, [
         el("span", { class: "timetable__backday", text: md(g.date) })
       ].concat(g.items.map(function (item) {
-        return checkButton(item.day, item.code, false, plan.label(item.code), rerender);
+        return taskChip(plan, groups, item.code, false);
       })));
     })));
   }
@@ -247,15 +254,14 @@ AHS.TodayTimetable = (function () {
     function render() {
       var today = now || new Date();
       var view = dayPlan(data, today);
-      var key = runtime.dayKey(today);
-      var done = runtime.doneCodes(key);
-      var count = view.codes.filter(function (c) { return done.indexOf(c) !== -1; }).length;
+      var groups = plan.units();
+      var count = view.tasks.filter(function (t) { return t.done; }).length;
       var summary = view.isSchoolDay
-        ? "今天要完成（已完成 " + count + "/" + view.codes.length + "）"
+        ? "今天要完成（已完成 " + count + "/" + view.tasks.length + "）"
         : "今天沒有新任務，先把沒完成的補齊";
 
-      var toggles = view.codes.map(function (code) {
-        return checkButton(key, code, done.indexOf(code) !== -1, plan.label(code), rerender);
+      var chips = view.tasks.map(function (t) {
+        return taskChip(plan, groups, t.code, t.done, " " + t.count + "/" + t.need + (t.code === plan.IVY ? " 篇" : " 題"));
       });
 
       card.textContent = "";
@@ -265,12 +271,10 @@ AHS.TodayTimetable = (function () {
           el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[view.day] + "課表" })
         ]),
         el("p", { class: "timetable__summary", text: summary }),
-        toggles.length ? el("div", { class: "timetable__checks" }, toggles) : null,
-        toggles.length ? el("p", { class: "timetable__note" }, [
-          el("a", { class: "timetable__practice", href: "ivy-cloze.html", text: "去做常春藤英文" })
-        ]) : null,
-        el("p", { class: "timetable__note", text: "做完一項就點一下。" + SYNC_TEXT[runtime.syncState()] }),
-        backlogBlock(plan, today, view.isSchoolDay, rerender),
+        chips.length ? el("div", { class: "timetable__checks" }, chips) : null,
+        el("p", { class: "timetable__note", text: "練習後自動更新，點科目可前往練習：每科作答滿 " + data.taskQuestions +
+          " 題、常春藤完成一篇克漏字就算完成；多做的會補上之前沒完成的。" + SYNC_TEXT[runtime.syncState()] }),
+        backlogBlock(plan, today, view.isSchoolDay, groups),
         el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
         progressBlock(plan, today, open, rerender),
         goalBlock(plan, open),

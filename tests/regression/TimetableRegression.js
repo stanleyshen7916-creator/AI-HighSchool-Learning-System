@@ -41,7 +41,7 @@ check("科目代碼都存在", all.every((c) => !c.subject || !!AHS.Subjects[c.s
 const mon = AHS.TodayTimetable.create(new Date(2026, 11, 28, 9, 0));
 check("星期一顯示星期一課表", mon.querySelector(".timetable__day").textContent === "星期一課表");
 check("連堂合併（國語文第1–2節 08:10–10:00）", /08:10–10:00國語文第1–2節/.test(mon.querySelector(".timetable__row").textContent));
-check("複習清單不重複且不含非考科", [...mon.querySelectorAll(".timetable__check")].map((b) => b.textContent).join("、") === "國文、英文、生物、數學、物理、常春藤英文" &&
+check("複習清單不重複且不含非考科", [...mon.querySelectorAll(".timetable__check")].map((b) => b.textContent).join("、") === "國文 0/10 題、英文 0/10 題、生物 0/10 題、數學 0/10 題、物理 0/10 題、常春藤英文 0/1 篇" &&
   mon.querySelector(".timetable__summary").textContent === "今天要完成（已完成 0/6）");
 const sat = AHS.TodayTimetable.create(new Date(2027, 0, 2, 9, 0));
 check("週末顯示星期一預習", sat.querySelector(".timetable__day").textContent === "星期一課表" && /今天沒有新任務/.test(sat.textContent));
@@ -54,12 +54,10 @@ workspace = { studentId: "student_a", schoolId: "cjsh", semesterIds: ["g2s1"] };
 const R = AHS.StudyCheckinRuntime;
 const card = AHS.TodayTimetable.create(new Date(2026, 11, 28, 20, 0));
 document.body.appendChild(card);
-card.querySelector('[data-subject="math"]').click();
-check("勾選後記錄當天科目", R.doneCodes("2026-12-28").join() === "math" && /已完成 1\/6/.test(card.textContent));
+check("任務不能手動點選（沒有按鈕，只有練習連結）", !card.querySelector("button[data-subject]:not([data-subject=review])") &&
+  card.querySelector('a[data-subject="ivy"]').getAttribute("href") === "ivy-cloze.html");
 check("沒有雲端時誠實顯示只在分頁", R.syncState() === "local" && /只保留在這個分頁/.test(card.textContent));
 check("開始記錄日之前不算未完成", AHS.StudyPlanRuntime.backlog(new Date(2026, 11, 29, 9, 0)).length === 0);
-card.querySelector('[data-subject="math"]').click();
-check("再點一次取消", R.doneCodes("2026-12-28").length === 0);
 
 /* 每日任務、補做、每週檢討、老師教到哪。12/29 是星期二 */
 const P = AHS.StudyPlanRuntime;
@@ -67,18 +65,43 @@ const tue = P.tasks(new Date(2026, 11, 29));
 check("每日任務含常春藤英文", tue[tue.length - 1] === "ivy" && tue.length === 6);
 check("週末與 1/1 放假沒有新任務", P.tasks(new Date(2027, 0, 2)).length === 0 && P.tasks(new Date(2027, 0, 1)).length === 0);
 R.set("2026-12-29", "english", true);
-const later = new Date(Date.now() + 1);
 const saturday = new Date(2027, 0, 2, 9, 0);
 const thursdayTasks = P.tasks(new Date(2026, 11, 30)).length + P.tasks(new Date(2026, 11, 31)).length;
 check("沒完成的項目累積到週末", P.backlog(saturday).length === tue.length - 1 + thursdayTasks);
 const satCard = AHS.TodayTimetable.create(saturday);
 document.body.appendChild(satCard);
 check("週末列出補做項目", new RegExp("今天要補做 " + P.backlog(saturday).length + " 項").test(satCard.textContent));
+/* 自動完成：用固定時間寫入練習紀錄 */
+AHS.TeachingMaterialIndex = [["tm_900", "數學"], ["tm_910", "英文"]].map(([id, subject]) => ({ materialId: id, material: { subject } }));
+const realNow = Date.now;
+function on(y, m, d, fn) { Date.now = () => new Date(y, m, d, 20, 0).getTime(); fn(); Date.now = realNow; }
+const answer = (mid, from, to) => { for (let n = from; n <= to; n++) { R.answered(mid + "_q" + n, n % 2 === 0); } };
+const state = (d, code) => P.progress(d).filter((t) => t.code === code)[0];
+const wed = new Date(2026, 11, 30, 21, 0), thu = new Date(2026, 11, 31, 21, 0);
 const beforeCount = P.backlog(saturday).length;
-satCard.querySelector('.timetable__backlog [data-day="2026-12-29"][data-subject="math"]').click();
-check("補做後從清單移除並記在原日期", P.backlog(saturday).length === beforeCount - 1 && R.doneCodes("2026-12-29").indexOf("math") !== -1 && !!later);
+R.set("2026-12-30", "math", true);
+check("autoFrom 起手動勾選不算完成", !state(wed, "math").done && P.backlog(saturday).length === beforeCount);
+on(2026, 11, 30, () => answer("tm_900", 1, 9));
+check("9 題還沒完成並顯示進度", !state(wed, "math").done && /數學 9\/10 題/.test(AHS.TodayTimetable.create(wed).textContent));
+on(2026, 11, 30, () => answer("tm_900", 1, 5));
+check("重做同一題不重複計算", state(wed, "math").count === 9 && !state(wed, "math").done);
+on(2026, 11, 30, () => answer("tm_900", 10, 10));
+check("滿 10 題自動完成，不會連帶補到前一天", state(wed, "math").done && P.backlog(saturday).length === beforeCount - 1 &&
+  P.backlog(wed).some((b) => b.day === "2026-12-29" && b.code === "math"));
+check("完成的項目不是連結也不是按鈕", AHS.TodayTimetable.create(wed).querySelector('[data-subject="math"].is-done').tagName === "SPAN");
+on(2026, 11, 31, () => answer("tm_900", 11, 30));
+check("多做 10 題補上最早沒完成的一項", state(thu, "math").done && !P.backlog(saturday).some((b) => b.code === "math"));
+on(2026, 11, 30, () => R.record({ kind: "word", title: "單字闖關", right: 1, total: 1, wrong: [] }));
+check("單字闖關不算克漏字", !state(wed, "ivy").done);
+on(2026, 11, 30, () => { for (let i = 0; i < 2; i++) { R.record({ kind: "cloze", title: "同一篇", right: 0, total: 10, wrong: [] }); } });
+check("克漏字完成一篇就完成，同一篇重做不重複算", state(wed, "ivy").done && state(wed, "ivy").count === 1);
+check("放假日的練習拿來補做", (() => {
+  const n = P.backlog(saturday).filter((b) => b.code === "english").length;
+  on(2027, 0, 2, () => answer("tm_910", 1, 10));
+  return P.backlog(saturday).filter((b) => b.code === "english").length === n - 1;
+})());
 const week = P.weeks(saturday)[0];
-check("週檢討統計應完成與未完成", week.total === tue.length + thursdayTasks && week.onTime + week.late === 2 && week.missed === week.total - 2 && !week.reviewed);
+check("週檢討統計應完成與未完成", week.total === tue.length + thursdayTasks && week.onTime + week.late === 6 && week.late >= 2 && week.missed === week.total - 6 && !week.reviewed);
 satCard.querySelector('[data-subject="review"]').click();
 check("本週可標記已檢討", P.weeks(saturday)[0].reviewed);
 
