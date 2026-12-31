@@ -37,6 +37,10 @@ AHS.IvyCloze = (function () {
       ex.push(el("p", { class: "ic-ex", text: ph.example2 }));
       ex.push(el("p", { class: "ic-ex ic-ex--zh", text: ph.example2Zh }));
     }
+    if (ph.example3) {
+      ex.push(el("p", { class: "ic-ex", text: ph.example3 }));
+      ex.push(el("p", { class: "ic-ex ic-ex--zh", text: ph.example3Zh }));
+    }
     return el("li", { class: "ic-phrase" }, [
       el("p", { class: "ic-phrase__head" }, [
         el("strong", { class: "ic-word__en", text: ph.en }),
