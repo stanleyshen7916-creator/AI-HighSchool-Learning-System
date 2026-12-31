@@ -5,10 +5,10 @@
      （教材原文與自己的作答紀錄），沒有接 AI 模型。沒載入教材的頁面把問題帶到 tutor.html。
    - react(correct)：練習作答後的反應。考試作答中整個隱藏。
    - 可拖曳、可縮小、可開啟朗讀（瀏覽器內建語音）；狀態存 PersistenceAdapter，關瀏覽器後重來。
-   角色是 AHS.QiaoqiaoModel3D 的 3D 模型：你打字時她側耳聽、找答案時思考、回答時對嘴比手勢，
-   拖曳時會被拎起來；不能用 WebGL 時顯示原本的插畫。
-   不用計時器：泡泡消失與待機換動作都靠 CSS 動畫事件，分頁在背景時自然停下。
-   2026-12-30：3D 造型重做中，各頁暫不載入 js/ui/Toon3D.js 與 *Model3D.js，先顯示插畫。 */
+   角色是 AHS.QiaoqiaoPuppet2D（2026-12-31，平面圖拆層做動作，不用 WebGL）：你打字時她側耳聽、
+   找答案時思考、回答時對嘴比手勢，拖曳時會被拎起來；圖載不到時顯示原本的插畫。
+   頁面若載入 AHS.QiaoqiaoModel3D（同介面）則優先用 3D 模型，目前各頁都不載入。
+   不用計時器：泡泡消失與待機換動作都靠 CSS 動畫事件，分頁在背景時自然停下。 */
 window.AHS = window.AHS || {};
 AHS.QiaoqiaoCompanion = (function () {
   "use strict";
@@ -260,7 +260,7 @@ AHS.QiaoqiaoCompanion = (function () {
     });
   }
 
-  /* 先想一下再回答；沒有 3D 模型時直接回答。用 CSS 動畫結束當作計時。 */
+  /* 先想一下再回答；只有靜態插畫時直接回答。用 CSS 動畫結束當作計時。 */
   function think(done) {
     if (!actor3d) { done(); return; }
     var dots = push(el("p", { class: "qq-msg qq-thinking", text: "巧巧老師想一下…" }));
@@ -414,7 +414,7 @@ AHS.QiaoqiaoCompanion = (function () {
 
     ui.bubble.addEventListener("animationend", endBubble);
     ui.figure.addEventListener("animationend", function (e) { if (/^qq-hop/.test(e.animationName)) { ui.figure.classList.remove("is-hop"); } });
-    /* 只有插畫時：每 5 次呼吸（約 20 秒）換一個動作；3D 模型自己有待機動作 */
+    /* 只有插畫時：每 5 次呼吸（約 20 秒）換一個動作；會動的角色自己有待機動作 */
     ui.figure.addEventListener("animationiteration", function (e) {
       if (e.animationName !== "qq-breathe" || !ui.bubble.hidden || !ui.panel.hidden) { return; }
       idleTicks += 1;
@@ -423,7 +423,8 @@ AHS.QiaoqiaoCompanion = (function () {
     enableDrag();
     document.body.appendChild(root);
 
-    actor3d = AHS.QiaoqiaoModel3D ? AHS.QiaoqiaoModel3D.create({
+    var Actor = AHS.QiaoqiaoModel3D || AHS.QiaoqiaoPuppet2D;
+    actor3d = Actor ? Actor.create({
       onReady: function () { root.classList.add("is-live"); },
       onFail: function () { root.classList.remove("is-live"); actor3d = null; }
     }) : null;
