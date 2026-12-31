@@ -83,6 +83,9 @@ AHS.Qiaoqiao = (function () {
     return img(POSE_BASE + "pose-" + kebab(key) + ".png", POSES[key], "full");
   }
 
+  /* 平面動態版（js/ui/QiaoqiaoPuppet2D.js）拆開的身體、前臂、眼睛、嘴 */
+  function layer(name) { return POSE_BASE + "live/" + name + ".png"; }
+
   function expressionLabel(key) { return EXPRESSIONS[key] || ""; }
   function poseLabel(key) { return POSES[key] || ""; }
 
@@ -107,6 +110,7 @@ AHS.Qiaoqiao = (function () {
   return {
     bust: bust,
     full: full,
+    layer: layer,
     randomBust: randomBust,
     randomFull: randomFull,
     expressionKeys: Object.keys(EXPRESSIONS),
