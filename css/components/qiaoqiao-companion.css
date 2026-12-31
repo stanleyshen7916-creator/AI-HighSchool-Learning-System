@@ -120,3 +120,6 @@
   .qq__bubble.is-brief { animation: qq-bubble-still 3s both; }
 }
 @media print { .qq { display: none; } }
+
+/* 平面動態版（js/ui/QiaoqiaoPuppet2D.js）是半身，裙子下緣淡出 */
+.qq.is-live .qq__canvas { -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
