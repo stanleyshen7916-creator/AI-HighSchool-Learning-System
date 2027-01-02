@@ -357,6 +357,8 @@ console.log("\n[8] QuizCenter — mode=retest 從真實 QuestionBank 隨機抽 1
   A.QuestionRuntime.importQuestions("teaching_material_rt_daily", bankQuestions);
   A.QuestionBankRuntime.ensureBank("teaching_material_rt_daily", bankQuestions);
   const carry = dumpSession(window);
+  /* 2027-01-02：題庫內容不再跨頁留在暫存（真實教材每頁由 TeachingMaterialLoader 重建），測試題庫直接放進去。 */
+  carry[namespacedKey("ahs:questionBankRuntime")] = { banks: { "teaching_material_rt_daily": bankQuestions } };
 
   const { window: wRetest } = loadPage("quiz.html", {
     url: "quiz.html?mode=retest&examId=" + encodeURIComponent("teaching_material_rt_daily"),
