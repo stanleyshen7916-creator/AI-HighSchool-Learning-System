@@ -150,7 +150,21 @@ AHS.QuizCenter = (function () {
       }
     }
 
+    /* 2027-01-02：交卷前提醒還有幾題沒作答；選「取消」回到第一題未作答的題目。 */
+    function confirmUnanswered(examId) {
+      var answers = AHS.AnswerRuntime.getAnswers(examId);
+      var blank = [];
+      AHS.QuestionRuntime.getSet(examId).forEach(function (q, i) { if (answers[q.id] == null) { blank.push(i); } });
+      if (!blank.length) { return true; }
+      if (window.confirm("還有 " + blank.length + " 題未作答（第 " + blank.map(function (i) { return i + 1; }).join("、") +
+        " 題）。\n未作答的題目會算答錯。確定要交卷嗎？\n按「取消」可回去繼續作答。")) { return true; }
+      AHS.ExamRuntime.goTo(examId, blank[0]);
+      showExam(examId);
+      return false;
+    }
+
     function finishExam(examId) {
+      if (!confirmUnanswered(examId)) { return; }
       var finished = AHS.ExamRuntime.finish(examId);
       if (!finished) { showList(); return; }
       var graded = AHS.AutoGrader.grade(finished);

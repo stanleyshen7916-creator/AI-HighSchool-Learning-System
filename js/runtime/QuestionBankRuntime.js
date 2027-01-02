@@ -20,6 +20,8 @@
    and remembers that decision so a later call with a different (or empty)
    `questions` array can never regenerate/shrink/grow it.
 
+   2027-01-02: only the draw cycles are persisted; the bank itself is
+   rebuilt on every page load (see persist()).
    Persisted via AHS.PersistenceAdapter (same Workspace-namespaced,
    sessionStorage-backed pattern every other Runtime in this repo already
    uses — not a new persistence mechanism, "not localStorage"). Public API
@@ -32,8 +34,7 @@ AHS.QuestionBankRuntime = (function () {
   /* 2026-10-01: was 50, which silently dropped real questions that were
      never drawn (tm_12 has 57, tm_4 60, and 補充題庫 grows banks further)
      — against drawCycle()'s own "每一題均必須要出到". 300 is still only a
-     safety ceiling: all 440 questions together are ~280K characters, far
-     inside sessionStorage's quota. */
+     safety ceiling. */
   var MAX_BANK_SIZE = 300;
 
   function hydrate() {
@@ -50,12 +51,16 @@ AHS.QuestionBankRuntime = (function () {
     return null;
   }
 
+  /* 2027-01-02：只存抽題袋（題號），不存題庫內容。整份題庫約 6MB，會塞滿 iPad Safari
+     約 5MB 的分頁暫存，作答紀錄因此存不進去。題庫每頁由 TeachingMaterialLoader 重新建立。 */
   function persist() {
     if (!AHS.PersistenceAdapter || typeof AHS.PersistenceAdapter.save !== "function") { return; }
-    AHS.PersistenceAdapter.save(STORAGE_KEY, store);
+    AHS.PersistenceAdapter.save(STORAGE_KEY, { banks: {}, cycles: store.cycles });
   }
 
   var store = hydrate() || { banks: {}, cycles: {} };
+  /* 舊版留在暫存裡的題庫內容立刻清掉，騰出空間。 */
+  if (Object.keys(store.banks).length) { persist(); }
 
   function clone(value) {
     return JSON.parse(JSON.stringify(value));
@@ -78,7 +83,6 @@ AHS.QuestionBankRuntime = (function () {
     var real = Array.isArray(questions) ? questions : [];
     if (!real.length) { return []; }
     store.banks[examId] = clone(real).slice(0, MAX_BANK_SIZE);
-    persist();
     return clone(store.banks[examId]);
   }
 

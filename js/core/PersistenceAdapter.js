@@ -48,6 +48,28 @@ AHS.PersistenceAdapter = (function () {
 
   var PREFIX = "ahs:";
   var availableCache = null;
+  /* 2027-01-02（iPad 作答紀錄遺失）：暫存空間滿了、寫不進去的值先留在本頁記憶體，load() 讀得到
+     最新值，逐題紀錄、quiz_done 等「先存再上傳」的流程才不會漏傳。換頁後消失，save() 仍回傳 false。 */
+  var unsaved = {};
+
+  function write(fullKey, value) {
+    var text;
+    try { text = JSON.stringify(value); } catch (e) { return false; }
+    if (text === undefined) { return false; }
+    try {
+      window.sessionStorage.setItem(fullKey, text);
+      delete unsaved[fullKey];
+      return true;
+    } catch (e) {
+      unsaved[fullKey] = text;
+      if (window.console && console.warn) { console.warn("PersistenceAdapter: 暫存空間不足，只保留在本頁 —", fullKey); }
+      return false;
+    }
+  }
+
+  function readText(fullKey) {
+    return Object.prototype.hasOwnProperty.call(unsaved, fullKey) ? unsaved[fullKey] : window.sessionStorage.getItem(fullKey);
+  }
 
   function isAvailable() {
     if (availableCache !== null) { return availableCache; }
@@ -84,12 +106,7 @@ AHS.PersistenceAdapter = (function () {
      never throws. */
   function save(key, value) {
     if (!key || !isAvailable()) { return false; }
-    try {
-      window.sessionStorage.setItem(effectiveKey(key), JSON.stringify(value));
-      return true;
-    } catch (e) {
-      return false;
-    }
+    return write(effectiveKey(key), value);
   }
 
   /* load(key) — returns the parsed value, or null if the key doesn't
@@ -99,7 +116,7 @@ AHS.PersistenceAdapter = (function () {
   function load(key) {
     if (!key || !isAvailable()) { return null; }
     try {
-      var raw = window.sessionStorage.getItem(effectiveKey(key));
+      var raw = readText(effectiveKey(key));
       if (raw === null) { return null; }
       return JSON.parse(raw);
     } catch (e) {
@@ -109,6 +126,7 @@ AHS.PersistenceAdapter = (function () {
 
   function remove(key) {
     if (!key || !isAvailable()) { return; }
+    delete unsaved[effectiveKey(key)];
     try { window.sessionStorage.removeItem(effectiveKey(key)); } catch (e) { /* no-op */ }
   }
 
@@ -123,18 +141,13 @@ AHS.PersistenceAdapter = (function () {
      display name/grade is plausibly per-Student anyway). */
   function saveGlobal(key, value) {
     if (!key || !isAvailable()) { return false; }
-    try {
-      window.sessionStorage.setItem(PREFIX + key, JSON.stringify(value));
-      return true;
-    } catch (e) {
-      return false;
-    }
+    return write(PREFIX + key, value);
   }
 
   function loadGlobal(key) {
     if (!key || !isAvailable()) { return null; }
     try {
-      var raw = window.sessionStorage.getItem(PREFIX + key);
+      var raw = readText(PREFIX + key);
       if (raw === null) { return null; }
       return JSON.parse(raw);
     } catch (e) {
@@ -144,6 +157,7 @@ AHS.PersistenceAdapter = (function () {
 
   function removeGlobal(key) {
     if (!key || !isAvailable()) { return; }
+    delete unsaved[PREFIX + key];
     try { window.sessionStorage.removeItem(PREFIX + key); } catch (e) { /* no-op */ }
   }
 
@@ -151,6 +165,7 @@ AHS.PersistenceAdapter = (function () {
      helpers so persisted state and in-memory state stay in sync). Never
      touches keys outside the "ahs:" namespace. */
   function clear() {
+    unsaved = {};
     if (!isAvailable()) { return; }
     try {
       var toRemove = [];
@@ -199,11 +214,15 @@ AHS.PersistenceAdapter = (function () {
         if (k && k.indexOf(PREFIX) === 0) {
           var parsed = splitKey(k);
           if (parsed.ns !== ns) { continue; }
-          try { out[parsed.shortKey] = JSON.parse(window.sessionStorage.getItem(k)); }
+          try { out[parsed.shortKey] = JSON.parse(readText(k)); }
           catch (e) { /* skip one corrupt entry, keep the rest */ }
         }
       }
     } catch (e) { /* no-op */ }
+    Object.keys(unsaved).forEach(function (k) {
+      var parsed = splitKey(k);
+      if (parsed.ns === ns) { out[parsed.shortKey] = JSON.parse(unsaved[k]); }
+    });
     return out;
   }
 

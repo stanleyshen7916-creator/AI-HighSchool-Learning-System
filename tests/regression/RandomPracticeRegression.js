@@ -116,6 +116,8 @@ console.log("\n[3] 測驗中心：綜合隨機練習");
   check("全部是國文", qs.every((q) => q.subject === "chinese"));
   check("題號為 1～題數（作答順序由 ExamRuntime 另外打亂）", qs.map((q) => q.index).sort((x, y) => x - y).join() === Array.from({ length: qs.length }, (_, i) => i + 1).join());
 
+  /* 題組只點得到第一小題，其餘未作答；交卷提醒按「確定」。 */
+  window.confirm = () => true;
   /* answer every question with a wrong option where possible, then finish */
   for (let i = 0; i <= qs.length; i++) {
     const q = AHS.QuestionRuntime.getSet(session.examId)[i] || null;
