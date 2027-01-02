@@ -104,6 +104,16 @@ describe('localWriter：兩個不同的本機模型各寫一份初稿', () => {
     expect(r.failed).toEqual([{ name: 'p2.jpg', error: 'Ollama HTTP 500' }]);
     expect(r.model).toBe('qwen2.5vl:7b');
   });
+
+  test('轉錄：要求保留標點、不用 LaTeX，回覆整理成全形標點與一般文字', async () => {
+    let body;
+    global.fetch = async (url, init) => { body = JSON.parse(init.body); return { ok: true, json: async () => ({ response: '直線垂直,以$L \\perp E$表示.' }) }; };
+    const r = await localWriter.transcribe([{ name: 'p1.jpg', buffer: Buffer.from('a') }], { model: 'qwen3.5:9b-q4_K_M' });
+    expect(r.text).toBe('=== p1.jpg ===\n直線垂直，以L ⊥ E表示。');
+    expect(body.think).toBe(false);
+    expect(body.prompt).toMatch(/標點符號照原文保留/);
+    expect(body.prompt).toMatch(/不要用 LaTeX/);
+  });
 });
 
 describe('draftReview：程式逐句對照 SOURCE＋Claude 最後檢核', () => {

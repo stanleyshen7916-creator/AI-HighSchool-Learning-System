@@ -33,7 +33,19 @@ describe('tilesFor', () => {
 describe('parseFigureReply', () => {
   test('容忍 ```json 圍欄與前後說明', () => {
     const text = '以下是結果：\n```json\n[{"bbox_2d":[1,2,3,4],"label":"半圓"}]\n```';
-    expect(figureRecheck.parseFigureReply(text)).toEqual([{ label: '半圓' }]);
+    expect(figureRecheck.parseFigureReply(text)).toEqual([{ label: '半圓', box: [1, 2, 3, 4] }]);
+  });
+
+  test('座標缺漏、不是數字或面積為 0 時不帶 box', () => {
+    const text = '[{"label":"a"},{"bbox_2d":[1,2,3],"label":"b"},{"bbox_2d":["1",2,3,4],"label":"c"},{"bbox_2d":[5,5,5,9],"label":"d"}]';
+    expect(figureRecheck.parseFigureReply(text)).toEqual([{ label: 'a' }, { label: 'b' }, { label: 'c' }, { label: 'd' }]);
+  });
+
+  test('濾掉文字、算式、空白等不是圖形的項目；kind 漏填時看 label', () => {
+    const text = '[{"label":"整頁題目","kind":"文字"},{"label":"頁碼"},{"label":"x","kind":"QR Code"},{"label":"扇形","kind":"幾何圖"},{"label":"半圓"}]';
+    const whole = (reply) => figureRecheck.wholeFigures(figureRecheck.parseFigureReply(reply));
+    expect(whole(text)).toEqual([{ label: '扇形' }, { label: '半圓' }]);
+    expect(whole('[{"label":"空白頁面","kind":"空白"}]')).toEqual([]);
   });
 
   test('空陣列是合法的「沒有圖形」', () => {
@@ -47,6 +59,28 @@ describe('parseFigureReply', () => {
   });
 });
 
+describe('mergeParts', () => {
+  const fig = (label, ...box) => ({ label, box });
+
+  test('同一張圖的零件（重疊、包含或緊貼）合成一個，描述取最大的框', () => {
+    // 滑輪圖：猴子—繩子—滑輪—繩子—香蕉，頭尾不相連但逐段相接
+    expect(figureRecheck.mergeParts([
+      fig('猴子', 35, 408, 397, 967), fig('繩子', 317, 215, 372, 967), fig('滑輪', 340, 80, 640, 300),
+      fig('繩子', 645, 215, 700, 590), fig('香蕉', 680, 470, 775, 590),
+    ])).toEqual([{ label: '猴子' }]);
+    expect(figureRecheck.mergeParts([fig('文字', 104, 47, 144, 107), fig('兩人拉繩', 36, 40, 978, 958)])).toEqual([{ label: '兩人拉繩' }]);
+  });
+
+  test('後來的框把兩組接起來時，合成同一組', () => {
+    expect(figureRecheck.mergeParts([fig('左', 0, 0, 100, 100), fig('右', 200, 0, 300, 100), fig('連桿', 90, 40, 210, 60)])).toHaveLength(1);
+  });
+
+  test('彼此分開的圖、沒有座標的項目各算一個', () => {
+    expect(figureRecheck.mergeParts([fig('扇形一', 0, 0, 100, 100), fig('扇形二', 0, 130, 100, 230)])).toHaveLength(2);
+    expect(figureRecheck.mergeParts([{ label: 'a' }, { label: 'b' }, fig('c', 0, 0, 9, 9)])).toHaveLength(3);
+  });
+});
+
 describe('compareCounts', () => {
   test('視覺模型看到的比 MinerU 多才 suspect', () => {
     expect(figureRecheck.compareCounts(1, 2)).toEqual({ mineruCount: 1, vlmCount: 2, suspect: true });
@@ -56,6 +90,26 @@ describe('compareCounts', () => {
 });
 
 describe('recheckPage / recheckPages', () => {
+  test('qwen3.5 關閉思考；預設的 qwen2.5vl 不送 think', async () => {
+    const fetchImpl = jest.fn(async () => okReply('[]'));
+    await figureRecheck.askTile(Buffer.from('x'), { fetchImpl, model: 'qwen3.5:9b-q4_K_M' });
+    await figureRecheck.askTile(Buffer.from('x'), { fetchImpl });
+    const bodies = fetchImpl.mock.calls.map((c) => JSON.parse(c[1].body));
+    expect(bodies[0].think).toBe(false);
+    expect(bodies[1]).not.toHaveProperty('think');
+  });
+
+  test('Qwen3 系列：提示要求整張圖算一個，濾掉非圖形並合併零件；其他模型維持原提示與原計數', async () => {
+    const reply = '[{"bbox_2d":[10,10,200,200],"label":"斜面"},{"bbox_2d":[190,20,240,60],"label":"滑輪"},{"bbox_2d":[500,10,700,200],"label":"扇形"},{"label":"題目","kind":"文字"}]';
+    const fetchImpl = jest.fn(async () => okReply(reply));
+    const sent = (i) => JSON.parse(fetchImpl.mock.calls[i][1].body).messages[0].content;
+    expect(await figureRecheck.askTile(Buffer.from('x'), { fetchImpl, model: 'qwen3.5:9b-q4_K_M' })).toEqual([{ label: '斜面' }, { label: '扇形' }]);
+    expect(sent(0)).toBe(figureRecheck.WHOLE_FIGURE_PROMPT);
+    expect(await figureRecheck.askTile(Buffer.from('x'), { fetchImpl, model: 'qwen2.5vl:7b' }))
+      .toEqual([{ label: '斜面' }, { label: '滑輪' }, { label: '扇形' }, { label: '題目' }]);
+    expect(sent(1)).toBe(figureRecheck.PROMPT);
+  });
+
   test('逐塊詢問 6 次並合計數量與描述', async () => {
     const replies = ['[]', '[{"bbox_2d":[0,0,1,1],"label":"扇形"}]', '[]', '[{"label":"半圓"}]', '[]', '[]'];
     const fetchImpl = jest.fn(async () => okReply(replies.shift()));
