@@ -3,6 +3,7 @@
    紀錄都在 AHS.StudyCheckinRuntime（study_checkins），鍵值：
      "q:題號"、"result:…"           每題作答、克漏字成績
      科目代碼／"ivy"                舊的手動勾選，只有 autoFrom 之前的日期還算數
+     "credit:科目代碼"              補登：答對 n 題但題號沒留下（2027-01-02 iPad 漏記）
      "review"                       記在該週星期日（本週已檢討）
      "taught:tm_N"、"taught:tm_N:節" 記在回報當天（老師教到這一節），跨日取最新一筆
    節與頁次、題目屬於哪一節見 AHS.SectionData。首頁與練習頁都載入本檔。 */
@@ -32,6 +33,9 @@ AHS.StudyPlanRuntime = (function () {
   /* 當天要完成的項目：課表上的考科＋常春藤英文；假日沒有新任務。 */
   function tasks(date) {
     if (!isSchoolDay(date)) { return []; }
+    var plan = data().examPlan;
+    /* 月考衝刺期間考科改由 examPlan() 分配，這裡只留常春藤；模擬月考到考試當天都不排。 */
+    if (plan && key(date) >= plan.from && key(date) <= plan.examDate) { return key(date) <= plan.to ? [IVY] : []; }
     var codes = [];
     data().days[date.getDay()].forEach(function (course) {
       var code = course.subject;
@@ -117,9 +121,12 @@ AHS.StudyPlanRuntime = (function () {
     var out = [];
     var end = key(today);
     var done = completions(today);
+    var plan = data().examPlan;
+    var planning = !!plan && end >= plan.from; /* 衝刺開始後，考科的舊缺額已併入 examPlan() 的題數 */
     for (var d = fromKey(data().startDate); key(d) < end; d = addDays(d, 1)) {
       /* jshint loopfunc: true */
       tasks(d).forEach(function (code) {
+        if (planning && code !== IVY) { return; }
         if (!((key(d) + "|" + code) in done)) { out.push({ day: key(d), date: d, code: code }); }
       });
     }
@@ -325,6 +332,96 @@ AHS.StudyPlanRuntime = (function () {
     });
   }
 
+  /* 某科第三次月考的所有節：已教的在前，再照頁次。 */
+  function sectionsOf(subject) {
+    var mats = sectionData().materials;
+    var list = [];
+    Object.keys(mats).forEach(function (mid) {
+      if (mats[mid].subject !== subject) { return; }
+      (mats[mid].sections || [["", "", mats[mid].page]]).forEach(function (s) {
+        var id = s[0] ? mid + ":" + s[0] : mid;
+        list.push({ id: id, page: s[2] || 0, taught: isTaught(id) });
+      });
+    });
+    return list.sort(function (a, b) { return (b.taught - a.taught) || (a.page - b.page); });
+  }
+
+  /* 到 limit（不含）為止每題最近一次的對錯：{ 題號: { at, done } }；credit 是沒有題號的補登答對數。 */
+  function answersBefore(limit) {
+    var out = { q: {}, credit: {} };
+    checkins().allDays().forEach(function (day) {
+      if (limit && day >= limit) { return; }
+      var entry = checkins().entry(day);
+      Object.keys(entry).forEach(function (code) {
+        var v = entry[code];
+        if (code.indexOf("credit:") === 0) {
+          var c = code.slice(7);
+          out.credit[c] = (out.credit[c] || 0) + (v.n || 0);
+        } else if (code.indexOf("q:") === 0) {
+          var id = code.slice(2);
+          if (!out.q[id] || v.at > out.q[id].at) { out.q[id] = v; }
+        }
+      });
+    });
+    return out;
+  }
+
+  /* 月考衝刺：依目標分數反推各科要答對的題數，平均分到 from～to 的上課日。
+     推估分數 = h ×（答對比例 ×100 ＋ 其餘 ×25）＋（1-h）×25，h 是命中率；
+     所以要答對的比例 = (目標 - 25) ÷ (75h)，超過 100% 就是整個題庫（capped）。
+     進度以「最近一次答對」的不同題數計，答錯的要重做；衝刺開始前答對的都算。
+     每科：need 要答對、correct 已答對、quota 今天分配、left 今天還差、late 之前欠的、estimate 全部完成後的推估分數。
+     沒有計畫或已過月考日回傳 null。 */
+  function examPlan(today) {
+    var plan = data().examPlan;
+    var S = sectionData();
+    var day = key(today);
+    if (!plan || !S.hitRates || day >= plan.examDate) { return null; }
+    var total = 0, passed = 0;
+    for (var d = fromKey(plan.from); key(d) <= plan.to; d = addDays(d, 1)) {
+      if (isSchoolDay(d)) { total += 1; if (key(d) <= day) { passed += 1; } }
+    }
+    var working = day >= plan.from && day <= plan.to && isSchoolDay(today);
+    var atStart = answersBefore(plan.from), beforeToday = answersBefore(day), current = answersBefore(null);
+    var rows = Object.keys(AHS.Subjects || {}).filter(function (c) { return S.hitRates[AHS.Subjects[c].name]; }).map(function (code) {
+      var name = AHS.Subjects[code].name;
+      var h = S.hitRates[name];
+      var sections = sectionsOf(name);
+      var ids = [];
+      sections.forEach(function (s) { ids = ids.concat(questionIdsOf(s.id)); });
+      function right(a) {
+        return Math.min(ids.length, ids.filter(function (id) { return a.q[id] && a.q[id].done; }).length + (a.credit[code] || 0));
+      }
+      var raw = Math.ceil(ids.length * (S.goal - 25) / (75 * h) - 1e-9);
+      var need = Math.min(ids.length, raw);
+      var base = Math.min(need, right(atStart));
+      function target(k) { return total ? base + Math.ceil((need - base) * k / total) : need; }
+      var correct = right(current);
+      var quota = working ? target(passed) - target(passed - 1) : 0;
+      var due = Math.max(0, target(passed) - correct);
+      var left = Math.min(due, Math.max(0, quota - Math.max(0, correct - right(beforeToday))));
+      var open = sections.filter(function (s) { return questionIdsOf(s.id).some(function (id) { return !current.q[id]; }); })[0] ||
+        sections.filter(function (s) { return questionIdsOf(s.id).some(function (id) { return !current.q[id].done; }); })[0];
+      return { code: code, total: ids.length, need: need, correct: correct, quota: quota, left: left, late: due - left,
+        perDay: total ? Math.ceil((need - base) / total) : 0, capped: raw > ids.length,
+        estimate: Math.floor(h * (need * 100 + (ids.length - need) * 25) / ids.length + (1 - h) * 25),
+        href: open ? practiceHref(open.id) : "quiz.html" };
+    });
+    var firstMock = Object.keys(plan.mocks).sort()[0];
+    var scores = {};
+    checkins().results().forEach(function (r) { /* 新的在前，取最近一次 */
+      if (r.result.kind === "monthexam" && r.day >= firstMock && !(r.result.title in scores)) { scores[r.result.title] = r.result.score; }
+    });
+    var mocks = Object.keys(plan.mocks).sort().map(function (k) {
+      return { day: k, date: fromKey(k), items: plan.mocks[k].map(function (code) {
+        var name = AHS.Subjects[code].name;
+        return { code: code, done: name in scores, score: scores[name] };
+      }) };
+    });
+    return { goal: S.goal, rows: rows, mocks: mocks, started: day >= plan.from, working: working, mocking: day >= firstMock,
+      from: fromKey(plan.from), to: fromKey(plan.to), examDate: fromKey(plan.examDate), days: total };
+  }
+
   /* 題目所屬科目與範圍名稱：第三次月考用節名，其他教材用章名；查不到科目回 null。 */
   function sourceOf(questionId) {
     var section = sectionOf(questionId);
@@ -405,7 +502,7 @@ AHS.StudyPlanRuntime = (function () {
   }
 
   return {
-    progress: progress, taskHref: taskHref,
+    progress: progress, taskHref: taskHref, examPlan: examPlan,
     IVY: IVY, label: label, tasks: tasks, backlog: backlog, weeks: weeks, mondayOf: mondayOf, addDays: addDays,
     isSchoolDay: isSchoolDay, units: units, isTaught: isTaught, setTaught: setTaught, practiced: practiced, practiceLog: practiceLog,
     setTaughtByPage: setTaughtByPage, questionIdsOf: questionIdsOf, subjectStats: subjectStats, sectionOf: sectionOf, sourcesOf: sourcesOf, scope: scope,
