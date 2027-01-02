@@ -44,6 +44,13 @@ describe('figureCards 模組', () => {
     expect(calls[0].body.options).toEqual({ temperature: 0.1, repeat_penalty: 1.15, num_predict: 800 });
     expect(calls[0].body.images).toEqual([Buffer.from('PNG-A').toString('base64')]);
     expect(calls[0].body.prompt).toMatch(/無法辨識/);
+    expect(calls[0].body).not.toHaveProperty('think');
+  });
+
+  test('改用 qwen3.5 時關閉思考（否則思考用完 num_predict，回空內容）', async () => {
+    const { impl, calls } = mockFetch(['折線圖：橫軸時間(s)，縱軸速度(m/s)']);
+    await figureCards.describeFigure(path.join(imagesDir, 'a.png'), { fetchImpl: impl, model: 'qwen3.5:9b-q4_K_M' });
+    expect(calls[0].body.think).toBe(false);
   });
 
   test('重複行去除；整段只有「無法辨識」→ unreadable', async () => {

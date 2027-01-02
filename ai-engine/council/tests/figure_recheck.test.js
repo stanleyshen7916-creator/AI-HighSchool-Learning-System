@@ -56,6 +56,15 @@ describe('compareCounts', () => {
 });
 
 describe('recheckPage / recheckPages', () => {
+  test('qwen3.5 關閉思考；預設的 qwen2.5vl 不送 think', async () => {
+    const fetchImpl = jest.fn(async () => okReply('[]'));
+    await figureRecheck.askTile(Buffer.from('x'), { fetchImpl, model: 'qwen3.5:9b-q4_K_M' });
+    await figureRecheck.askTile(Buffer.from('x'), { fetchImpl });
+    const bodies = fetchImpl.mock.calls.map((c) => JSON.parse(c[1].body));
+    expect(bodies[0].think).toBe(false);
+    expect(bodies[1]).not.toHaveProperty('think');
+  });
+
   test('逐塊詢問 6 次並合計數量與描述', async () => {
     const replies = ['[]', '[{"bbox_2d":[0,0,1,1],"label":"扇形"}]', '[]', '[{"label":"半圓"}]', '[]', '[]'];
     const fetchImpl = jest.fn(async () => okReply(replies.shift()));

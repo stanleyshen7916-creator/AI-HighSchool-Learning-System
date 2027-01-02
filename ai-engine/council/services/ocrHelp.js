@@ -84,11 +84,13 @@ function parseTranscriptions(text) {
 }
 
 function sentences(text) {
-  return String(text || '').split(/\n+|(?<=[。！？；])/).map((s) => s.trim()).filter((s) => visibleLength(s) >= 2);
+  return String(text || '').split(/\n+|(?<=[。！？；!?;])|(?<=．)(?!\d)/).map((s) => s.trim()).filter((s) => visibleLength(s) >= 2);
 }
 
+// 比對用：忽略空白，以及標點的全形／半形差別（OCR 與視覺模型的習慣不同，不算認錯字）。
+const PUNCT = { '，': ',', '；': ';', '：': ':', '？': '?', '！': '!', '（': '(', '）': ')', '．': '。' };
 function norm(s) {
-  return String(s || '').replace(/[\s　]/g, '');
+  return String(s || '').replace(/[\s　]/g, '').replace(/[，；：？！（）．]/g, (c) => PUNCT[c]);
 }
 
 function bigrams(s) {
@@ -143,7 +145,7 @@ function mergeTranscriptions(sourceText, transcribedText, secondText) {
       const g = bestMatch(local, gs);
       const m = bestMatch(local, ms);
       if (g && m && norm(g) === norm(m) && norm(g) !== norm(local)) {
-        segText = segText.replace(local, g);
+        segText = segText.replace(local, () => g); // 用函式：轉錄含 $ 時不被當成取代樣式
         corrections.push({ file: seg.file, from: local, to: g });
       } else if (g && m && norm(g) !== norm(m) && norm(g) !== norm(local) && norm(m) !== norm(local)) {
         conflicts.push({ file: seg.file, local, transcribed: g, second: m });
