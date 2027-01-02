@@ -12,6 +12,10 @@ services:
   council-engine:
     environment:
       - OLLAMA_URL=http://host.docker.internal:${COUNCIL_HOST_OLLAMA_PORT:-11435}
+      # 2027-01-02：看圖模型（圖卡、圖片複查、課本頁面轉錄共用）。7 頁課本抽查句的錯漏率 0.1%，
+      # qwen2.5vl:7b 為 28.5%；填空底線、樹狀圖、靠近書縫的字仍可能漏掉，轉錄要人工核對。
+      # 主機需先 ollama pull qwen3.5:9b-q4_K_M。要換回：改成 qwen2.5vl:7b 後重跑啟動器。
+      - OLLAMA_VISION_MODEL=${OLLAMA_VISION_MODEL:-qwen3.5:9b-q4_K_M}
     depends_on: !reset []
 
   ollama:
