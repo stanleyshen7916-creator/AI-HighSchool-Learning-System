@@ -10,6 +10,7 @@
 //   - fetchImpl 可注入，測試不需要真的 Ollama。單張失敗只記錄在該張，不中斷整批。
 const fs = require('fs');
 const path = require('path');
+const { thinkOption } = require('./ollamaThink');
 
 const DEFAULT_MODEL = 'qwen2.5vl:7b';
 const DEFAULT_TIMEOUT_MS = 180000;
@@ -57,7 +58,7 @@ async function describeFigure(imagePath, options = {}) {
   const response = await fetchImpl(`${url}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, prompt: PROMPT, images: [image], stream: false, options: OPTIONS }),
+    body: JSON.stringify({ model, prompt: PROMPT, images: [image], stream: false, options: OPTIONS, ...thinkOption(model) }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);

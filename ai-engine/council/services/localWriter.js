@@ -8,6 +8,9 @@
    模型：初稿 A LOCAL_WRITER_MODEL_A（預設 qwen3:8b）、初稿 B LOCAL_WRITER_MODEL_B（預設 gpt-oss:20b）、
    修正用 A；視覺 OLLAMA_VISION_MODEL（預設 qwen2.5vl:7b）。網址 LOCAL_WRITER_URL／OLLAMA_VISION_URL，未設定時退回 OLLAMA_URL。 */
 
+const { thinkOption } = require('./ollamaThink');
+const { cleanTranscript } = require('./transcriptClean');
+
 const DEFAULT_TEXT_MODEL = 'qwen3:8b';
 const DEFAULT_TEXT_MODEL_B = 'gpt-oss:20b';
 const DEFAULT_VISION_MODEL = 'qwen2.5vl:7b';
@@ -34,6 +37,8 @@ const TRANSCRIBE_PROMPT = [
   '1. 完全依照片內容逐字抄寫，不得改寫、摘要、補字或修正原文的用字。',
   '2. 看不清楚的字以「□」代替，不要猜。',
   '3. 只輸出轉錄的文字，不要加任何說明。',
+  '4. 標點符號照原文保留；每一段、每一個編號項目各自換行。',
+  '5. 數學式用一般文字與符號（例如 L₁⊥L₂、90°、V/T），不要用 LaTeX，不要用 $ 符號。',
 ].join('\n');
 
 const fallbackUrl = () => process.env.OLLAMA_URL || 'http://ollama:11434';
@@ -72,10 +77,9 @@ async function generate({ prompt, images, model, url, numPredict = 8192, tempera
     prompt,
     stream: false,
     options: { temperature, num_predict: budget, num_ctx: contextFor(prompt, budget), repeat_penalty: 1.1 },
+    ...thinkOption(model),
   };
   if (images) body.images = images;
-  if (/qwen3/i.test(model)) body.think = false;
-  if (/gpt-oss/i.test(model)) body.think = 'low';
   const response = await fetchImpl(`${url}/api/generate`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -118,7 +122,7 @@ async function transcribe(pages, options = {}) {
         prompt: TRANSCRIBE_PROMPT, images: [page.buffer.toString('base64')], model, url,
         numPredict: 2048, temperature: 0, timeoutMs: PAGE_TIMEOUT_MS, fetchImpl: options.fetchImpl,
       });
-      parts.push(`=== ${page.name} ===\n${text}`);
+      parts.push(`=== ${page.name} ===\n${cleanTranscript(text)}`);
     } catch (error) {
       failed.push({ name: page.name, error: error.message });
     }

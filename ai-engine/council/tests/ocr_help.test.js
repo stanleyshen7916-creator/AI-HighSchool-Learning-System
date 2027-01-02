@@ -55,6 +55,26 @@ describe('ocrHelp 模組', () => {
   });
 });
 
+describe('ocrHelp 標點寬度', () => {
+  const merge = (local, transcribed) => ocrHelp.mergeTranscriptions(`${ocrHelp.fileMarker('p1.jpg')}\n${local}`, `=== p1.jpg ===\n${transcribed}`, '');
+
+  test('只差全形／半形標點不列為衝突，真正的錯字仍列出', () => {
+    expect(merge('定溫下，壓力與體積成反比（定量氣體）。', '定溫下,壓力與體積成反比(定量氣體)。').conflicts).toEqual([]);
+    expect(merge('定溫下，壓力與休積成反比。', '定溫下,壓力與體積成反比。').conflicts).toHaveLength(1);
+  });
+
+  test('數學課本的「．」當句號斷句，小數不斷', () => {
+    const r = merge('兩直線的關係．右圖是長方休．長度為 3．5 公分．', '兩直線的關係。右圖是長方體。長度為 3．5 公分。');
+    expect(r.conflicts.map((c) => c.local)).toEqual(['右圖是長方休．']);
+  });
+
+  test('轉錄含 $ 時原樣寫入，不當成取代樣式', () => {
+    const t = '=== p1.jpg ===\n價格為 $& 元的商品數量。';
+    const r = ocrHelp.mergeTranscriptions(`${ocrHelp.fileMarker('p1.jpg')}\n價格為 元的商品數量。`, t, t);
+    expect(r.text).toContain('價格為 $& 元的商品數量。');
+  });
+});
+
 describe('/api/ocr-help 端點', () => {
   const originalFetch = global.fetch;
   afterEach(() => { global.fetch = originalFetch; });

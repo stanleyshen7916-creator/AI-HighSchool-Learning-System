@@ -10,6 +10,7 @@
 //   - 這是提示，不是判決：切塊邊界的圖可能被重複計數，最後由管理者看頁面決定。
 // 全部在本機視覺模型執行，不使用任何雲端 token。fetchImpl 可注入，測試不需要真的 Ollama。
 const { createCanvas, loadImage } = require('@napi-rs/canvas');
+const { thinkOption } = require('./ollamaThink');
 
 const DEFAULT_MODEL = 'qwen2.5vl:7b';
 const DEFAULT_TIMEOUT_MS = 180000;
@@ -67,13 +68,15 @@ function parseFigureReply(text) {
 
 async function askTile(pngBuffer, options = {}) {
   const fetchImpl = options.fetchImpl || fetch;
+  const model = options.model || visionModel();
   const response = await fetchImpl(`${options.url || visionUrl()}/api/chat`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: options.model || visionModel(),
+      model,
       stream: false,
       options: OPTIONS,
+      ...thinkOption(model),
       messages: [{ role: 'user', content: PROMPT, images: [pngBuffer.toString('base64')] }],
     }),
     signal: AbortSignal.timeout(options.timeoutMs || DEFAULT_TIMEOUT_MS),
