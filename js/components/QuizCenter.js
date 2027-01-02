@@ -380,7 +380,11 @@ AHS.QuizCenter = (function () {
       /* 2026-12-30 達標要把已教範圍做完：雲端紀錄的題也算做過；還有沒做過的就先出它們。 */
       var checkins = AHS.StudyCheckinRuntime;
       if (checkins && checkins.latestByPrefix) {
-        Object.keys(checkins.latestByPrefix("q:")).forEach(function (id) { attemptedIds[id] = true; });
+        var latest = checkins.latestByPrefix("q:");
+        Object.keys(latest).forEach(function (id) {
+          attemptedIds[id] = true;
+          if (!latest[id].done) { weakIds[id] = true; } /* 全部做過後先出最近一次答錯的 */
+        });
       }
       if (pool.some(function (q) { return !attemptedIds[q.id]; })) { weakIds = {}; }
       var picked = AHS.WeakChapterRuntime.pickPractice({ questions: pool, weakIds: weakIds, attemptedIds: attemptedIds });

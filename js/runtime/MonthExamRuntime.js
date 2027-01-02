@@ -729,6 +729,10 @@ AHS.MonthExamRuntime = (function () {
     cancelBackup();
     syncWrong(result);
     pushResult(result);
+    /* 首頁「月考衝刺」依這筆判斷當天的模擬月考做了沒；整份空白不算。 */
+    if (AHS.StudyCheckinRuntime && result.unanswered < result.total) {
+      AHS.StudyCheckinRuntime.record({ kind: "monthexam", title: result.subject, right: result.correct, total: result.total, wrong: [], score: result.score });
+    }
     if (AHS.PetRuntime) { AHS.PetRuntime.reward(result.correct); }
     return result;
   }

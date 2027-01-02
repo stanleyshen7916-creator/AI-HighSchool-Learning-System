@@ -172,12 +172,47 @@ AHS.TodayTimetable = (function () {
       " 節，其中已練習 " + taughtPracticed + "）", blocksList);
   }
 
-  /* 各科達標：目標月考 60 分，門檻見 AHS.SectionData.thresholds。 */
+  /* 月考衝刺：各科今天要答對的題數、週末補做、模擬月考（AHS.StudyPlanRuntime.examPlan）。 */
+  function examBlock(plan, exam, today) {
+    function sum(field) { return exam.rows.reduce(function (n, r) { return n + r[field]; }, 0); }
+    var weekend = exam.started && !exam.working;
+    var head = !exam.started ? md(exam.from) + "開始，" + exam.days + " 個上課日每天約要答對 " + sum("perDay") + " 題；六、日補沒完成的"
+      : exam.working ? "今天還要答對 " + sum("left") + " 題（分配 " + sum("quota") + " 題）" + (sum("late") ? "；之前欠 " + sum("late") + " 題，請在六、日補做" : "")
+        : sum("late") ? "要補做 " + sum("late") + " 題" : "練習進度都補齊了";
+    var days = Math.round((exam.examDate - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+    var rows = exam.rows.map(function (r) {
+      var todo = !exam.started ? "每天 " + r.perDay + " 題" : weekend ? (r.late ? "補做 " + r.late + " 題" : "✓ 補齊")
+        : r.left ? "今天還差 " + r.left + " 題" : "✓ 今天完成";
+      return el("li", { class: "timetable__week", "data-plan": r.code }, [
+        el("a", { class: "timetable__check timetable__check--auto" + (todo.charAt(0) === "✓" ? " is-done" : ""), href: r.href, text: plan.label(r.code) + "　" + todo }),
+        el("span", { class: "timetable__weektext", text: "已答對 " + r.correct + "/" + r.need + " 題（題庫 " + r.total + " 題）" +
+          (exam.working && r.late ? "，之前欠 " + r.late + " 題" : "") +
+          (r.capped ? "；題庫全對也只推估約 " + r.estimate + " 分，要另外加強" : "") })
+      ]);
+    });
+    var mocks = exam.mocks.map(function (m) {
+      return el("div", { class: "timetable__checks timetable__checks--backlog" }, [
+        el("span", { class: "timetable__backday", text: md(m.date) })
+      ].concat(m.items.map(function (i) {
+        return el("a", { class: "timetable__check timetable__check--auto" + (i.done ? " is-done" : ""), "data-mock": i.code, href: "monthexam.html",
+          text: (i.done ? "✓ " : "") + plan.label(i.code) + (typeof i.score === "number" ? " " + i.score + " 分" : "") });
+      })));
+    });
+    return el("div", { class: "timetable__exam", "data-block": "exam" }, [
+      el("h3", { class: "timetable__subjectname", text: "第三次月考衝刺：目標 " + exam.goal + " 分，還有 " + days + " 天" }),
+      el("p", { class: "timetable__summary", text: head }),
+      el("ul", { class: "timetable__weeks" }, rows),
+      el("p", { class: "timetable__note", text: "題數依目標分數與第二次月考命中率推估，不保證實際分數。最近一次答對才算，答錯的要重做；之前答對的都已計入。還沒教的範圍排在已教的後面。" }),
+      el("p", { class: "timetable__summary", text: "模擬月考" })
+    ].concat(mocks));
+  }
+
+  /* 各科達標：目標分數見 AHS.SectionData.goal，門檻見 AHS.SectionData.thresholds。 */
   function goalBlock(plan, open) {
     var stats = plan.subjectStats(plan.units());
     if (!stats.length) { return null; }
     var met = stats.filter(function (s) { return s.met; }).length;
-    return details(open, "goal", "月考 60 分達標統計（" + met + " / " + stats.length + " 科達標）", [
+    return details(open, "goal", "月考 " + ((AHS.SectionData || {}).goal || 60) + " 分達標統計（" + met + " / " + stats.length + " 科達標）", [
       el("p", { class: "timetable__note", text: "達標＝已教範圍的題目都做過，且每題最近一次作答的正確率達門檻。2026/12/30 起記錄。" }),
       el("ul", { class: "timetable__weeks timetable__goals" }, stats.map(function (s) {
         var text = s.subject + "（門檻 " + s.threshold + "%）：";
@@ -214,7 +249,7 @@ AHS.TodayTimetable = (function () {
 
   /* 常春藤克漏字與單字闖關的每次成績。 */
   function resultBlock(open) {
-    var list = AHS.StudyCheckinRuntime.results();
+    var list = AHS.StudyCheckinRuntime.results().filter(function (r) { return r.result.kind !== "monthexam"; });
     return details(open, "results", "常春藤練習結果（" + list.length + " 次）", list.length
       ? [el("ul", { class: "timetable__weeks timetable__results" }, list.slice(0, 30).map(function (r) {
         var x = r.result;
@@ -256,7 +291,9 @@ AHS.TodayTimetable = (function () {
       var view = dayPlan(data, today);
       var groups = plan.units();
       var count = view.tasks.filter(function (t) { return t.done; }).length;
-      var summary = view.isSchoolDay
+      var exam = plan.examPlan(today);
+      var summary = exam && exam.started ? (view.tasks.length ? "另外要完成" : "")
+        : view.isSchoolDay
         ? "今天要完成（已完成 " + count + "/" + view.tasks.length + "）"
         : "今天沒有新任務，先把沒完成的補齊";
 
@@ -270,10 +307,11 @@ AHS.TodayTimetable = (function () {
           el("h2", { class: "card__title", text: "今日學習" }),
           el("span", { class: "timetable__day", text: "星期" + WEEKDAYS[view.day] + "課表" })
         ]),
-        el("p", { class: "timetable__summary", text: summary }),
+        exam ? examBlock(plan, exam, today) : null,
+        summary ? el("p", { class: "timetable__summary", text: summary }) : null,
         chips.length ? el("div", { class: "timetable__checks" }, chips) : null,
-        el("p", { class: "timetable__note", text: "練習後自動更新，點科目可前往練習：每科作答滿 " + data.taskQuestions +
-          " 題、常春藤完成一篇克漏字就算完成；多做的會補上之前沒完成的。" + SYNC_TEXT[runtime.syncState()] }),
+        el("p", { class: "timetable__note", text: "練習後自動更新，點科目可前往練習：" + (exam && exam.started ? "" : "每科作答滿 " + data.taskQuestions +
+          " 題、") + "常春藤完成一篇克漏字就算完成；多做的會補上之前沒完成的。" + SYNC_TEXT[runtime.syncState()] }),
         backlogBlock(plan, today, view.isSchoolDay, groups),
         el("ul", { class: "timetable__list" }, view.list.map(function (b) { return row(data, b); })),
         progressBlock(plan, today, open, rerender),

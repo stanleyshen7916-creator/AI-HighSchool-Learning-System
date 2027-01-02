@@ -31,6 +31,7 @@ AHS.StudyCheckinRuntime = (function () {
         if (r && typeof r.title === "string" && typeof r.right === "number" && typeof r.total === "number") {
           out[code].result = { kind: String(r.kind || ""), title: r.title, right: r.right, total: r.total,
             wrong: Array.isArray(r.wrong) ? r.wrong.map(String) : [] };
+          if (typeof r.score === "number") { out[code].result.score = r.score; }
         }
       }
     });
