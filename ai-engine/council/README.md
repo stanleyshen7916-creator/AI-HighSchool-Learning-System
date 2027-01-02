@@ -8,7 +8,7 @@
 2. **本機初稿**（2026-11-26 AHS-A3）：引擎用兩個不同的本機模型（A＝`qwen3:30b-a3b-instruct-2507-q4_K_M`〔2026-12-05 起，原 `qwen3:8b`〕、B＝`gpt-oss:20b`，環境變數 `LOCAL_WRITER_MODEL_A`／`_B` 可改）依同一份 Prompt 各寫一份初稿（`services/localWriter.js`，`POST /api/local-ai/jobs`）。不使用 ChatGPT／Gemini，Claude 也不寫初稿。
 3. **本機交叉審議**：本地 Qwen2.5 逐條對照教材本文裁決兩份初稿，產出 `Final.md`；無法判定的練習題與陳述列為「待 Claude 判定」。
    - **Claude 最後檢核**（`services/draftReview.js`）：程式先逐句對照教材本文（不耗 token）並標記，Claude 網頁版只逐句判定、指出錯誤，不重寫全文；需修正時由本機模型只改被指出的句子，最多 2 輪，仍不通過就標記需人工處理。
-   - 原文辨識協助包（OCR 看不清楚的照片）改由本機視覺模型（`qwen2.5vl:7b`）轉錄。
+   - 原文辨識協助包（OCR 看不清楚的照片）改由本機視覺模型轉錄（模型設定見「圖卡」一節）。
 4. **建立教材包草稿**：`platform/PackageBuilder.js` 把 Final.md 轉成新的 `docs/TeachingMaterials/materials/tm_N/`。草稿的 `manifest.status` 為 `draft`，學生看不到。原始檔放進 `source/`。
 5. **預覽 → 發布**：發布時走 repo 既有的 `RepositoryManager.prepare()` + `ImportManager.importAll()`。
    - 平台上已有同校、同年級、同科目、同一章的教材時，會先跳確認框，避免選錯學校或重複上傳。
@@ -96,5 +96,5 @@ COUNCIL_DATA_DIR=... PLATFORM_ROOT=... node server.js
 
 `POST /api/materials/:id/figure-cards` 只把該教材的 MinerU 切圖（`mineru_outputs/<id>/images/`）逐張送給本機視覺模型，結果存 `mineru_outputs/<id>/figure_cards.json`；`GET` 讀回。已完成的圖不重做（`{"force":true}` 才重做）；單張失敗只標記該張。
 
-- 視覺模型網址：`OLLAMA_VISION_URL`（本機 GPU，例如 `http://host.docker.internal:11435`），未設定退回 `OLLAMA_URL`；模型 `OLLAMA_VISION_MODEL`，預設 `qwen2.5vl:7b`。
+- 視覺模型網址：`OLLAMA_VISION_URL`（本機 GPU，例如 `http://host.docker.internal:11435`），未設定退回 `OLLAMA_URL`；模型 `OLLAMA_VISION_MODEL`，程式預設 `qwen2.5vl:7b`；套用 `docker-compose.host-ollama.yml` 時為 `qwen3.5:9b-q4_K_M`。圖卡、圖片複查、課本頁面轉錄共用這個設定。
 - 參數：temperature 0.1、repeat_penalty 1.15、num_predict 800；Prompt 要求看不清寫「無法辨識」、不推測。
